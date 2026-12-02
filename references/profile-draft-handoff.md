@@ -57,4 +57,13 @@ Import changes only the current browser tab. It does not save or publish anythin
 
 ## Limits
 
-This is a file handoff, not an MCP connection or automatic publisher. A hosted profile MCP at `mcp.itfti.org` is being prepared, where the person confirms each change in their browser. Until it's announced, don't offer or try it; use this file handoff. The agent cannot confirm the app's validation or public result unless it actually inspects them through an authorised route. Keep private evidence and other people's contact details out of the draft.
+This is a file handoff. If the person chooses the separate hosted route, read
+the [profile MCP setup guide](https://github.com/zhiganov/impact-to-funding/blob/main/docs/hosted-profile-mcp.md) and explain its
+server-side session storage before connecting. Reuse an existing connection;
+adding one needs the person's approval. Every publish or removal still needs
+the person to confirm the exact action in their browser. The agent cannot do
+that for them.
+
+For either route, report validation or a public result only after inspecting it
+through an authorised tool or browser read. Keep private evidence and other
+people's contact details out of the draft.

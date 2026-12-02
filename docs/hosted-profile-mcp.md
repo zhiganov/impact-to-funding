@@ -1,0 +1,213 @@
+# Optional hosted profile MCP
+
+Connect an MCP-capable agent to `https://mcp.itfti.org/mcp` to read public
+ItFtI profiles, search their public index and prepare changes to your own
+profile. Each publish or unpublish still needs your confirmation in a browser.
+
+This is a separate [AGPL-3.0 service](https://github.com/zhiganov/itfti-server),
+hosted on Railway. It is optional: the skill, the local reference-library MCP
+and the [browser JSON handoff](../references/profile-draft-handoff.md) still
+work without it. The plugin and `itf setup` do not register this hosted server.
+
+## Status
+
+On 2 December 2026, MCP `2025-11-25` was deployed as `822469a` and verified
+with **OpenCode 2.4.3**. All 15 direct HTTPS checks passed. OpenCode read a
+public profile and prepared an authenticated update using its existing OAuth
+binding, without a fresh sign-in. Nothing was published or removed in those
+migration checks.
+
+The earlier `9b24501` deployment has live evidence for timestamp-only
+human-confirmed updates, restart persistence, wrong-account refusal and the
+anonymous rate limit. These are separate observations, not repeated checks
+on the migrated revision.
+
+Codex and Claude Code setup below follows their current documentation; those
+client connections were not live-tested in this cycle. The hosted route's
+new-profile creation, unpublishing, token-expiry/refresh and sign-out/revocation
+checks remain incomplete. See the
+[dated server verification record](https://github.com/zhiganov/itfti-server/blob/main/docs/verification-2026-12-02.md).
+The browser app's separate create/edit/delete checks do not cover the MCP.
+
+## Choose one client
+
+First check whether your client already has this endpoint configured. Reuse
+that connection rather than adding an alias or duplicate. `itfti` below is a
+suggested local name, not a required rename of an existing connection.
+Use your existing connection's name in every command below if it differs.
+
+Public reads need no sign-in. Account tools need an ATProto account and
+collection-scoped OAuth: `atproto repo:org.itfti.profile`. Sign in yourself in
+the browser. Never give the agent an app password, token or callback URL.
+Sign in as the account whose profile you intend to change; a public handle
+lookup does not select the authenticated account.
+An already-bound client refuses sign-in as another account. To switch
+deliberately, use `profile_sign_out` for the old account first, then sign in
+through the same connection. This also invalidates the old account's tokens
+across the server's other clients.
+
+### OpenCode V2
+
+From the project that should use the connection:
+
+```sh
+opencode mcp add itfti --url https://mcp.itfti.org/mcp
+opencode mcp list
+```
+
+This writes project configuration. Add `--global` only if you deliberately
+want the connection available in every project.
+
+For account tools, run this yourself in a terminal and complete browser sign-in:
+
+```sh
+opencode mcp auth itfti
+```
+
+Use `/mcps` to inspect the existing connection. If a deployed protocol change
+needs fresh negotiation, disconnect and reconnect that server there. Keep its
+OAuth credentials; logging out is not part of an ordinary transport reconnect.
+
+### Codex CLI
+
+For a project-scoped connection, merge this table into the trusted project's
+`.codex/config.toml`, preserving its other settings:
+
+```toml
+[mcp_servers.itfti]
+url = "https://mcp.itfti.org/mcp"
+```
+
+Then, from that project, run:
+
+```sh
+codex mcp get itfti
+codex mcp login itfti
+```
+
+Project configuration is loaded only for trusted projects. Do not approve an
+unfamiliar project merely to enable a connector.
+
+For a deliberate user-wide install, this writes the user-level configuration:
+
+```sh
+codex mcp add itfti --url https://mcp.itfti.org/mcp
+```
+
+It is not a project-scope equivalent. No Codex registration was performed for
+the checks described above.
+
+### Claude Code
+
+From the project that should use the connection:
+
+```sh
+claude mcp add --transport http --scope local itfti https://mcp.itfti.org/mcp
+claude mcp get itfti
+```
+
+Local scope is private to you in that project. In Claude Code, open `/mcp`,
+select the connection and follow its authentication flow for account tools.
+No Claude Code connection was exercised for this verification record.
+
+## Read, prepare, then confirm
+
+The server has six tools:
+
+| Tool | Sign-in | Effect |
+|---|---|---|
+| `profile_get` | No | Read a published profile directly from its PDS by handle or DID. |
+| `profile_search` | No | Search the server's public index. |
+| `profile_prepare_update` | Yes | Return a validated candidate, content diff and current `expectedCid`. |
+| `profile_publish` | Yes | Store a pending publication and return a confirmation link. |
+| `profile_unpublish` | Yes | Store a pending removal and return a confirmation link. |
+| `profile_sign_out` | Yes | End the account's access across this server's clients and remove its stored sessions and pending confirmations. |
+
+Start with a public read. For example, ask your agent:
+
+> Read the published ItFtI profile for `<handle>`. Show me its current content.
+> Do not prepare a change or request publication.
+
+When you have chosen the content, ask it to prepare only those changes.
+Preparation preserves omitted fields and returns the candidate without
+writing it to your account. Keep private evidence and other people's personal
+details out of the proposed record.
+
+To publish:
+
+1. Review the prepared candidate and diff.
+2. If you want to proceed, ask the agent to call `profile_publish` with that
+   exact candidate and returned `expectedCid`. For a first profile, the
+   expected CID is `null`.
+3. Open the returned confirmation link yourself. It is single-use and expires
+   after 10 minutes; keep it out of public issues and shared logs.
+4. Check the account, destination PDS, full public record and exact changes.
+   Confirm only if they are right.
+5. Check the browser's result and ask the agent to read the public record back.
+   A returned link alone is not a successful publication.
+
+Removal uses `profile_unpublish` with the current CID and the same browser
+confirmation boundary. Once the server verifies absence at the source, it
+removes the index entry too. Deletions made through the browser app or another
+client reach the index through network updates and may take longer.
+Independent copies can remain.
+A source conflict needs a fresh read and review. Do not blindly retry an
+uncertain write.
+
+The agent must never click the browser's confirmation on your behalf.
+
+## Data and sign-out
+
+Your source profile stays in your PDS. The hosted service discovers eligible
+published profiles even if their authors never connect an agent. Anyone can
+list/search the index through the MCP or `/api/profiles` without signing in.
+The public index is stored without encryption on its Railway volume.
+
+Connecting an agent can register a client before account sign-in. Signing in
+stores your account's OAuth session and the hosted browser's session; that
+browser uses its own session cookie. These records are separate from the
+static app's sign-in.
+
+Preparation sends proposed content to the service. Requesting publication
+stores a pending candidate before you confirm it. The confirmation link's
+10-minute expiry is not a storage-deletion deadline: expired actions can
+remain until cleanup. Sessions, registrations and pending actions are encrypted
+at rest; the running service can use them.
+
+Tool requests, profile text and results can enter your agent's model context
+and history. Server logs include method/tool names, account DIDs, client IDs
+and errors. Hosting providers have their own logging and retention policies.
+See the [app privacy page](https://app.itfti.org/privacy) and the
+[server storage and logging notes](https://github.com/zhiganov/itfti-server#what-is-stored-and-where).
+
+To end hosted access, call `profile_sign_out` before removing the connection.
+It affects all of that account's clients on this server, not just the current
+agent. It removes the stored account and browser sessions and pending
+confirmations, invalidates MCP access and attempts revocation at the account
+provider. If `remoteRevoked` is false, also remove the grant in the provider's
+settings. Public profiles and the public index are not deleted by sign-out.
+Unbound client registrations and a sign-out timestamp are retained for access
+control. Sign-out does not erase logs or every record about the account.
+
+Disconnecting, removing the client entry, clearing browser data or ending only
+the hosted confirmation browser session does not revoke agent access.
+Do not reset credentials merely to recover a connection; check the client's
+reported error first.
+
+Host-level hiding stops the app and hosted public reads from displaying a
+profile. It leaves the owner's source record and may leave a saved server copy.
+
+For privacy, abuse or takedown requests, contact
+`hello@citizeninfra.org` with a profile URL or DID.
+Leave credentials, private evidence and confirmation links out of the report.
+
+## Client documentation
+
+These commands were checked against current documentation on 2 December 2026:
+
+- [OpenCode V2 MCP servers](https://opencode.ai/docs/mcp-servers)
+- [Codex MCP configuration](https://developers.openai.com/codex/mcp)
+- [Claude Code MCP servers](https://code.claude.com/docs/en/mcp)
+
+Documentation and CLI-help checks establish syntax, not a successful native
+connection. The live-client evidence above is limited to OpenCode 2.4.3.
