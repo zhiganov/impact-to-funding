@@ -147,6 +147,19 @@ Keep one owner for the library. The plugin provides its own `itf_library` server
 
 To remove the plugin: `claude plugin uninstall itf`. This removes the skill and its library server together; your conversation history and outputs follow their own rules. The plugin has no manager receipt for the [update notice](update-notices.md), so a plugin copy silently skips that optional check. Updates come from Claude Code's plugin manager.
 
+## Optional: hosted profile MCP
+
+To read, search or prepare changes to public ItFtI profiles from your agent,
+see the [hosted profile MCP setup guide](hosted-profile-mcp.md).
+The endpoint is `https://mcp.itfti.org/mcp`. It is a separate connection from
+the local `itf_library` server; the plugin and `itf setup` do not add it.
+
+Account tools use browser OAuth and encrypted server-side sessions. Every
+publish or unpublish still needs the person's confirmation of the exact action.
+The guide distinguishes the live OpenCode check from the documented, untested
+Codex and Claude Code setup paths. The skill and the browser JSON handoff
+remain usable without this service.
+
 ## Update deliberately
 
 ### Know when an update is available

@@ -1,5 +1,17 @@
 # Profile editing: local MCP assessment
 
+**Historical assessment — superseded.** On 28 November 2026,
+[#168's hosted-server decision](https://github.com/zhiganov/impact-to-funding/issues/168#issuecomment-7237987326)
+replaced the local-only recommendation below. The separate service at
+`mcp.itfti.org` now runs the profile MCP and a public index; its focused
+2025-11-25 deployment was verified on 2 December. Use the
+[current setup and verification guide](hosted-profile-mcp.md).
+
+The browser JSON handoff remains available, and the read-only local library
+MCP stays unchanged. The rest of this document preserves the 26 November
+comparison and candidate local design. Its recommendations, account counts
+and unrun prototype plan describe that earlier assessment, not current delivery.
+
 Assessment for [#168](https://github.com/zhiganov/impact-to-funding/issues/168), 2026-11-26. It compares profile-editing routes for OpenCode, Codex CLI and Claude Code. It also defines a bounded MCP prototype for later selection. This assessment selects no implementation or account writes.
 
 ## Outcome and current friction

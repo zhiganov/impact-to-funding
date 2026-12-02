@@ -10,12 +10,15 @@ The skill is a set of instructions, references, templates and fictional examples
 | Agent history and local outputs | Sessions, tool logs, backups and generated files may retain material. Choose appropriate storage, access and retention, not just an output filename. |
 | Optional private evidence/crosswalk worksheet | Keep working records outside this source package and check the actual host/provider processing basis first. Evidence fit, exact destination/use permission and presentation checks are independent. Do not attach the worksheet or export restricted IDs, locators, payloads or protected associations; even acknowledging a source's existence may disclose too much. |
 | Optional local support-profile tools | They read only explicitly supplied local files and create new local candidate bundles on request. They make no network/publication calls. Diagnostic redaction and restrictive output permissions are not permission to process inputs or publish outputs; inspect the candidate and its loss/provenance notes for the exact destination. |
+| Hosted public index and optional profile MCP | Eligible published profiles can be indexed at `mcp.itfti.org` even if their authors never connect an agent. The index is public. If you connect, proposed changes go to the service before publication approval; client records, OAuth sessions and pending confirmations are encrypted at rest. Your source profile stays in your PDS. Human browser confirmation gates each write to that source. Read the [setup and data-handling guide](docs/hosted-profile-mcp.md#data-and-sign-out) before signing in. |
 | Optional three-month check-back | With your consent, the skill saves the date you agreed and a status in `~/.local/state/impact-to-funding-check-back/` on your computer. It saves no answers and sends nothing. If you choose to share answers, you review and submit a public GitHub issue yourself. |
 | Evidence retrieval and other tools | Opening a source can reveal request information or send data to an external service. Permission to inspect a file is not permission to upload it to another provider. Keep signed/private links and access credentials out of public outputs. |
 | GitHub and distribution | Public source, issues, PRs, branches and release archives are not a private workspace. Do not attach raw project packets or real beneficiary material to a bug report. |
 | Fundraising destinations and future integrations | Their ownership, privacy and eligibility requirements are separate. Local support-profile preparation and the optional public-library MCP do not supply a hosted funding provider, application submission, account setup, public-report publisher or payment integration. |
 
-There is no in-product consent mechanism, access-control system or audit service here. Safety instructions are not a sandbox or enforcement guarantee. The host's actual tools and permissions govern execution.
+The skill's safety instructions are not an access-control system or audit
+service. The host's tools and permissions govern execution. The separate
+profile MCP enforces its own OAuth and browser-confirmation boundary.
 
 ## Use the minimum necessary material
 

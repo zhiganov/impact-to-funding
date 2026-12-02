@@ -103,10 +103,13 @@ and malformed protocol requests remain protocol errors.
   retain requests/results. Session metadata is not an identity, credential,
   cross-service link or fee-enrolment signal.
 
-No hosted endpoint, authentication, account enrolment, package-registry release,
-source ingestion or funding-service integration is supplied. Hosting would need
+This library server supplies no hosted endpoint, authentication, account enrolment,
+package-registry release, source ingestion or funding-service integration. Hosting it would need
 separate operator, access, logging/retention, cost and rate-limit arrangements.
 Public source does not promise unlimited free hosting or create a financial fee.
+
+For optional agent-based profile editing, see the separate [hosted profile MCP](../docs/hosted-profile-mcp.md).
+It leaves this library's three-tool, local read-only contract unchanged.
 
 ## Checks and compatibility
 
