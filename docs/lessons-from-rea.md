@@ -176,7 +176,7 @@ Compared on 2026-11-26 from REA's repository at `aa78851` (a shallow clone and i
 
 - **release-please and the recovery workflows** suit dozens of releases and many contributors. They would also replace ItF's plain notes with commit-message changelogs.
 - **CodeQL code scanning** adds little for ItF's small JavaScript tools, beyond what CI and Dependabot give.
-- **Listing in the official MCP registry** would point at a server that only runs locally, until hosting ([#96](https://github.com/zhiganov/impact-to-funding/issues/96)) is decided.
+- **Listing in the official MCP registry.** The library MCP runs only locally, so a listing would point at nothing remote until its hosting ([#96](https://github.com/zhiganov/impact-to-funding/issues/96)) is decided. The profile MCP is different: [itfti-server](https://github.com/zhiganov/itfti-server) will host it at `mcp.itfti.org` ([#168](https://github.com/zhiganov/impact-to-funding/issues/168)). It's running on Railway but not launched yet (no public address, sign-in off as of 2026-12-02). Once it launches, a registry listing becomes possible for it.
 
 See also [lessons from impeccable](lessons-from-impeccable.md).
 
