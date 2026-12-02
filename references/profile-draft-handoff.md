@@ -57,4 +57,4 @@ Import changes only the current browser tab. It does not save or publish anythin
 
 ## Limits
 
-This is a file handoff, not an MCP connection or automatic publisher. The agent cannot confirm the app's validation or public result unless it actually inspects them through an authorised route. Keep private evidence and other people's contact details out of the draft.
+This is a file handoff, not an MCP connection or automatic publisher. A hosted profile MCP at `mcp.itfti.org` is being prepared, where the person confirms each change in their browser. Until it's announced, don't offer or try it; use this file handoff. The agent cannot confirm the app's validation or public result unless it actually inspects them through an authorised route. Keep private evidence and other people's contact details out of the draft.
