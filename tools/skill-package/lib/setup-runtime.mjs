@@ -71,9 +71,12 @@ export async function checkLibraryStdio({ server, snapshot, expectedCommit, cwd,
       }
       if (exercise) {
         const practice = await call('get_practice', { id: exercise.id, revision: exercise.recordRevision, snapshotId });
+        const returned = practice.data.record;
         const expected = available.find((record) => record.id === exercise.id);
-        if (practice.snapshotId !== snapshotId || practice.data.record.tasksSha256 !== expected?.tasksSha256
-          || practice.data.record.answersSha256 !== expected?.answersSha256) {
+        if (practice.snapshotId !== snapshotId || !expected || returned.id !== expected.id
+          || returned.recordRevision !== expected.recordRevision
+          || returned.tasksMarkdown !== expected.tasksMarkdown || returned.tasksSha256 !== expected.tasksSha256
+          || returned.answersMarkdown !== expected.answersMarkdown || returned.answersSha256 !== expected.answersSha256) {
           throw new Error('Practice text differs from the selected prepared snapshot');
         }
         operations.push('get_practice');

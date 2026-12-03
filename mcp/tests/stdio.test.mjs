@@ -300,9 +300,14 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
     });
 
     const mapping = JSON.parse(sourceBytes('mcp/practice-content/mapping.json'));
+    const readMarkdown = (path) => sourceBytes(path).toString('utf8');
     const missing = 'practice:tangle:transposing-theory';
+    const malformed = mapping.records.find((record) => record.id === 'practice:tangle:participative-inquiry');
+    assert.throws(() => createPracticeSnapshot(SOURCE_REVISION, { ...mapping, sourceCommit: [mapping.sourceCommit] }, readMarkdown),
+      /Invalid committed practice mapping/);
+    malformed.blob = [malformed.blob];
     const partial = createPracticeSnapshot(SOURCE_REVISION, mapping, (path) =>
-      path.includes('transposing-theory-answers') ? 'text differs from the pinned conversion' : sourceBytes(path).toString('utf8'));
+      path.includes('transposing-theory-answers') ? 'text differs from the pinned conversion' : readMarkdown(path));
     const partialPath = join(directory, 'partial-practices.json');
     await writeFile(partialPath, JSON.stringify({ ...legacy, practiceSnapshot: partial }));
     await withServer(t, partialPath, directory, mode, async ({ client, wire, options }) => {
@@ -310,10 +315,11 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
       const call = (name, args = {}, code) => application(client, validators, wire, mode, options, name, args, code);
       const result = await call('search_practices');
       assert.equal(result.coverage.status, 'partial');
-      assert.equal(result.coverage.availableRecords, 2);
-      assert.equal(result.coverage.unavailableRecords, 1);
+      assert.equal(result.coverage.availableRecords, 1);
+      assert.equal(result.coverage.unavailableRecords, 2);
       assert.notEqual(result.snapshotId, practiceSnapshot.snapshotId);
       await call('get_practice', { id: missing, snapshotId: result.snapshotId }, 'record_unavailable');
+      await call('get_practice', { id: malformed.id, snapshotId: result.snapshotId }, 'record_unavailable');
       await call('search_practices', { snapshotId: practiceSnapshot.snapshotId }, 'snapshot_unavailable');
     });
 

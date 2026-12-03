@@ -8,9 +8,9 @@ export const PRACTICE_VERSION = 'itf.practice/0.1-draft';
 export const PRACTICE_ID_PATTERN = '^practice:tangle:[a-z0-9]+(?:-[a-z0-9]+)*$(?![\\s\\S])';
 export const PRACTICE_TOOLS = ['search_practices', 'get_practice'];
 const ID = new RegExp(PRACTICE_ID_PATTERN);
-const SHA1 = /^[a-f0-9]{40}$(?![\s\S])/;
+const gitHash = (value) => typeof value === 'string' && /^[a-f0-9]{40}$(?![\s\S])/.test(value);
 const SHA256 = /^[a-f0-9]{64}$(?![\s\S])/;
-const DATE = /^\d{4}-\d{2}-\d{2}$(?![\s\S])/;
+const isoDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$(?![\s\S])/.test(value);
 const FORMAT = 'itf.practice.snapshot/1';
 const TANGLE = 'https://github.com/antlerboy/the-necessary-tangle';
 const PATTERN_PATH = 'references/library/patterns/rehearse-transfer-and-claim.md';
@@ -29,11 +29,11 @@ export const PRACTICE_ERRORS = Object.keys(MESSAGES);
 const validId = (value) => text(value, BOUNDS.recordIdCharacters) && ID.test(value);
 const slugOf = (id) => id.slice('practice:tangle:'.length);
 const validHeader = (value) => isObject(value) && text(value.mappingRevision)
-  && SHA1.test(value.sourceCommit) && DATE.test(value.publishedOn) && DATE.test(value.inspectedOn)
-  && SHA1.test(value.patternCommit);
+  && gitHash(value.sourceCommit) && isoDate(value.publishedOn) && isoDate(value.inspectedOn)
+  && gitHash(value.patternCommit);
 const validMetadata = (record) => isObject(record) && validId(record.id)
   && positive(record.recordRevision) && text(record.title, 240) && text(record.purpose, 1200)
-  && SHA1.test(record.blob) && text(record.scope, 1200) && text(record.rationale, 1200);
+  && gitHash(record.blob) && text(record.scope, 1200) && text(record.rationale, 1200);
 
 function validMarkdown(markdown, hash) {
   return text(markdown) && Buffer.byteLength(markdown) <= BOUNDS.maxDocumentBytes
