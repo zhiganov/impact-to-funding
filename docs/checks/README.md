@@ -22,6 +22,7 @@ A move into this folder does not refresh the evidence.
 
 - [Evidence and crosswalk source checks](evidence-reporting-checks.md): source/template review against authored fictional cases.
 - [Task-focus repair and source checks](task-focus-checks.md): source review and fictional continuation cases.
+- [Role-request check](role-request-2026-12-03.md): one model run of a fictional request for a role with no fixed outputs, against the guidance from #180.
 - [Local reference-library MCP checks](reference-library-mcp-checks.md): local application, protocol and prepared-snapshot checks.
 - [Local support-profile checks](support-profile-checks.md): profile inspection, financial projection and binding checks.
 - [Funding-readiness checks](github-funding-readiness-checks.md): local tests, a bounded GitHub observation and retained-source replay.
