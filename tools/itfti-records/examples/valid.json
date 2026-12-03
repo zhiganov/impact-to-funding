@@ -1,0 +1,108 @@
+[
+  {
+    "note": "A guild's own facts",
+    "record": {
+      "$type": "org.itfti.group",
+      "kind": "guild",
+      "name": "Harbour Access Guild",
+      "summary": "Making small community activities more accessible.",
+      "areas": [
+        "meeting access",
+        "guides"
+      ],
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "A project in a group: name comes from org.atgrp.about",
+    "record": {
+      "$type": "org.itfti.group",
+      "kind": "project",
+      "supportProfile": "https://example.org/open-door/itf-manifest.json",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "A contribution inside the project's space: no project or scope needed",
+    "record": {
+      "$type": "org.itfti.contribution",
+      "role": "One editing pass on the meeting guide",
+      "kind": "docs",
+      "status": "done",
+      "sharedWith": [
+        "did:plc:fictionalmira000000000000"
+      ],
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "A public contribution naming its project",
+    "record": {
+      "$type": "org.itfti.contribution",
+      "project": {
+        "name": "Open Door",
+        "did": "did:plc:fictionalopendoor00000000"
+      },
+      "role": "Maintenance of the conversion tool",
+      "kind": "maintenance",
+      "status": "ongoing",
+      "scope": {
+        "type": "atproto-group",
+        "value": "did:plc:fictionalharbour000000000"
+      },
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "A members-only need in the space",
+    "record": {
+      "$type": "org.itfti.need",
+      "summary": "One more editing pass before the next session.",
+      "effort": "about two hours",
+      "status": "open",
+      "validUntil": "2027-01-10T00:00:00Z",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "A decision on an exact version, under consent",
+    "record": {
+      "$type": "org.itfti.decision",
+      "subject": {
+        "uri": "at:space/did:plc:fictionalopendoor00000000/org.itfti.work/self/did:plc:fictionalren0000000000000/org.itfti.contribution/3mwcj3b6uak2f",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "rule": "consent: two weeks, no open objection",
+      "approvedBy": [
+        "did:plc:fictionalmira000000000000",
+        "did:plc:fictionalren0000000000000"
+      ],
+      "outcome": "approved",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "A withdrawn concern stays on record",
+    "record": {
+      "$type": "org.itfti.concern",
+      "decision": {
+        "uri": "at:space/did:plc:fictionalopendoor00000000/org.itfti.work/self/did:plc:fictionalopendoor00000000/org.itfti.decision/3mwcj3b6uak3a",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "text": "One sponsor is too few.",
+      "status": "withdrawn",
+      "createdAt": "2026-12-03T10:00:00Z",
+      "updatedAt": "2026-12-10T10:00:00Z"
+    }
+  },
+  {
+    "note": "A guild supports a project",
+    "record": {
+      "$type": "org.itfti.supports",
+      "project": "did:plc:fictionalopendoor00000000",
+      "covers": "Maintenance help and peer review",
+      "status": "ongoing",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  }
+]
