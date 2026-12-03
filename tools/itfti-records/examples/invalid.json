@@ -1,0 +1,144 @@
+[
+  {
+    "note": "group without kind",
+    "record": {
+      "$type": "org.itfti.group",
+      "name": "Harbour",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "nine areas, limit is 8",
+    "record": {
+      "$type": "org.itfti.group",
+      "kind": "guild",
+      "areas": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "report provenance 'verified'",
+    "record": {
+      "$type": "org.itfti.group",
+      "kind": "project",
+      "reports": [
+        {
+          "id": "r1",
+          "url": "https://example.org/r",
+          "revision": "1",
+          "provenance": "verified",
+          "state": "current"
+        }
+      ],
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "report state 'stale'",
+    "record": {
+      "$type": "org.itfti.group",
+      "kind": "project",
+      "reports": [
+        {
+          "id": "r1",
+          "url": "https://example.org/r",
+          "revision": "1",
+          "provenance": "self-report",
+          "state": "stale"
+        }
+      ],
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "contribution without role",
+    "record": {
+      "$type": "org.itfti.contribution",
+      "kind": "docs",
+      "status": "done",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "handle where a DID is required",
+    "record": {
+      "$type": "org.itfti.contribution",
+      "role": "Editing",
+      "kind": "docs",
+      "status": "done",
+      "sharedWith": [
+        "mira.example.org"
+      ],
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "need without validUntil",
+    "record": {
+      "$type": "org.itfti.need",
+      "summary": "Help",
+      "status": "open",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "date written as 'next week'",
+    "record": {
+      "$type": "org.itfti.need",
+      "summary": "Help",
+      "status": "open",
+      "validUntil": "next week",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "decision pointing at a URI without a CID",
+    "record": {
+      "$type": "org.itfti.decision",
+      "subject": {
+        "uri": "at:space/did:plc:fictionalopendoor00000000/org.itfti.work/self/did:plc:fictionalren0000000000000/org.itfti.contribution/3mwcj3b6uak2f"
+      },
+      "outcome": "approved",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "concern without text",
+    "record": {
+      "$type": "org.itfti.concern",
+      "decision": {
+        "uri": "at:space/did:plc:fictionalopendoor00000000/org.itfti.work/self/did:plc:fictionalopendoor00000000/org.itfti.decision/3mwcj3b6uak3a",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "status": "open",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "supports naming the project by handle",
+    "record": {
+      "$type": "org.itfti.supports",
+      "project": "opendoor.example.org",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "summary over 300 characters, in accented text",
+    "record": {
+      "$type": "org.itfti.group",
+      "kind": "guild",
+      "summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "createdAt": "2026-12-03T10:00:00Z"
+    }
+  }
+]

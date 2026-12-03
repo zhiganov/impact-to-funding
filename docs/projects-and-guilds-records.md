@@ -1,7 +1,8 @@
 # Projects and guilds on ATProto: record design
 
-**Date:** 2026-12-03. **Status:** a design. No lexicons are published, no
-schemas are validated and nothing has run. All examples are fictional.
+**Date:** 2026-12-03. **Status:** a design, with draft lexicons in
+[`tools/itfti-records`](../tools/itfti-records/README.md). Nothing is published
+and nothing has run against a real PDS or group. All examples are fictional.
 
 ItF needs projects and guilds that several people contribute to. This design
 gives them one set of record types that work in three places:
@@ -122,9 +123,8 @@ only; nothing was run.
 
 ## Next steps
 
-1. Write the lexicons for `org.itfti.work`, `org.itfti.group`,
-   `org.itfti.decision`, `org.itfti.concern` and `org.itfti.supports`, update
-   the sketch's two records, and validate them with fictional examples.
+1. Done: draft lexicons and fictional examples, validated, in
+   [`tools/itfti-records`](../tools/itfti-records/README.md).
 2. Try the records locally: a member space on a disposable PDS 0.6.x, then
    the same records in a group on group-host's local setup (#21).
 3. Decide the namespace before publishing anything (#10).
