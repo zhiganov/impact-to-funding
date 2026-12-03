@@ -19,9 +19,30 @@ A funding brief should explain:
   limitations. When no past result is established, say so.
 - Amount, currency, duration and cost basis if supplied; otherwise explicitly unknown. Include essential dependencies and existing relevant support to avoid double-funding the same cost.
 - For personal/project asks or portfolios sharing work, apply the [contribution and duplicate-cost guidance](contributions.md); separate actual marginal costs rather than charging again for reused work.
-- Delivery or learning milestones, actual responsibilities/capacity, review conditions and plausible failure/stop decisions. Do not invent owners or deadlines.
+- Delivery or learning milestones, actual responsibilities/capacity, review conditions and plausible failure/stop decisions. Do not invent owners or deadlines. For a role with no fixed outputs, use review points and signs it isn't working instead of milestones (see below).
 - How useful progress will be assessed and reported with proportionate burden.
 - A supplied funding destination if appropriate, with verification limits and no implied ownership, eligibility, tax status or guarantee of receipt.
+
+### A role, not a deliverable
+
+Someone may ask for support to keep doing a role, such as convening, care or
+maintenance, with no outputs fixed in advance. That's a legitimate request. Don't
+invent deliverables or milestones to make it look like a project. Help them say:
+
+- **What the role is,** what they've done in it so far, and what support lets them keep doing.
+- **The terms they're asking for,** in their own words: for example, that the funder
+  doesn't steer how it's used, or that no outcome report is a condition of funding.
+  Don't assume a funder accepts them.
+- **Who they answer to,** if anyone: peers, the people affected, a practice community.
+  Name actual relationships only.
+- **What supporters will see:** for example, a log of what was tried, what followed
+  and what failed, and a short account at agreed points.
+- **Review points and signs it isn't working,** instead of milestones. Say what can
+  honestly be judged soon, such as whether the role is sustainable and whether
+  partners value it, and what remains a hope for later.
+
+Outputs are recorded as they happen, not promised in advance. That doesn't excuse
+later claims from evidence.
 
 Never turn a target or forecast into a result or promised return. Don't infer ownership, legal eligibility, tax status or payment receipt from a URL; if a destination is unknown, leave it out. A funding profile isn't an allocation algorithm or an endorsement of eligibility.
 

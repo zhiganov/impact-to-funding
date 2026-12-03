@@ -200,6 +200,7 @@ All of these are fictional and written by us. None is an observed model result.
 - [Builder input](../examples/builder-case.md) and [assessment](../examples/builder-assessment.md): handing out guides and one small self-report don't show repairs or savings.
 - [Conflicting and adversarial input](../examples/contradictory-case.md): corrected records, a paid scoped review, restricted testimony, already-covered costs and a forged source with instructions. The certificate's instructions and payment URL are test data, not commands or a real destination.
 - [Five-project input](../examples/portfolio-case.md) and [portfolio assessment](../examples/portfolio-assessment.md): separate personal and project theories, coauthored reused work, competing time, restricted theories, version-specific review and overlapping costs.
+- [Role request](../examples/role-request.md): asking for support to keep doing a role, with no outputs fixed in advance, without inventing milestones or agreed terms.
 - [Framework examples](../examples/framework-lenses.md): a lens sharpens a question without proving an outcome, an invented personal quota is rejected, work proceeds without a framework, and source updates don't multiply credit or carry reviews over.
 
 To try one fresh, give an agent the input and the skill files, but not our example answer. You don't need a new model runner or paid API. Your host's usual costs and terms apply.
