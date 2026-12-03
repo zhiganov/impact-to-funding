@@ -47,7 +47,7 @@ function writePackage(root, name, { license, notice = null }) {
 
 // A fictional local source repository: the clone, source-verification and
 // lockfile checks run for real against it; only npm is simulated.
-function sourceRepository(t, { install } = {}) {
+function sourceRepository(t, { install, relationshipModule } = {}) {
   const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'itf-runtime-source-')));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const command = (...args) => execFileSync('git', [
@@ -61,6 +61,10 @@ function sourceRepository(t, { install } = {}) {
     version: '7.8.9', private: true, type: 'module', license: 'MIT' }, null, 2)}\n`);
   writeFileSync(path.join(root, 'mcp/package-lock.json'), `${JSON.stringify(lock, null, 2)}\n`);
   for (const file of ['server.mjs', 'library.mjs', 'schemas.mjs']) writeFileSync(path.join(root, 'mcp', file), server);
+  if (relationshipModule) {
+    writeFileSync(path.join(root, 'mcp/relationships.mjs'), 'export const relationshipFixture = true;\n');
+    writeFileSync(path.join(root, 'mcp/server.mjs'), `import './relationships.mjs';\n${server}`);
+  }
   writeFileSync(path.join(root, 'mcp/prepare.mjs'), prepare);
   command('init', '--quiet');
   command('add', '--', 'SKILL.md', 'mcp');
@@ -97,7 +101,7 @@ function readdirRecursively(root, prefix = '') {
 }
 
 function fixture(t, overrides = {}) {
-  const source = sourceRepository(t, { install: overrides.install });
+  const source = sourceRepository(t, { install: overrides.install, relationshipModule: overrides.relationshipModule });
   const output = realpathSync(mkdtempSync(path.join(tmpdir(), 'itf-runtime-output-')));
   t.after(() => rmSync(output, { recursive: true, force: true }));
   const calls = { prepare: 0 };
@@ -189,6 +193,7 @@ test('a full build copies only production packages and records provenance', asyn
 
 test('the built runtime runs with no node_modules above it', async (t) => {
   const f = fixture(t, {
+    relationshipModule: true,
     async probe({ server, snapshot, cwd }) {
       assert.equal(noNodeModulesAbove(cwd), null, 'an ancestor node_modules would mask the folder\u2019s own packages');
       const outcome = execFileSync(process.execPath, [server, '--snapshot', snapshot],

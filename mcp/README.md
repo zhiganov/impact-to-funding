@@ -2,9 +2,9 @@
 
 A local, read-only stdio server. `search_references`, `get_reference` and
 `library_info` serve the public [Markdown library](../references/library/README.md).
-When prepared with the practice batch, the server also offers two tools for
-complete exercises from The Necessary Tangle. Any MCP client can use these tools
-without the ItF skill or a funding-service account.
+The server can also offer tools for complete exercises from The Necessary Tangle
+and for authored relationships and their sources. An MCP client can use these
+tools without the ItF skill or a funding-service account.
 
 ## Install, prepare, start
 
@@ -25,8 +25,9 @@ node mcp/prepare.mjs --revision "$(git rev-parse HEAD)" --output outputs/library
 node mcp/server.mjs --snapshot outputs/library-snapshot.json
 ```
 
-Preparation reads only committed regular files from the [reference mapping](mapping.json)
-and the [practice mapping](practice-content/mapping.json), using the explicit full ItF
+Preparation reads only committed regular files selected by the [reference mapping](mapping.json),
+the [practice mapping](practice-content/mapping.json), and the
+[relationship mapping](relationship-mapping.json), using the explicit full ItF
 commit. It does not fetch Git history, source URLs or papers. An invalid index
 fails preparation, and an unavailable or mismatched note makes the
 catalogue partial. The output destination must not already exist. Keep prepared
@@ -111,6 +112,62 @@ When updating an exercise, review the new upstream blob and its terms before
 editing the conversion. Update its source locator, record revision, mapping
 revision and both text digests together. Reconfirm the editorial link to P003.
 
+## Follow a relationship and inspect its source
+
+The optional `itf.relationship/0.1-draft` family follows authored links in the
+prepared mapping. Discover the tools in `tools/list`. Reprepare from a source
+commit with the mapping to get them. Older snapshots keep their original tool
+inventory and payloads.
+
+| Tool | Arguments besides optional `contractVersion` | Successful `data` |
+|---|---|---|
+| `search_relationships` | Required `anchorId`; optional `anchorRevision`, `direction`, `relation`, `limit`, `cursor`, `snapshotId` | `anchor`, `anchorCoverage`, `items`, `nextCursor`. Summaries carry relationship revision, directed endpoints with note revisions, relation and scope. |
+| `get_relationship` | Required `id`; optional `revision`, `snapshotId` | `relationship` with the summary, ItF authorship, candidate status, rationale and basis. Each basis points to an exact note and section; a mapped source ID includes its availability. |
+| `get_source` | Required `id`; optional `snapshotId` | `source` with its note, revision, section, role, work and edition, locator, what was inspected, access at inspection and reuse limits. |
+
+For example, search with
+`{"anchorId":"P001","anchorRevision":1,"direction":"incoming","relation":"challenges"}`.
+The response identifies C003's challenge to the stronger claim that materials
+alone never improve learning. Pass the returned relationship ID, revision and
+`snapshotId` to `get_relationship`. Call `get_source` with the returned basis ID
+and the same relationship snapshot. Use `librarySnapshotId` with `get_reference`
+to read the backing notes. A note's `documentUrl` pins the ItF commit; the source
+reference identifies the edition of the cited work separately.
+
+`incoming` selects links whose `to` is the anchor; `outgoing` selects `from`;
+`both` is the default. Relations are `informs`, `challenges`, `complements`,
+`tension` and `questions`. Results are in ASCII relationship ID order. The
+default limit is 10 and the maximum is 25. Reuse the returned cursor with the
+same effective anchor, revision, direction, relation filter, limit and explicit
+snapshot. Cursors expire on restart. Select `itf.relationship/0.1-draft` or
+omit `contractVersion`.
+
+Relationship and source coverage report available counts against declared
+entries. `mapped`, `partial` and `unmapped` describe the anchor's relationship
+coverage independently of its search filters. A mapped anchor can return zero
+matches. `unmapped` means the prepared mapping declares no link for that
+anchor. If a malformed link has an unreadable endpoint, anchor coverage is
+`partial` because the link cannot be ruled out. Read the Markdown for any other
+authored connection. A declared
+unavailable entry returns `record_unavailable`; an unknown ID returns
+`not_found`. An exact revision or snapshot mismatch returns
+`revision_unavailable` or `snapshot_unavailable`, respectively. A relationship
+can remain available when its structured source reference is unavailable.
+
+The seed maps how the five historical cases inform P001 and P002, the scoped
+TaRL counterweight, links between the two patterns, and questions from L001/L002
+for those patterns. Case-specific lens questions and other source links remain
+in the notes. P003's `inspired_by` links stay in the practice family with the
+pinned imported exercises. Lens questions and programme theory do not corroborate
+effectiveness. The same work may play different roles; separate roles do not
+make it two independent sources.
+
+Editors review each relationship against the declared note revisions and SHA-256
+digests in the mapping. A changed note makes its links unavailable until the
+bindings are reviewed and updated. Review source roles and section anchors
+along with changed text, then bump the mapping revision and any changed
+relationship revision. The structured view is derived from the canonical notes.
+
 ## Snapshot and privacy boundaries
 
 - Preparation is an explicit producer operation. Tool calls receive only the
@@ -126,8 +183,8 @@ revision and both text digests together. Reconfirm the editorial link to P003.
   with a process-local random key, bound to the view and search; restarting the
   server invalidates old cursors even for the same view.
 - Missing or corrupt reference snapshots produce `snapshot_unavailable` from the
-  three reference tools, not successful empty catalogues. If only the practice
-  section is corrupt, the reference tools still work. Startup diagnostics are fixed messages
+  three reference tools. An invalid practice or relationship section is isolated
+  from the other families. Startup diagnostics are fixed messages
   on stderr, not paths or raw parser exceptions. There is no query logging,
   telemetry or persistent cursor store in this implementation.
 - Prepare only deliberately included public notes. Do not use private applications,

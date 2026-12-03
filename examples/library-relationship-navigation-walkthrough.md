@@ -1,10 +1,10 @@
 # Fictional client walkthrough: relationships and sources
 
-**Design draft for [ItF #152](https://github.com/zhiganov/impact-to-funding/issues/152).**
-The catalogue, source and responses below are fictional. The three proposed tools
-illustrate the [relationship assessment](../docs/library-relationship-navigation-assessment.md).
-They have no adopted application contract. The examples show selected application
-fields; no server returned these results.
+**Fictional design walkthrough for [ItF #152](https://github.com/zhiganov/impact-to-funding/issues/152).**
+The catalogue, source and responses below illustrate the
+[relationship assessment](../docs/library-relationship-navigation-assessment.md).
+The examples precede the [implemented draft contract](../mcp/README.md#follow-a-relationship-and-inspect-its-source)
+and show selected fields; no server returned these results.
 
 ## The question
 
@@ -213,7 +213,5 @@ structured view can expose only the reviewed mapping.
 
 The [shipped practice tools](../mcp/README.md#practise-with-an-imported-exercise)
 already return an inline ItF-authored inspiration link from P003. This example
-tests a different job: querying authored relationships and reading their
-statement-specific basis. The old practice and reference contracts remain
-unchanged. The draft selects no tool implementation, public ingestion, hosted
-deployment or funding-service work.
+illustrates a different job: querying authored relationships and reading their
+statement-specific basis.

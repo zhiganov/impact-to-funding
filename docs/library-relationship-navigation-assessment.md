@@ -1,7 +1,9 @@
 # Reference-library relationship and source navigation
 
-**Assessment, 2026-11-25. Status: proposed bounded extension; implementation not
-selected.** This responds to [#152](https://github.com/zhiganov/impact-to-funding/issues/152).
+**Assessment, 2026-11-25.** This responds to
+[#152](https://github.com/zhiganov/impact-to-funding/issues/152).
+The local server now implements the selected [optional relationship and source
+family](../mcp/README.md#follow-a-relationship-and-inspect-its-source).
 It preserves the accepted [three-tool library contract](reference-library-mcp-contract.md)
 and the independently usable local server. No graph database or live collector
 follows from this assessment.
@@ -67,8 +69,8 @@ to causal corroboration by putting it in JSON.
 | **C. Separate read-only relationship/source tool family** | Search inbound/outbound relationships and inspect a relationship or source by ID. | A bounded extension for the client question. Existing three tools and their contract remain untouched. Needs explicit mapping and version boundaries, not a second canonical record store. |
 | **D. Generic graph service** | Arbitrary traversal and inferred neighbourhoods. | Too broad for the identified need. Layout, transitivity and shared labels can create unsupported meaning. |
 
-**Recommendation: C, after a fictional contract walkthrough.** Use a new optional
-family with its own application-contract version and mapping revision. Keep the
+**Selected direction: C.** Use an optional family with its own
+application-contract version and mapping revision. Keep the
 existing `itf.library/0.1-draft` tools and their exact payloads unchanged. The
 family can share a snapshot identity and server while retaining independent
 capabilities and access rules. No tools should be silently added to the existing
@@ -86,10 +88,9 @@ A minimal candidate surface is:
   statement, work/version, locator, inspection and rights limits. It does not
   fetch the external URL or imply permission to reuse the work.
 
-These names and fields are **assessment candidates**, not an approved new
-application contract. The smallest implementation may combine the latter two
-reads if their meaning remains clear. The family must not require resources,
-prompts or a graph-aware client; ordinary MCP tool calls are sufficient.
+The [server guide](../mcp/README.md#follow-a-relationship-and-inspect-its-source)
+describes the implemented fields. Ordinary MCP tool calls are sufficient; clients
+do not need resources, prompts or a graph interface.
 
 ## Canonical and derived records
 
@@ -112,8 +113,7 @@ framework labels or similar text.
 ## Fictional round-trip acceptance
 
 The [fictional contract walkthrough](../examples/library-relationship-navigation-walkthrough.md)
-drafts this route using pattern P900 and case C900. Review it against these
-checks before selecting implementation:
+uses pattern P900 and case C900 to show these acceptance checks:
 
 1. `get_reference` P900 returns the canonical note under the unchanged contract.
 2. `search_relationships` P900 returns C900 as `challenges`, not `supports`, for
@@ -157,7 +157,6 @@ Source curation and publication remain separate authorised work. The hosted
 connector in #96 can later expose the separate family after a compatible
 contract is chosen; this assessment does not resume it.
 
-Next review the **fictional contract walkthrough for the separate family**.
-Implementation, mapping changes and a new application-contract version need
-that reviewed walkthrough and an explicit selection. If the current full-text
-route is sufficient for actual clients, retain it and document why.
+The walkthrough is the design example; the local server guide describes the
+implemented draft contract and the mapped seed. Keep the full-text route for
+prose links and the canonical evidence limits.

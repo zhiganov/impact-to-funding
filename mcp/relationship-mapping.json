@@ -1,0 +1,359 @@
+{
+  "mappingRevision": "itf.relationship.mapping/2",
+  "bindings": {
+    "C001": "c9d6c060c18ad4f0bc2b4b0632c943fc8e99f2b055ddc46ff0594555e014bd0d",
+    "C002": "3213a726b9bdcb61274c51d2837757f8a1edb90c99221c6dbf0d9ed967a91cde",
+    "C003": "b960dcc7da7b3daa083713bb9e121fb9302d0f108794d625cd744b42cda26c72",
+    "C004": "270932bf7853e1e25b8e50c931ab4066c1bd8dcf032a03e1130f2d433d06e680",
+    "C005": "9bb707dfbbecaef8357b7846d3dfa5a932f2be7c877a439086e482f2863558fe",
+    "P001": "9d06b316ef37d0623ff6257a97e47a26e9dcb1a5fb5edf5a2b1e69055eeb5958",
+    "P002": "cc963d829099757420fe70071f08423b19e1f7a5373d47cbf6508c35b354acdd",
+    "L001": "700f18fd4fe10ffec81ac514f22a67973e2fb4efd1a010986a023132eec012da",
+    "L002": "700f18fd4fe10ffec81ac514f22a67973e2fb4efd1a010986a023132eec012da"
+  },
+  "relationships": [
+    {
+      "id": "R001",
+      "relationshipRevision": 1,
+      "from": {"id": "C001", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Municipal response arrangements behind heat warnings",
+      "rationale": "Ahmedabad's design account connects warning levels with assigned responsibilities, outreach and clinical capacity. It reports that an exercise exposed coordination issues. The account does not isolate a mortality effect from any one component.",
+      "basis": [
+        {"record": {"id": "C001", "recordRevision": 1}, "anchor": "context-and-theory-provenance", "sourceRefId": "SR001"},
+        {"record": {"id": "C001", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR002"}
+      ]
+    },
+    {
+      "id": "R002",
+      "relationshipRevision": 1,
+      "from": {"id": "C002", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Relationships and authority behind a citizen feedback channel",
+      "rationale": "The publisher's summary describes the role of existing groups, offline relationships and allies able to change services. It suggests questions about who can respond. The full review and project methods were not inspected.",
+      "basis": [
+        {"record": {"id": "C002", "recordRevision": 1}, "anchor": "reported-learning-and-limits", "sourceRefId": "SR005"}
+      ]
+    },
+    {
+      "id": "R003",
+      "relationshipRevision": 2,
+      "from": {"id": "C003", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Making assessment usable in classroom practice",
+      "rationale": "Contrast among tested teaching packages and the process account make protected time and practical support worth examining. Those comparisons do not isolate individual components.",
+      "basis": [
+        {"record": {"id": "C003", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR006"},
+        {"record": {"id": "C003", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR009"}
+      ]
+    },
+    {
+      "id": "R004",
+      "relationshipRevision": 1,
+      "from": {"id": "C003", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "challenges",
+      "scope": "The stronger extrapolation that materials alone never improve learning",
+      "rationale": "The Uttar Pradesh materials-only arm had a small statistically significant maths effect and no significant language effect. This bounds the extrapolation, which P001 already cautions against. It does not refute the narrower question of when response capacity matters.",
+      "basis": [
+        {"record": {"id": "C003", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR006"},
+        {"record": {"id": "P001", "recordRevision": 1}, "anchor": "case-basis-and-counterweight"}
+      ]
+    },
+    {
+      "id": "R005",
+      "relationshipRevision": 1,
+      "from": {"id": "C001", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Preparedness, modelled associations and causal protection",
+      "rationale": "The case shows why to distinguish implementation from modelled mortality changes. Warning-category comparisons and the sensitivity analysis constrain causal attribution.",
+      "basis": [
+        {"record": {"id": "C001", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR003"}
+      ]
+    },
+    {
+      "id": "R006",
+      "relationshipRevision": 1,
+      "from": {"id": "C002", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Feedback participation, responsiveness and sustained accountability",
+      "rationale": "The programme theory describes a pathway from engagement to accountability. Reported responsiveness is a different claim from sustained or enforceable accountability.",
+      "basis": [
+        {"record": {"id": "C002", "recordRevision": 1}, "anchor": "context-and-theory-provenance", "sourceRefId": "SR004"},
+        {"record": {"id": "C002", "recordRevision": 1}, "anchor": "reported-learning-and-limits", "sourceRefId": "SR005"}
+      ]
+    },
+    {
+      "id": "R007",
+      "relationshipRevision": 1,
+      "from": {"id": "C003", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Distribution, classroom practice and measured learning",
+      "rationale": "Delivery variants and learning outcomes differed. The case illustrates why to track what reached classrooms separately from changes in what pupils learned.",
+      "basis": [
+        {"record": {"id": "C003", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR006"}
+      ]
+    },
+    {
+      "id": "R008",
+      "relationshipRevision": 1,
+      "from": {"id": "C004", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Housing stability, clinical outcomes and cost offsets",
+      "rationale": "The housing-stability result coexisted with different clinical and cost findings. The trial evaluated the housing-and-support package in its study sample.",
+      "basis": [
+        {"record": {"id": "C004", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR007"}
+      ]
+    },
+    {
+      "id": "R009",
+      "relationshipRevision": 1,
+      "from": {"id": "C005", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Latrine uptake, growth, diarrhoea and certification",
+      "rationale": "These outcomes did not all move together. The cluster trial evaluated one package and does not establish that all outcomes improved or that the package transfers safely.",
+      "basis": [
+        {"record": {"id": "C005", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR008"}
+      ]
+    },
+    {
+      "id": "R010",
+      "relationshipRevision": 1,
+      "from": {"id": "P001", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "complements",
+      "scope": "Looking behind a measure of channel use",
+      "rationale": "P001 asks whether an actual response is possible, a different question from whether people used the information channel.",
+      "basis": [
+        {"record": {"id": "P001", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"}
+      ]
+    },
+    {
+      "id": "R011",
+      "relationshipRevision": 1,
+      "from": {"id": "P002", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "complements",
+      "scope": "Keeping a plausible response separate from demonstrated benefit",
+      "rationale": "P002 asks which changes were observed, even when P001 identifies an apparently workable response.",
+      "basis": [
+        {"record": {"id": "P002", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"}
+      ]
+    },
+    {
+      "id": "R012",
+      "relationshipRevision": 1,
+      "from": {"id": "P002", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "tension",
+      "scope": "Evidence burden can consume delivery capacity",
+      "rationale": "Both notes flag the possibility that burdensome measurement weakens the ability to respond. The implication is to choose proportionate evidence.",
+      "basis": [
+        {"record": {"id": "P002", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"},
+        {"record": {"id": "P001", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"}
+      ]
+    },
+    {
+      "id": "R013",
+      "relationshipRevision": 1,
+      "from": {"id": "L001", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "questions",
+      "scope": "Whose needs, influence and costs shape the response?",
+      "rationale": "P001 uses this lens to ask about voice and costs. The question supplies neither empirical support nor framework conformance.",
+      "basis": [
+        {"record": {"id": "P001", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"}
+      ]
+    },
+    {
+      "id": "R014",
+      "relationshipRevision": 1,
+      "from": {"id": "L002", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "questions",
+      "scope": "What environmental burdens might follow from the response?",
+      "rationale": "P001 invites an environmental inquiry without assigning a local share of the global boundaries.",
+      "basis": [
+        {"record": {"id": "P001", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"}
+      ]
+    },
+    {
+      "id": "R015",
+      "relationshipRevision": 1,
+      "from": {"id": "L001", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "questions",
+      "scope": "What unmet needs or unequal burdens could visible benefits conceal?",
+      "rationale": "P002 invites the lens to reveal missing questions. It does not supply an unmeasured outcome or affected people's consent.",
+      "basis": [
+        {"record": {"id": "P002", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"}
+      ]
+    },
+    {
+      "id": "R016",
+      "relationshipRevision": 1,
+      "from": {"id": "L002", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "questions",
+      "scope": "Which environmental pressures were actually examined?",
+      "rationale": "P002 uses this question to check whether a positive label conceals an unexamined environmental effect.",
+      "basis": [
+        {"record": {"id": "P002", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"}
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "SR001",
+      "record": {"id": "C001", "recordRevision": 1},
+      "anchor": "context-and-theory-provenance",
+      "role": "programme_theory",
+      "work": {
+        "title": "Development and Implementation of South Asia's First Heat-Health Action Plan in Ahmedabad",
+        "author": "Knowlton et al.", "publisher": "International Journal of Environmental Research and Public Health",
+        "revision": "2014-03-25; DOI 10.3390/ijerph110403473",
+        "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4024996/"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "Article text, especially section 3.1 on the published logic model.",
+      "rights": "The article states CC BY 3.0. Some graphics carry separate permission credits.",
+      "limits": "The original plan and supplementary model graphic were not inspected. A published intended pathway does not establish delivery."
+    },
+    {
+      "id": "SR002",
+      "record": {"id": "C001", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "implementation_account",
+      "work": {
+        "title": "Development and Implementation of South Asia's First Heat-Health Action Plan in Ahmedabad",
+        "author": "Knowlton et al.", "publisher": "International Journal of Environmental Research and Public Health",
+        "revision": "2014-03-25; DOI 10.3390/ijerph110403473",
+        "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4024996/"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "Article text, especially sections 2.6 and 3.5 on design, responsibilities and the exercise.",
+      "rights": "The article states CC BY 3.0. Some graphics carry separate permission credits.",
+      "limits": "Programme-linked implementation account. It is the same work as SR001 and does not isolate effects of the response arrangements."
+    },
+    {
+      "id": "SR003",
+      "record": {"id": "C001", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "observational_evaluation",
+      "work": {
+        "title": "Building Resilience to Climate Change: Pilot Evaluation of the Impact of India's First Heat Action Plan on All-Cause Mortality",
+        "author": "Hess et al.", "publisher": "Journal of Environmental and Public Health",
+        "revision": "2018-11-01; DOI 10.1155/2018/7973519",
+        "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6236972/"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "Methods, Tables 1–2, discussion, affiliations and disclosures.",
+      "rights": "The article states a Creative Commons Attribution licence. The version was not established in the note.",
+      "limits": "Pre/post comparison without an untreated-city comparator. Overlapping programme involvement and no raw-data reanalysis."
+    },
+    {
+      "id": "SR004",
+      "record": {"id": "C002", "recordRevision": 1},
+      "anchor": "context-and-theory-provenance",
+      "role": "programme_theory",
+      "work": {
+        "title": "Unpacking Making All Voices Count's Research & Evidence Strategy",
+        "author": "Making All Voices Count programme account", "publisher": "Making All Voices Count",
+        "revision": "Publisher account dated 2015-06-11",
+        "locator": "https://www.makingallvoicescount.org/news/unpacking-making-all-voices-counts-research-evidence-strategy/"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "Theory prose, research themes, partner and funder information.",
+      "rights": "No explicit content reuse licence was observed on the inspected page.",
+      "limits": "The strategy document and graphic were not inspected. The account describes intended change."
+    },
+    {
+      "id": "SR005",
+      "record": {"id": "C002", "recordRevision": 1},
+      "anchor": "reported-learning-and-limits",
+      "role": "publisher_reported_learning",
+      "work": {
+        "title": "ICT-facilitated accountability and engagement in health systems",
+        "author": "Making All Voices Count publisher summary", "publisher": "Making All Voices Count",
+        "revision": "Publisher page added 2017-07-10; full report edition unverified",
+        "locator": "https://www.makingallvoicescount.org/publication/ict-facilitated-accountability-engagement-health-systems-review-making-voices-count-mhealth-accountability-projects/"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "Publisher description and key-findings summary; the full 40-page review was not inspected.",
+      "rights": "No explicit content reuse licence was observed on the summary page. The report's reuse terms were not verified.",
+      "limits": "The programme's publisher reported learning from seven projects. Independence, methods and durable accountability effects were not established."
+    },
+    {
+      "id": "SR006",
+      "record": {"id": "C003", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "randomised_evaluation",
+      "work": {
+        "title": "Mainstreaming an Effective Intervention",
+        "author": "Banerjee, Banerji, Berry, Duflo, Kannan, Mukherji, Shotland and Walton", "publisher": "National Bureau of Economic Research",
+        "revision": "Working Paper 22746, October 2016; DOI 10.3386/w22746",
+        "locator": "https://www.nber.org/system/files/working_papers/w22746/w22746.pdf"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "Design and findings, Tables 3 and 5, attrition and disclosures. Table 3 contains the Uttar Pradesh materials-only comparison.",
+      "rights": "The inspected working paper states author copyright and limited quotation permission. No general PDF redistribution permission was recorded.",
+      "limits": "Packages were tested as delivered. A Pratham coauthor participated in design, implementation and review. No independent reanalysis or substitution of the later journal edition."
+    },
+    {
+      "id": "SR007",
+      "record": {"id": "C004", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "randomised_evaluation",
+      "work": {
+        "title": "National At Home/Chez Soi Final Report",
+        "author": "Goering et al., national research team", "publisher": "Mental Health Commission of Canada",
+        "revision": "2014 national final report",
+        "locator": "https://mentalhealthcommission.ca/wp-content/uploads/2021/09/mhcc_at_home_report_national_cross-site_eng_2_0.pdf"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "Summary, housing, clinical and cost findings and methods; especially printed pp. 17–30, 36–38 and 43–44.",
+      "rights": "The report bears ©2014 MHCC. No open reuse licence was established.",
+      "limits": "Two-year results from the combined offer and support package. Unequal follow-up and implementer involvement; no independent reanalysis."
+    },
+    {
+      "id": "SR008",
+      "record": {"id": "C005", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "randomised_evaluation",
+      "work": {
+        "title": "Effect of a community-led sanitation intervention on child diarrhoea and child growth in rural Mali",
+        "author": "Pickering, Djebbari, Lopez, Coulibaly and Alzua", "publisher": "The Lancet Global Health",
+        "revision": "2015;3:e701–e711; DOI 10.1016/S2214-109X(15)00144-8",
+        "locator": "https://archive.ids.ac.uk/clts/sites/communityledtotalsanitation.org/files/RCT_CLTS_Mali_2015.pdf"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "Public archived article, especially methods, Tables 2–4, discussion and disclosures.",
+      "rights": "The inspected PDF states CC BY-NC-ND. The licence version was not established.",
+      "limits": "Dry-season follow-up, mixed outcomes and a Table 2 numerator inconsistency. Supplements and registry history were not inspected."
+    },
+    {
+      "id": "SR009",
+      "record": {"id": "C003", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "implementation_account",
+      "work": {
+        "title": "Mainstreaming an Effective Intervention",
+        "author": "Banerjee, Banerji, Berry, Duflo, Kannan, Mukherji, Shotland and Walton", "publisher": "National Bureau of Economic Research",
+        "revision": "Working Paper 22746, October 2016; DOI 10.3386/w22746",
+        "locator": "https://www.nber.org/system/files/working_papers/w22746/w22746.pdf"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "The working paper's implementation and process discussion about protected time and practical support.",
+      "rights": "The inspected working paper states author copyright and limited quotation permission. No general PDF redistribution permission was recorded.",
+      "limits": "This is the trial authors' process interpretation. It does not separately estimate the effects of time or support and is the same work cited as SR006."
+    }
+  ]
+}

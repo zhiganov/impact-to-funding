@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { commandEnvironment, prepareRuntimeSource } from './runtime-source.mjs';
 
 export { checkRuntimeSource, prepareRuntimeSnapshot } from './runtime-source.mjs';
@@ -24,9 +25,8 @@ export async function checkLibraryStdio({ server, snapshot, expectedCommit, cwd,
   nodeExecutable = process.execPath, clientRequire, clientInfo }) {
   const { Client } = await import(pathToFileURL(clientRequire.resolve('@modelcontextprotocol/client')).href);
   const { StdioClientTransport } = await import(pathToFileURL(clientRequire.resolve('@modelcontextprotocol/client/stdio')).href);
-  const practiceSnapshot = JSON.parse(readFileSync(snapshot, 'utf8')).practiceSnapshot;
+  const { practiceSnapshot, relationshipSnapshot } = JSON.parse(readFileSync(snapshot, 'utf8'));
   const operations = ['library_info', 'search_references', 'get_reference'];
-  if (practiceSnapshot) operations.push('search_practices');
   const client = new Client(clientInfo, { versionNegotiation: { mode: 'legacy' } });
   const transport = new StdioClientTransport({ command: nodeExecutable,
     args: [server, '--snapshot', snapshot], cwd, stderr: 'pipe',
@@ -38,7 +38,9 @@ export async function checkLibraryStdio({ server, snapshot, expectedCommit, cwd,
     await client.connect(transport, options);
     const { tools } = await client.listTools(undefined, options);
     const names = tools.map((tool) => tool.name).sort();
-    const expectedNames = practiceSnapshot ? [...operations, 'get_practice'] : [...operations];
+    const expectedNames = [...operations];
+    if (practiceSnapshot) expectedNames.push('search_practices', 'get_practice');
+    if (relationshipSnapshot) expectedNames.push('search_relationships', 'get_relationship', 'get_source');
     if (JSON.stringify(names) !== JSON.stringify(expectedNames.sort())) {
       throw new Error('Unexpected library tool inventory');
     }
@@ -69,6 +71,7 @@ export async function checkLibraryStdio({ server, snapshot, expectedCommit, cwd,
         || Boolean(exercise) !== (available.length > 0)) {
         throw new Error('Practice coverage differs from the selected prepared snapshot');
       }
+      operations.push('search_practices');
       if (exercise) {
         const practice = await call('get_practice', { id: exercise.id, revision: exercise.recordRevision, snapshotId });
         const returned = practice.data.record;
@@ -80,6 +83,60 @@ export async function checkLibraryStdio({ server, snapshot, expectedCommit, cwd,
           throw new Error('Practice text differs from the selected prepared snapshot');
         }
         operations.push('get_practice');
+      }
+    }
+    if (relationshipSnapshot) {
+      const { snapshotId, relationships, sources } = relationshipSnapshot;
+      const available = relationships.filter((record) => record.available);
+      const source = sources.find((record) => record.available);
+      const anchor = available[0]?.to ?? { id: item.id, recordRevision: item.recordRevision };
+      const incoming = available.filter(({ to }) => to.id === anchor.id)
+        .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+      const result = await call('search_relationships', {
+        snapshotId, anchorId: anchor.id, anchorRevision: anchor.recordRevision, direction: 'incoming', limit: 1,
+      });
+      const cursorIsExpected = incoming.length > 1 ? typeof result.data.nextCursor === 'string' : result.data.nextCursor === null;
+      if (result.snapshotId !== snapshotId || result.librarySnapshotId !== info.snapshotId
+        || !isDeepStrictEqual(result.data.anchor, anchor)
+        || result.coverage.relationships.declared !== relationships.length
+        || result.coverage.relationships.available !== available.length
+        || result.coverage.sources.declared !== sources.length
+        || result.coverage.sources.available !== sources.filter((record) => record.available).length
+        || !cursorIsExpected) {
+        throw new Error('Relationship search metadata differs from the selected prepared snapshot');
+      }
+      operations.push('search_relationships');
+      const [example] = incoming;
+      const expectedItems = example ? [{
+        id: example.id, relationshipRevision: example.relationshipRevision, from: example.from,
+        to: example.to, relation: example.relation, scope: example.scope,
+      }] : [];
+      if (!isDeepStrictEqual(result.data.items, expectedItems)) {
+        throw new Error('Relationship search results differ from the selected prepared snapshot');
+      }
+      if (example) {
+        const { id, relationshipRevision } = example;
+        const detail = await call('get_relationship', { id, revision: relationshipRevision, snapshotId });
+        const { author, status, basis, ...returned } = detail.data.relationship;
+        const { available, basis: expectedBasis, ...expected } = example;
+        const boundBasis = expectedBasis.map((entry) => !entry.sourceRefId ? entry : {
+          ...entry, sourceAvailability: sources.some((candidate) => candidate.id === entry.sourceRefId && candidate.available)
+            ? 'available' : 'unavailable',
+        });
+        if (detail.snapshotId !== snapshotId || !isDeepStrictEqual(returned, expected)
+          || !isDeepStrictEqual(basis, boundBasis) || author.name !== 'Impact to Funding'
+          || author.role !== 'library_editor' || status !== 'candidate_interpretation') {
+          throw new Error('Relationship detail differs from the selected prepared snapshot');
+        }
+        operations.push('get_relationship');
+      }
+      if (source) {
+        const detail = await call('get_source', { id: source.id, snapshotId });
+        const { available, ...expected } = source;
+        if (detail.snapshotId !== snapshotId || !isDeepStrictEqual(detail.data.source, expected)) {
+          throw new Error('Source details differ from the selected prepared snapshot');
+        }
+        operations.push('get_source');
       }
     }
     return { status: 'passed', transport: 'stdio', sourceCommit: expectedCommit,
