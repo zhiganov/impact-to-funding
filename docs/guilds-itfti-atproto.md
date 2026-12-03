@@ -109,8 +109,9 @@ exchange that requires them, and a deliberate format decision.
 
 The [Groups introduction][A1] shows the idea: one group identity and its
 relationships can serve several apps. The [Groups proposal][A2] leaves
-governance out of scope. The [Spaces proposal][A3] controls access but doesn't
-encrypt content end to end. These are proposals, not a working ItFtI setup.
+governance out of scope. [Spaces][A3], in beta since 1 December 2026, controls
+access but doesn't encrypt content end to end. Groups is still a proposal, and
+there's no working ItFtI setup.
 
 | Protocol piece | Possible guild use | Keep in mind |
 |---|---|---|
@@ -131,7 +132,7 @@ a supported access boundary, publish a separate curated view, or leave the
 material out. Hosts and authorised apps can read the data, and group access
 doesn't permit sending it to an AI provider or a funding service.
 
-In the Spaces proposal, private records are authenticated with MACs, which only
+In Spaces, private records are authenticated with MACs, which only
 the parties involved can check. They aren't public signatures. Signatures, MACs,
 CIDs and DIDs show where a record came from. None proves it's true, independent
 or impactful.
@@ -232,7 +233,7 @@ participant is represented.
 [G2]: https://paragraph.com/@guildguild/the-prestige-ponzi-and-the-guild-response
 [A1]: https://atproto.com/blog/atmospheric-groups-intro
 [A2]: https://tangled.org/opensocial.group/proposal/blob/2b41a9bf9171c03a1aa5ee26c6e39823ba27c79d/proposal.md
-[A3]: https://github.com/bluesky-social/proposals/blob/9e86df35b17f828294333a4c5b95dce22bcbf323/0016-permissioned-data/README.md
+[A3]: https://github.com/bluesky-social/proposals/blob/9624615ac48b9c77ee1a37967e3dc8c13865dfc9/0016-permissioned-data/README.md
 [I8]: https://github.com/zhiganov/impact-to-funding/issues/8
 [I9]: https://github.com/zhiganov/impact-to-funding/issues/9
 [I10]: https://github.com/zhiganov/impact-to-funding/issues/10
