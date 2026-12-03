@@ -1,8 +1,10 @@
 # Projects and guilds on ATProto: record design
 
 **Date:** 2026-12-03. **Status:** a design, with draft lexicons in
-[`tools/itfti-records`](../tools/itfti-records/README.md). Nothing is published
-and nothing has run against a real PDS or group. All examples are fictional.
+[`tools/itfti-records`](../tools/itfti-records/README.md). Nothing is published.
+The member-space design ran on a local PDS 0.6.1 on 2026-12-03, with invented
+accounts ([stage A results](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7372257812)); groups haven't been tried. All examples are
+fictional.
 
 ItF needs projects and guilds that several people contribute to. This design
 gives them one set of record types that work in three places:
@@ -92,6 +94,17 @@ Names are proposals. They follow the live `org.itfti.profile`.
   model without separate consent.
 - **Leaving keeps history.** Removing a member stops new access. Their past
   records stay in their own repo, and copies held by readers can remain.
+- **Read through the writer set.** Removing a member doesn't stop their own
+  PDS accepting new records into the space. The space host's writer set marks
+  them as removed, so an app reads the writer set first and ignores repos it
+  lists as removed. Found in stage A.
+- **Label former members' records.** After removal, other members can still
+  read the person's earlier records. An app shows them as from a former
+  member, not as current work.
+- **A refusal looks like absence.** A non-member gets "not found" whether the
+  space exists or not, both when reading and when asking for access. An app
+  can't tell "access denied" from "deleted" by the error alone, so it says
+  "not found or no access".
 - **Governance stays with the group.** The Groups spec leaves it out of
   scope. `org.itfti.decision` records what a group decided under its own rule;
   it doesn't choose the rule.
@@ -125,8 +138,9 @@ only; nothing was run.
 
 1. Done: draft lexicons and fictional examples, validated, in
    [`tools/itfti-records`](../tools/itfti-records/README.md).
-2. Try the records locally: a member space on a disposable PDS 0.6.x, then
-   the same records in a group on group-host's local setup (#21).
+2. Partly done: the records worked in a member space on a local PDS 0.6.1
+   ([stage A](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7372257812)). Next is the same records in a group on group-host's local
+   setup (#21).
 3. Decide the namespace before publishing anything (#10).
 
 ## Sources

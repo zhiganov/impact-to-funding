@@ -1,8 +1,8 @@
 # Groups pilot plan: shared work on a local PDS, then in a local group
 
 **Date:** 2026-12-03. **For:** [#21](https://github.com/zhiganov/impact-to-funding/issues/21)'s
-first acceptance item. **Status:** a plan. Nothing has run. Running it needs the
-approvals listed below.
+first acceptance item. **Status:** stage A ran on 2026-12-03 and all nine steps
+passed ([results](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7372257812)). Stages B and C haven't run and need their own approval.
 
 The pilot checks whether ItF's project and guild records
 ([`tools/itfti-records`](../../tools/itfti-records/README.md), from #177) work
@@ -45,7 +45,8 @@ the first thing stage B finds out.
 
 ## Stage A: a member space on a local PDS
 
-Accounts: `project.test` (the project), `mira.test` and `ren.test`
+Accounts: `project.test` (the project; `project` is a reserved handle, so the
+run used `opendoor.test`), `mira.test` and `ren.test`
 (contributors), `outsider.test` (never a member). All invented.
 
 | Step | What it shows | Evidence kept |
