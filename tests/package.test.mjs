@@ -132,6 +132,22 @@ test('support-brief routing is optional and the shared funding reference leaves 
   assert.match(playbook, /A named or completed\s+theory of change is optional/i);
 });
 
+test('a role with no fixed outputs is a legitimate support request', () => {
+  const funding = readFileSync(path.join(root, 'references/funding-and-review.md'), 'utf8');
+  const playbook = readFileSync(path.join(root, 'playbooks/support-brief.md'), 'utf8');
+  const report = readFileSync(path.join(root, 'assets/report.md'), 'utf8');
+  const example = readFileSync(path.join(root, 'examples/role-request.md'), 'utf8');
+  assert.match(funding, /### A role, not a deliverable/);
+  assert.match(funding, /Don't\s+invent deliverables or milestones/);
+  assert.match(funding, /Don't assume a funder accepts them/);
+  assert.match(funding, /review points and signs it isn't working/i);
+  assert.match(playbook, /\*\*Terms of support:\*\*/);
+  assert.match(playbook, /funding-and-review\.md#a-role-not-a-deliverable/);
+  assert.match(report, /start from what was tried/);
+  assert.match(example, /Entirely fictional/);
+  assert.match(example, /not model responses or behavioural test results/);
+});
+
 test('GitHub sponsorship source routing is optional and preserves drafting boundaries', () => {
   const skill = readFileSync(path.join(root, 'SKILL.md'), 'utf8');
   const playbook = readFileSync(path.join(root, 'playbooks/github-sponsorship.md'), 'utf8');

@@ -20,6 +20,10 @@ needs no legal identity.
   language if useful. Give known amounts, currency, period and cost basis; otherwise
   say what is unknown. Include capacity, dependencies and learning or progress
   plans where they matter. Do not invent commitments or deadlines.
+- **Terms of support:** Record any terms the person wants or a funder sets, such as
+  unrestricted use, no steering, restriction to named costs, or reporting
+  conditions. Use their actual words and leave unknown terms unknown. For a role
+  with no fixed outputs, see [funding and review](../references/funding-and-review.md#a-role-not-a-deliverable).
 - **Recipient and authority:** Identify the intended recipient and their actual
   authority where known. A fiscal host may be relevant to a particular opportunity;
   use facts and terms for that opportunity rather than assuming a host or its fees

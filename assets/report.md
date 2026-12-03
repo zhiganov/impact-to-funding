@@ -10,6 +10,8 @@
 
 The useful change expected, activities/milestones, dependencies and assumptions. Separate delivery targets from intended outcomes.
 
+If the work is a role with no fixed plan, say so and start from what was tried. That isn't a missing plan.
+
 ## Contribution view, if relevant
 
 Use the [contribution guidance](../references/contributions.md) for a personal or selected-portfolio report. Reference the relevant shared project theories/versions and actual role/period rather than copying each theory. Note changed fit, capacity conflicts, shared work and evidence limits; personal motivations are optional/private. Omit this section for project-only reporting when unnecessary.
@@ -18,7 +20,7 @@ Use the [contribution guidance](../references/contributions.md) for a personal o
 
 | Prior intention | Observed result/failure/unknown | Evidence ID, date and inspection limits | Outcome versus output; other contributors and alternatives | Implication for the next decision |
 |---|---|---|---|---|
-| Retain abandoned/blocked intentions too | Do not infer missing results | Link only appropriately shareable evidence | No exclusive credit for joint work | Continue/change/support-existing/defer/stop |
+| Retain abandoned/blocked intentions too; for a role, what was tried | Do not infer missing results | Link only appropriately shareable evidence | No exclusive credit for joint work | Continue/change/support-existing/defer/stop |
 
 ## Evidence and actual review
 
