@@ -1,5 +1,5 @@
 {
-  "mappingRevision": "itf.relationship.mapping/1",
+  "mappingRevision": "itf.relationship.mapping/2",
   "bindings": {
     "C001": "c9d6c060c18ad4f0bc2b4b0632c943fc8e99f2b055ddc46ff0594555e014bd0d",
     "C002": "3213a726b9bdcb61274c51d2837757f8a1edb90c99221c6dbf0d9ed967a91cde",
@@ -39,14 +39,15 @@
     },
     {
       "id": "R003",
-      "relationshipRevision": 1,
+      "relationshipRevision": 2,
       "from": {"id": "C003", "recordRevision": 1},
       "to": {"id": "P001", "recordRevision": 1},
       "relation": "informs",
       "scope": "Making assessment usable in classroom practice",
       "rationale": "Contrast among tested teaching packages and the process account make protected time and practical support worth examining. Those comparisons do not isolate individual components.",
       "basis": [
-        {"record": {"id": "C003", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR006"}
+        {"record": {"id": "C003", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR006"},
+        {"record": {"id": "C003", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR009"}
       ]
     },
     {
@@ -230,7 +231,7 @@
       "id": "SR002",
       "record": {"id": "C001", "recordRevision": 1},
       "anchor": "findings-and-limits",
-      "role": "publisher_reported_learning",
+      "role": "implementation_account",
       "work": {
         "title": "Development and Implementation of South Asia's First Heat-Health Action Plan in Ahmedabad",
         "author": "Knowlton et al.", "publisher": "International Journal of Environmental Research and Public Health",
@@ -302,7 +303,7 @@
         "locator": "https://www.nber.org/system/files/working_papers/w22746/w22746.pdf"
       },
       "inspectedOn": "2026-11-08", "accessAtInspection": "public",
-      "inspectedMaterial": "Design, findings and process discussion, Tables 3 and 5, attrition and disclosures. Table 3 contains the Uttar Pradesh materials-only comparison.",
+      "inspectedMaterial": "Design and findings, Tables 3 and 5, attrition and disclosures. Table 3 contains the Uttar Pradesh materials-only comparison.",
       "rights": "The inspected working paper states author copyright and limited quotation permission. No general PDF redistribution permission was recorded.",
       "limits": "Packages were tested as delivered. A Pratham coauthor participated in design, implementation and review. No independent reanalysis or substitution of the later journal edition."
     },
@@ -337,6 +338,22 @@
       "inspectedMaterial": "Public archived article, especially methods, Tables 2–4, discussion and disclosures.",
       "rights": "The inspected PDF states CC BY-NC-ND. The licence version was not established.",
       "limits": "Dry-season follow-up, mixed outcomes and a Table 2 numerator inconsistency. Supplements and registry history were not inspected."
+    },
+    {
+      "id": "SR009",
+      "record": {"id": "C003", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "implementation_account",
+      "work": {
+        "title": "Mainstreaming an Effective Intervention",
+        "author": "Banerjee, Banerji, Berry, Duflo, Kannan, Mukherji, Shotland and Walton", "publisher": "National Bureau of Economic Research",
+        "revision": "Working Paper 22746, October 2016; DOI 10.3386/w22746",
+        "locator": "https://www.nber.org/system/files/working_papers/w22746/w22746.pdf"
+      },
+      "inspectedOn": "2026-11-08", "accessAtInspection": "public",
+      "inspectedMaterial": "The working paper's implementation and process discussion about protected time and practical support.",
+      "rights": "The inspected working paper states author copyright and limited quotation permission. No general PDF redistribution permission was recorded.",
+      "limits": "This is the trial authors' process interpretation. It does not separately estimate the effects of time or support and is the same work cited as SR006."
     }
   ]
 }

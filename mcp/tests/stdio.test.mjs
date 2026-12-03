@@ -303,7 +303,7 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
         assert.notEqual(page.snapshotId, batch.snapshotId);
         assert.deepEqual(page.coverage, {
           relationships: { status: 'complete', declared: 16, available: 16 },
-          sources: { status: 'complete', declared: 8, available: 8 },
+          sources: { status: 'complete', declared: 9, available: 9 },
         });
         assert.equal(page.data.items[0].id, 'R001');
         const continued = { ...incoming, snapshotId: page.snapshotId, limit: 1, cursor: page.data.nextCursor };
@@ -333,6 +333,12 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
         assert.match(source.work.revision, /Working Paper 22746, October 2016/);
         assert.match(source.inspectedMaterial, /Tables 3 and 5/);
         assert.match(source.rights, /redistribution/);
+        const delivery = await call('get_relationship', { id: 'R003', snapshotId: page.snapshotId });
+        const workIds = delivery.data.relationship.basis.map((entry) => entry.sourceRefId);
+        assert.deepEqual(workIds, ['SR006', 'SR009']);
+        const process = (await call('get_source', { id: workIds[1], snapshotId: page.snapshotId })).data.source;
+        assert.deepEqual(process.work, source.work);
+        assert.equal(process.role, 'implementation_account');
         await call('get_relationship', { id: challenge.id, revision: 2 }, 'revision_unavailable');
         assert.deepEqual((await call('search_relationships', { ...incoming, direction: 'outgoing',
           relation: 'challenges' })).data.items, []);
@@ -404,6 +410,7 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
     // Same revision label but a note digest differs from the reviewed mapping.
     relationMapping.bindings.C001 = '0'.repeat(64);
     relationMapping.sources.find(({ id }) => id === 'SR006').work.locator = ['invalid'];
+    delete relationMapping.relationships.find(({ id }) => id === 'R016').from;
     const partialRelationships = createRelationshipSnapshot(legacy, relationMapping);
     const partialRelationsPath = join(directory, 'partial-relationships.json');
     await writeFile(partialRelationsPath, JSON.stringify({ ...legacy, practiceSnapshot, relationshipSnapshot: partialRelationships }));
@@ -413,14 +420,18 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
       const search = await call('search_relationships', { anchorId: 'P001', direction: 'incoming' });
       assert.notEqual(search.snapshotId, relationshipSnapshot.snapshotId);
       assert.equal(search.data.anchorCoverage, 'partial');
-      assert.equal(search.coverage.relationships.available, 14);
-      assert.equal(search.coverage.sources.available, 4);
+      assert.equal(search.coverage.relationships.available, 13);
+      assert.equal(search.coverage.sources.available, 5);
       assert.ok(!search.data.items.some(({ id }) => id === 'R001'));
       const challenge = await call('get_relationship', { id: 'R004', snapshotId: search.snapshotId });
       assert.equal(challenge.data.relationship.basis[0].sourceAvailability, 'unavailable');
       const missingSource = await call('get_source', { id: 'SR006', snapshotId: search.snapshotId }, 'record_unavailable');
       assert.deepEqual(missingSource.coverage, search.coverage);
+      const unresolvedAnchor = await call('search_relationships', { anchorId: 'P003' });
+      assert.equal(unresolvedAnchor.data.anchorCoverage, 'partial');
+      assert.deepEqual(unresolvedAnchor.data.items, []);
       await call('get_relationship', { id: 'R001' }, 'record_unavailable');
+      await call('get_relationship', { id: 'R016' }, 'record_unavailable');
       await call('get_source', { id: 'SR999' }, 'not_found');
       await call('search_relationships', { anchorId: 'P001', snapshotId: relationshipSnapshot.snapshotId }, 'snapshot_unavailable');
       assert.equal((await call('library_info')).snapshotId, legacy.snapshotId);

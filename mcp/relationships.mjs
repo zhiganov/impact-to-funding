@@ -7,7 +7,8 @@ import {
 export const RELATION_VERSION = 'itf.relationship/0.1-draft';
 export const RELATION_TYPES = ['informs', 'challenges', 'complements', 'tension', 'questions'];
 export const SOURCE_ROLES = [
-  'programme_theory', 'publisher_reported_learning', 'observational_evaluation', 'randomised_evaluation',
+  'programme_theory', 'implementation_account', 'publisher_reported_learning',
+  'observational_evaluation', 'randomised_evaluation',
 ];
 export const DIRECTIONS = ['incoming', 'outgoing', 'both'];
 const FORMAT = 'itf.relationship.snapshot/1';
@@ -215,7 +216,10 @@ export class RelationshipLibrary {
         args.relation ?? null, args.limit ?? BOUNDS.defaultPageSize]);
       const page = paginate(matches, args, this.#key, key);
       if (!page) return fail('invalid_cursor');
-      const anchorCoverage = attached.length === 0 ? 'unmapped' : available.length < attached.length ? 'partial' : 'mapped';
+      // An unreadable endpoint cannot be ruled out for any anchor.
+      const unattributed = snapshot.relationships.some((item) => !item.from || !item.to);
+      const anchorCoverage = unattributed || available.length < attached.length ? 'partial'
+        : attached.length > 0 ? 'mapped' : 'unmapped';
       return success({
         anchor: { id: anchor.id, recordRevision: anchor.recordRevision },
         anchorCoverage, items: page.items.map(summary), nextCursor: page.nextCursor,

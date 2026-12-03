@@ -87,16 +87,33 @@ export async function checkLibraryStdio({ server, snapshot, expectedCommit, cwd,
     }
     if (relationshipSnapshot) {
       const { snapshotId, relationships, sources } = relationshipSnapshot;
-      const example = relationships.find((record) => record.available);
+      const available = relationships.filter((record) => record.available);
       const source = sources.find((record) => record.available);
-      const anchorId = example?.to.id ?? item.id;
-      const result = await call('search_relationships', { snapshotId, anchorId, direction: 'incoming' });
+      const anchor = available[0]?.to ?? { id: item.id, recordRevision: item.recordRevision };
+      const incoming = available.filter(({ to }) => to.id === anchor.id)
+        .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+      const result = await call('search_relationships', {
+        snapshotId, anchorId: anchor.id, anchorRevision: anchor.recordRevision, direction: 'incoming', limit: 1,
+      });
+      const cursorIsExpected = incoming.length > 1 ? typeof result.data.nextCursor === 'string' : result.data.nextCursor === null;
       if (result.snapshotId !== snapshotId || result.librarySnapshotId !== info.snapshotId
-        || result.coverage.relationships.available !== relationships.filter((record) => record.available).length
-        || result.coverage.sources.available !== sources.filter((record) => record.available).length) {
-        throw new Error('Relationship coverage differs from the selected prepared snapshot');
+        || !isDeepStrictEqual(result.data.anchor, anchor)
+        || result.coverage.relationships.declared !== relationships.length
+        || result.coverage.relationships.available !== available.length
+        || result.coverage.sources.declared !== sources.length
+        || result.coverage.sources.available !== sources.filter((record) => record.available).length
+        || !cursorIsExpected) {
+        throw new Error('Relationship search metadata differs from the selected prepared snapshot');
       }
       operations.push('search_relationships');
+      const [example] = incoming;
+      const expectedItems = example ? [{
+        id: example.id, relationshipRevision: example.relationshipRevision, from: example.from,
+        to: example.to, relation: example.relation, scope: example.scope,
+      }] : [];
+      if (!isDeepStrictEqual(result.data.items, expectedItems)) {
+        throw new Error('Relationship search results differ from the selected prepared snapshot');
+      }
       if (example) {
         const { id, relationshipRevision } = example;
         const detail = await call('get_relationship', { id, revision: relationshipRevision, snapshotId });
@@ -108,7 +125,7 @@ export async function checkLibraryStdio({ server, snapshot, expectedCommit, cwd,
         });
         if (detail.snapshotId !== snapshotId || !isDeepStrictEqual(returned, expected)
           || !isDeepStrictEqual(basis, boundBasis) || author.name !== 'Impact to Funding'
-          || status !== 'candidate_interpretation' || result.data.items.length === 0) {
+          || author.role !== 'library_editor' || status !== 'candidate_interpretation') {
           throw new Error('Relationship detail differs from the selected prepared snapshot');
         }
         operations.push('get_relationship');

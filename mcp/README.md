@@ -146,7 +146,9 @@ Relationship and source coverage report available counts against declared
 entries. `mapped`, `partial` and `unmapped` describe the anchor's relationship
 coverage independently of its search filters. A mapped anchor can return zero
 matches. `unmapped` means the prepared mapping declares no link for that
-anchor; read the Markdown for any other authored connection. A declared
+anchor. If a malformed link has an unreadable endpoint, anchor coverage is
+`partial` because the link cannot be ruled out. Read the Markdown for any other
+authored connection. A declared
 unavailable entry returns `record_unavailable`; an unknown ID returns
 `not_found`. An exact revision or snapshot mismatch returns
 `revision_unavailable` or `snapshot_unavailable`, respectively. A relationship
