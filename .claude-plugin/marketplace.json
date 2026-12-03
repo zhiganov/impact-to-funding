@@ -8,11 +8,11 @@
     {
       "name": "itf",
       "description": "Impact to Funding: the skill and its optional local reference-library MCP, as one Claude Code plugin.",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "source": {
         "source": "archive",
-        "url": "https://github.com/zhiganov/impact-to-funding/releases/download/v0.7.0/itf-claude-plugin-v0.7.0.zip",
-        "sha256": "0f5528d190ea8c7bd407397bcfe2700533deb4a6409434a980d96ba77149d765"
+        "url": "https://github.com/zhiganov/impact-to-funding/releases/download/v0.8.0/itf-claude-plugin-v0.8.0.zip",
+        "sha256": "9d681e98a51fff9f9cbe4446334650262a49671ef3e15e52b90bd1eabdfa141e"
       }
     }
   ]
