@@ -1,10 +1,10 @@
 # Optional reference-library MCP
 
-A local, read-only stdio server for `itf.library/0.1-draft`. It exposes exactly
-`search_references`, `get_reference` and `library_info`. It can be used without the
-ItF skill or a funding-service account. The canonical records remain the public
-[Markdown library](../references/library/README.md); this server is an optional
-derived access view, not a new record standard or a hosted service.
+A local, read-only stdio server. `search_references`, `get_reference` and
+`library_info` serve the public [Markdown library](../references/library/README.md).
+When prepared with the practice batch, the server also offers two tools for
+complete exercises from The Necessary Tangle. Any MCP client can use these tools
+without the ItF skill or a funding-service account.
 
 ## Install, prepare, start
 
@@ -25,10 +25,10 @@ node mcp/prepare.mjs --revision "$(git rev-parse HEAD)" --output outputs/library
 node mcp/server.mjs --snapshot outputs/library-snapshot.json
 ```
 
-Preparation reads only committed regular files named in the fixed producer
-[mapping](mapping.json), using the explicit full source commit. It does not fetch
-Git history, source URLs or papers. Index/note revision mismatches are not silently
-relabelled: an invalid index fails preparation, and an unavailable note makes the
+Preparation reads only committed regular files from the [reference mapping](mapping.json)
+and the [practice mapping](practice-content/mapping.json), using the explicit full ItF
+commit. It does not fetch Git history, source URLs or papers. An invalid index
+fails preparation, and an unavailable or mismatched note makes the
 catalogue partial. The output destination must not already exist. Keep prepared
 artifacts outside the distributable source; `outputs/` is ignored.
 
@@ -74,6 +74,43 @@ advertised in `tools/list`. Structured content and the serialised text block car
 the same application JSON; application failures set `isError`, while unknown tools
 and malformed protocol requests remain protocol errors.
 
+## Practise with an imported exercise
+
+The first batch has three exercises: transposing theory, participative inquiry,
+and evaluation and reflexivity. Each has a fictional case, tasks, checks, worked
+answers, repair and retry prompts, and self-review. The pack is alpha material.
+Completing an exercise does not establish professional competence.
+
+The two tools use `itf.practice/0.1-draft`. Snapshots prepared before the import
+still serve the three `itf.library/0.1-draft` tools.
+
+| Tool | Arguments besides optional `contractVersion` | Successful `data` |
+|---|---|---|
+| `search_practices` | Optional `query`, `limit`, `cursor`, `snapshotId` | `items` with source summaries, and `nextCursor` |
+| `get_practice` | Required `id`; optional `revision`, `snapshotId` | `record` with source, rights, limits, full `tasksMarkdown` and `answersMarkdown`, separate SHA-256 digests and the ItF-authored `relationship` |
+
+For example, search with `{"query":"participative","limit":2}`. Pass the
+returned `snapshotId` and item `id` and `recordRevision` (as `revision`) to
+`get_practice`. Show the tasks first; keep the learner's attempts in the client.
+The `inspired_by` link goes from ItF's P003 pattern to the imported exercise.
+Use the link's pinned document URL to read that exact P003 edition.
+
+Search matches literal, normalised tokens against titles, purpose, source name,
+slug and task text, in ID order. It follows the same query and pagination bounds
+as reference search, without `kind`. Practice snapshots have their own identity
+and coverage. Missing or changed exercise text leaves its declared ID unavailable;
+an empty search still reports coverage. Only the loaded snapshot and its exact
+record revisions can be served.
+
+The [committed practice mapping](practice-content/mapping.json) pins both source
+and conversion. The [import review](../docs/library-practice-import-mapping.md)
+records what was preserved. Each exercise is distributed under CC BY-SA 4.0,
+with its original credit and change notice.
+
+When updating an exercise, review the new upstream blob and its terms before
+editing the conversion. Update its source locator, record revision, mapping
+revision and both text digests together. Reconfirm the editorial link to P003.
+
 ## Snapshot and privacy boundaries
 
 - Preparation is an explicit producer operation. Tool calls receive only the
@@ -88,8 +125,9 @@ and malformed protocol requests remain protocol errors.
   changes. Old snapshots are not promised. Pagination tokens are authenticated
   with a process-local random key, bound to the view and search; restarting the
   server invalidates old cursors even for the same view.
-- Missing/corrupt snapshot files produce `snapshot_unavailable` from all three
-  tools, not successful empty catalogues. Startup diagnostics are fixed messages
+- Missing or corrupt reference snapshots produce `snapshot_unavailable` from the
+  three reference tools, not successful empty catalogues. If only the practice
+  section is corrupt, the reference tools still work. Startup diagnostics are fixed messages
   on stderr, not paths or raw parser exceptions. There is no query logging,
   telemetry or persistent cursor store in this implementation.
 - Prepare only deliberately included public notes. Do not use private applications,
@@ -104,7 +142,7 @@ and malformed protocol requests remain protocol errors.
   cross-service link or fee-enrolment signal.
 
 This library server supplies no hosted endpoint, authentication, account enrolment,
-package-registry release, source ingestion or funding-service integration. Hosting it would need
+package-registry release, live source ingestion or funding-service integration. Hosting it would need
 separate operator, access, logging/retention, cost and rate-limit arrangements.
 Public source does not promise unlimited free hosting or create a financial fee.
 

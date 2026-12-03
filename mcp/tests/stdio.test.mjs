@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { Client, ProtocolError, ProtocolErrorCode } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import Ajv from 'ajv';
+import { createPracticeSnapshot } from '../practices.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SERVER = fileURLToPath(new URL('../server.mjs', import.meta.url));
@@ -22,6 +23,7 @@ const SOURCE_REVISION = execFileSync('git', ['commit-tree', execFileSync('git', 
 }).trim();
 const CONTRACT_VERSION = 'itf.library/0.1-draft';
 const TOOL_NAMES = ['get_reference', 'library_info', 'search_references'];
+const BOTH_FAMILIES = ['get_practice', 'get_reference', 'library_info', 'search_practices', 'search_references'];
 const BOUNDS = {
   queryCodePoints: 240, queryTokens: 8, defaultPageSize: 10, maxPageSize: 25,
   maxDocumentBytes: 131072, snapshotIdCharacters: 256, cursorCharacters: 1024,
@@ -80,9 +82,9 @@ async function withServer(t, snapshotPath, cwd, mode, check) {
   }
 }
 
-async function discover(client, options) {
+async function discover(client, options, expectedTools = TOOL_NAMES) {
   const { tools } = await client.listTools(undefined, options);
-  assert.deepEqual(tools.map((tool) => tool.name).sort(), TOOL_NAMES);
+  assert.deepEqual(tools.map((tool) => tool.name).sort(), expectedTools);
   const ajv = new Ajv({ allErrors: true, strict: false });
   return new Map(tools.map((tool) => {
     assert.equal(tool.inputSchema.type, 'object', `${tool.name} inputSchema is an object schema`);
@@ -110,7 +112,8 @@ async function application(client, validators, wire, mode, options, name, args, 
   assert.equal(result.content.length, 1);
   assert.equal(result.content[0].type, 'text');
   assert.deepEqual(JSON.parse(result.content[0].text), payload, 'text retains the entire application JSON');
-  assert.equal(payload.contractVersion, CONTRACT_VERSION);
+  assert.equal(payload.contractVersion, name.endsWith('practice') || name.endsWith('practices')
+    ? 'itf.practice/0.1-draft' : CONTRACT_VERSION);
   assert.match(payload.asOf, /^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/);
   assert.ok(Number.isFinite(Date.parse(payload.asOf)));
   if (errorCode) {
@@ -161,7 +164,7 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
 
     for (const mode of MODES) {
       await withServer(t, snapshotPath, directory, mode, async ({ client, wire, stderr, options }) => {
-        const validators = await discover(client, options);
+        const validators = await discover(client, options, BOTH_FAMILIES);
         const call = (name, args = {}, code) => application(client, validators, wire, mode, options, name, args, code);
         const info = await call('library_info');
         assert.equal(info.snapshotId, snapshot.snapshotId);
@@ -226,12 +229,102 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
           cursor: first.data.nextCursor, snapshotId: first.snapshotId }, 'invalid_cursor');
         await call('search_references', { query: 'the', limit: 1,
           cursor: first.data.nextCursor }, 'invalid_arguments');
+
+        const batch = await call('search_practices', { query: 'Ｎｅｃｅｓｓａｒｙ Ｔａｎｇｌｅ', limit: 1 });
+        const binding = { snapshotId: batch.snapshotId, limit: 1, query: 'necessary tangle' };
+        assert.notEqual(batch.snapshotId, info.snapshotId);
+        assert.deepEqual(batch.coverage, {
+          status: 'complete', declaredRecords: 3, availableRecords: 3, unavailableRecords: 0,
+          limitations: ['Coverage describes this selected exercise batch, not the whole source pack.'],
+        });
+        const next = await call('search_practices', { ...binding, cursor: batch.data.nextCursor });
+        const last = await call('search_practices', { ...binding, cursor: next.data.nextCursor });
+        assert.equal(last.data.nextCursor, null);
+        const summaries = [batch, next, last].map((page) => page.data.items[0]);
+        const exercises = [
+          ['evaluation-and-reflexivity', 'fa4a4183b52128643be8b6beb2455cf4b0231195', 4, 3],
+          ['participative-inquiry', '87ad3cbe61c8847b4aff92742da45c463222f38d', 4, 2],
+          ['transposing-theory', 'cea28d4454e6a1607cacea6af43d18dec08fb51b', 3, 2],
+        ];
+        assert.deepEqual(summaries.map((item) => item.id), exercises.map(([slug]) => `practice:tangle:${slug}`));
+        for (const [index, [slug, blob, steps, checks]] of exercises.entries()) {
+          const { id, recordRevision } = summaries[index];
+          const { data: { record } } = await call('get_practice', { id, revision: recordRevision, snapshotId: batch.snapshotId });
+          assert.equal(record.source.commit, '57f264f607231ad1f2f50773bb21899962d2577c');
+          assert.equal(record.source.blob, blob);
+          assert.match(record.source.pinnedUrl, new RegExp(`/${record.source.commit}/.*${slug}/index\\.html$`));
+          assert.equal(record.source.curator, 'Benjamin P Taylor');
+          assert.equal(record.rights.licence, 'CC BY-SA 4.0');
+          for (const part of ['tasks', 'answers']) {
+            const bytes = sourceBytes(`mcp/practice-content/${slug}-${part}.md`);
+            assert.equal(record[`${part}Markdown`], bytes.toString('utf8'));
+            assert.equal(record[`${part}Sha256`], hash(bytes));
+          }
+          assert.equal([...record.answersMarkdown.matchAll(/^### Compare your work for step /gm)].length, steps);
+          assert.equal([...record.answersMarkdown.matchAll(/^### Answer and reasoning /gm)].length, checks);
+          assert.match(record.answersMarkdown, /^### Compare your repair$/m);
+          assert.match(record.answersMarkdown, /^### Compare the changed case$/m);
+          assert.match(record.tasksMarkdown, /^## Review the process, not just the score$/m);
+          assert.doesNotMatch(record.tasksMarkdown, /^### (?:Compare |Answer and reasoning )/m);
+          assert.deepEqual(record.relationship.to, { id, recordRevision, sourceCommit: record.source.commit, blob });
+          assert.equal(record.relationship.type, 'inspired_by');
+          assert.equal(record.relationship.from.id, 'P003');
+          assert.equal(record.relationship.from.recordRevision, 1);
+          assert.match(record.relationship.from.documentUrl, /\/a75d6967676ff759b3692fec0c00cec7efba9e9d\/references\/library\//);
+          assert.equal(record.relationship.from.snapshotId, undefined);
+        }
+        const exact = { id: summaries[0].id, snapshotId: batch.snapshotId };
+        const empty = await call('search_practices', { query: 'no-such-practice-topic' });
+        assert.deepEqual(empty.data, { items: [], nextCursor: null });
+        await call('search_practices', { ...binding, query: 'inquiry', cursor: batch.data.nextCursor }, 'invalid_cursor');
+        await call('search_practices', { query: 'test', contractVersion: CONTRACT_VERSION }, 'unsupported_version');
+        await call('get_practice', { ...exact, revision: 2 }, 'revision_unavailable');
+        await call('get_practice', { ...exact, snapshotId: info.snapshotId }, 'snapshot_unavailable');
+        await call('get_practice', { ...exact, id: 'practice:tangle:not-declared' }, 'not_found');
+        await call('get_reference', { id: 'P003', snapshotId: batch.snapshotId }, 'snapshot_unavailable');
         await protocolError(client, wire, options, { method: 'tools/call',
           params: { name: 'not_a_library_tool', arguments: {} } });
         await protocolError(client, wire, options, { method: 'tools/call', params: { name: 42 } });
         assert.equal(stderr(), '', 'normal server does not log queries or local paths');
       });
     }
+
+    const { practiceSnapshot, ...legacy } = snapshot;
+    const previousPath = join(directory, 'legacy.json');
+    await writeFile(previousPath, JSON.stringify(legacy));
+    const mode = MODES[0];
+    await withServer(t, previousPath, directory, mode, async ({ client, wire, options }) => {
+      const validators = await discover(client, options);
+      const info = await application(client, validators, wire, mode, options, 'library_info', {});
+      assert.equal(info.snapshotId, snapshot.snapshotId);
+    });
+
+    const mapping = JSON.parse(sourceBytes('mcp/practice-content/mapping.json'));
+    const missing = 'practice:tangle:transposing-theory';
+    const partial = createPracticeSnapshot(SOURCE_REVISION, mapping, (path) =>
+      path.includes('transposing-theory-answers') ? 'text differs from the pinned conversion' : sourceBytes(path).toString('utf8'));
+    const partialPath = join(directory, 'partial-practices.json');
+    await writeFile(partialPath, JSON.stringify({ ...legacy, practiceSnapshot: partial }));
+    await withServer(t, partialPath, directory, mode, async ({ client, wire, options }) => {
+      const validators = await discover(client, options, BOTH_FAMILIES);
+      const call = (name, args = {}, code) => application(client, validators, wire, mode, options, name, args, code);
+      const result = await call('search_practices');
+      assert.equal(result.coverage.status, 'partial');
+      assert.equal(result.coverage.availableRecords, 2);
+      assert.equal(result.coverage.unavailableRecords, 1);
+      assert.notEqual(result.snapshotId, practiceSnapshot.snapshotId);
+      await call('get_practice', { id: missing, snapshotId: result.snapshotId }, 'record_unavailable');
+      await call('search_practices', { snapshotId: practiceSnapshot.snapshotId }, 'snapshot_unavailable');
+    });
+
+    const corruptPath = join(directory, 'corrupt-practices.json');
+    await writeFile(corruptPath, JSON.stringify({ ...legacy, practiceSnapshot: { ...practiceSnapshot, sourceCommit: '0'.repeat(40) } }));
+    await withServer(t, corruptPath, directory, mode, async ({ client, wire, options }) => {
+      const validators = await discover(client, options, BOTH_FAMILIES);
+      const info = await application(client, validators, wire, mode, options, 'library_info', {});
+      assert.equal(info.snapshotId, snapshot.snapshotId);
+      await application(client, validators, wire, mode, options, 'search_practices', {}, 'snapshot_unavailable');
+    });
 
     const malformedPath = join(directory, 'private-artifact-malformed.json');
     await writeFile(malformedPath, '{malformed-private-artifact-canary', { flag: 'wx', mode: 0o600 });

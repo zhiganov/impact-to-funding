@@ -23,10 +23,10 @@ const MESSAGE = {
   invalid_cursor: 'Use an issued cursor with the same snapshot, normalised query, kind and limit.',
 };
 const SEED_LIMIT = 'Complete catalogue coverage is not comprehensive domain coverage, current source facts or verified outcomes. Read full notes and their evidence and rights limits.';
-const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
-const positive = (value) => Number.isSafeInteger(value) && value > 0;
+export const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+export const positive = (value) => Number.isSafeInteger(value) && value > 0;
 const points = (value) => [...value].length;
-const text = (value, max = Infinity) => typeof value === 'string' && value.trim().length > 0 && points(value) <= max;
+export const text = (value, max = Infinity) => typeof value === 'string' && value.trim().length > 0 && points(value) <= max;
 const normalise = (value) => value.normalize('NFKC').trim().toLowerCase();
 const ascii = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -37,7 +37,7 @@ function canonical(value) {
   return JSON.stringify(value);
 }
 
-function freeze(value) {
+export function freeze(value) {
   if (value && typeof value === 'object') {
     Object.values(value).forEach(freeze);
     Object.freeze(value);
@@ -67,7 +67,7 @@ function validMetadata(record) {
 const url = (revision, path, anchor = null) => `${SOURCE_REPOSITORY}/blob/${revision}/${path}${anchor ? `#${anchor}` : ''}`;
 const SUMMARY_FIELDS = ['id', 'kind', 'title', 'recordRevision', 'documentPath', 'contentScope', 'anchor', 'documentUrl', 'discoveryText', 'discoverySource'];
 const summary = (record) => Object.fromEntries(SUMMARY_FIELDS.map((key) => [key, record[key]]));
-const identity = (snapshot) => `sha256:${sha256(canonical(snapshot))}`;
+export const identity = (snapshot) => `sha256:${sha256(canonical(snapshot))}`;
 
 // A separate producer operation. The query engine never receives a file reader.
 export function createSnapshot({ sourceRevision, mapping, documents, indexMarkdown }) {
@@ -155,6 +155,28 @@ function validateSnapshot(input) {
   return freeze(copy);
 }
 
+export function validateCommonArguments(args, fields, contractVersion) {
+  if (!isObject(args) || Object.keys(args).some((key) => ![...fields, 'contractVersion'].includes(key))) return 'invalid_arguments';
+  if (Object.values(args).some((value) => value === null || value === undefined)) return 'invalid_arguments';
+  if (Object.hasOwn(args, 'contractVersion')) {
+    if (typeof args.contractVersion !== 'string') return 'invalid_arguments';
+    if (args.contractVersion !== contractVersion) return 'unsupported_version';
+  }
+  if (Object.hasOwn(args, 'snapshotId') && !text(args.snapshotId, BOUNDS.snapshotIdCharacters)) return 'invalid_arguments';
+  return null;
+}
+
+export function validateSearchArguments(args) {
+  if (Object.hasOwn(args, 'limit') && (!positive(args.limit) || args.limit > BOUNDS.maxPageSize)) return 'invalid_arguments';
+  if (Object.hasOwn(args, 'query')) {
+    if (typeof args.query !== 'string') return 'invalid_arguments';
+    const query = normalise(args.query);
+    if (!text(query, BOUNDS.queryCodePoints) || query.split(/\s+/u).length > BOUNDS.queryTokens) return 'invalid_arguments';
+  }
+  if (Object.hasOwn(args, 'cursor') && (!text(args.cursor, BOUNDS.cursorCharacters) || !Object.hasOwn(args, 'snapshotId'))) return 'invalid_arguments';
+  return null;
+}
+
 function validateArguments(name, args) {
   const fields = {
     search_references: ['query', 'kind', 'limit', 'cursor', 'snapshotId'],
@@ -162,26 +184,48 @@ function validateArguments(name, args) {
     library_info: ['snapshotId'],
   }[name];
   if (!fields) throw new Error('Unknown application tool.');
-  if (!isObject(args) || Object.keys(args).some((key) => ![...fields, 'contractVersion'].includes(key))) return 'invalid_arguments';
-  if (Object.values(args).some((value) => value === null || value === undefined)) return 'invalid_arguments';
-  if (Object.hasOwn(args, 'contractVersion')) {
-    if (typeof args.contractVersion !== 'string') return 'invalid_arguments';
-    if (args.contractVersion !== CONTRACT_VERSION) return 'unsupported_version';
-  }
-  if (Object.hasOwn(args, 'snapshotId') && !text(args.snapshotId, BOUNDS.snapshotIdCharacters)) return 'invalid_arguments';
+  const invalid = validateCommonArguments(args, fields, CONTRACT_VERSION);
+  if (invalid) return invalid;
   if (name === 'search_references') {
     if (Object.hasOwn(args, 'kind') && !Object.values(KINDS).includes(args.kind)) return 'invalid_arguments';
-    if (Object.hasOwn(args, 'limit') && (!positive(args.limit) || args.limit > BOUNDS.maxPageSize)) return 'invalid_arguments';
-    if (Object.hasOwn(args, 'query')) {
-      if (typeof args.query !== 'string') return 'invalid_arguments';
-      const query = normalise(args.query);
-      if (!text(query, BOUNDS.queryCodePoints) || query.split(/\s+/u).length > BOUNDS.queryTokens) return 'invalid_arguments';
-    }
-    if (Object.hasOwn(args, 'cursor') && (!text(args.cursor, BOUNDS.cursorCharacters) || !Object.hasOwn(args, 'snapshotId'))) return 'invalid_arguments';
+    return validateSearchArguments(args);
   }
   if (name === 'get_reference' && (!validId(args.id)
     || (Object.hasOwn(args, 'revision') && !positive(args.revision)))) return 'invalid_arguments';
   return null;
+}
+
+export function searchPage(records, args, snapshotId, signingKey, searchText) {
+  const query = Object.hasOwn(args, 'query') ? normalise(args.query) : null;
+  const tokens = query === null ? [] : query.split(/\s+/u);
+  const limit = args.limit ?? BOUNDS.defaultPageSize;
+  const key = sha256(canonical({ snapshotId, query, kind: args.kind ?? null, limit, order: SEARCH_MODE }));
+  const matches = records.filter((record) => {
+    if (tokens.length === 0) return true;
+    const haystack = normalise(searchText(record));
+    return tokens.every((token) => haystack.includes(token));
+  }).sort((a, b) => ascii(a.id, b.id));
+  let offset = 0;
+  if (Object.hasOwn(args, 'cursor')) {
+    try {
+      const [body, signature, extra] = args.cursor.split('.');
+      if (!body || !signature || extra !== undefined || !/^[A-Za-z0-9_-]+$/.test(body)
+        || !/^[A-Za-z0-9_-]+$/.test(signature)) return null;
+      const expected = createHmac('sha256', signingKey).update(body).digest();
+      const actual = Buffer.from(signature, 'base64url');
+      if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return null;
+      const cursor = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+      if (cursor.key !== key || !positive(cursor.offset) || cursor.offset >= matches.length || cursor.offset % limit !== 0) return null;
+      offset = cursor.offset;
+    } catch { return null; }
+  }
+  const items = matches.slice(offset, offset + limit);
+  let nextCursor = null;
+  if (offset + limit < matches.length) {
+    const body = Buffer.from(JSON.stringify({ key, offset: offset + limit })).toString('base64url');
+    nextCursor = `${body}.${createHmac('sha256', signingKey).update(body).digest('base64url')}`;
+  }
+  return { items, nextCursor };
 }
 
 export class Library {
@@ -231,33 +275,9 @@ export class Library {
         contentSha256: record.contentSha256, coLocatedIds: [...record.coLocatedIds],
       } });
     }
-    const query = Object.hasOwn(args, 'query') ? normalise(args.query) : null;
-    const tokens = query === null ? [] : query.split(/\s+/u);
-    const limit = args.limit ?? BOUNDS.defaultPageSize;
-    const key = sha256(canonical({ snapshotId: selected.snapshotId, query, kind: args.kind ?? null, limit, order: SEARCH_MODE }));
-    const matches = available.filter((record) => (!args.kind || record.kind === args.kind)
-      && tokens.every((token) => normalise(`${record.title}\n${record.discoveryText}\n${record.contentMarkdown}`).includes(token)))
-      .sort((a, b) => ascii(a.id, b.id));
-    let offset = 0;
-    if (Object.hasOwn(args, 'cursor')) {
-      try {
-        const [body, signature, extra] = args.cursor.split('.');
-        if (!body || !signature || extra !== undefined || !/^[A-Za-z0-9_-]+$/.test(body)
-          || !/^[A-Za-z0-9_-]+$/.test(signature)) return error('invalid_cursor');
-        const expected = createHmac('sha256', this.#key).update(body).digest();
-        const actual = Buffer.from(signature, 'base64url');
-        if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return error('invalid_cursor');
-        const cursor = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
-        if (cursor.key !== key || !positive(cursor.offset) || cursor.offset >= matches.length || cursor.offset % limit !== 0) return error('invalid_cursor');
-        offset = cursor.offset;
-      } catch { return error('invalid_cursor'); }
-    }
-    const page = matches.slice(offset, offset + limit);
-    let nextCursor = null;
-    if (offset + limit < matches.length) {
-      const body = Buffer.from(JSON.stringify({ key, offset: offset + limit })).toString('base64url');
-      nextCursor = `${body}.${createHmac('sha256', this.#key).update(body).digest('base64url')}`;
-    }
-    return success({ items: page.map(summary), nextCursor });
+    const candidates = args.kind ? available.filter((record) => record.kind === args.kind) : available;
+    const page = searchPage(candidates, args, selected.snapshotId, this.#key,
+      (record) => `${record.title}\n${record.discoveryText}\n${record.contentMarkdown}`);
+    return page ? success({ items: page.items.map(summary), nextCursor: page.nextCursor }) : error('invalid_cursor');
   }
 }
