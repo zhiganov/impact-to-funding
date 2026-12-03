@@ -10,3 +10,4 @@ Dated research notes for builders and for ItF's guidance. Each note says where i
 - [FEST State of the Field 2026](2026-11-21-fest-state-of-the-field.md), 2026-11-21: a reading of FEST's first report on financing systemic transformation, and what it suggests for ItF and FtI.
 - [MTM Together](2026-11-21-mtm-together.md), 2026-11-21: an AI community for nonprofit staff, as a place to test ItF in chat apps and to listen to funders.
 - [What can a technologist do about climate change?](2026-11-23-bret-victor-climate-technologist.md), 2026-11-23: Bret Victor's 2015 essay on finding problems, evaluating ideas and model-driven claims, and what it suggests for ItF and FtI.
+- [The Radical Free Agent](2026-12-03-radical-free-agent.md), 2026-12-03: a proposed role funded for the person, not the deliverable, with outputs recorded rather than prescribed, and what it suggests for ItF and FtI.
