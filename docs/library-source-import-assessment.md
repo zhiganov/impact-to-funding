@@ -145,7 +145,8 @@ new prepared snapshot and rights/relevance review. Imported public knowledge
 must remain independent of private project applications, personal relationships,
 participant contacts and confidential evidence.
 
-This assessment selects no download, file import, new schema, collector,
-implementation, hosted service or publication. The next useful step is a
-reviewable mapping and fictional client walkthrough for the three selected
-exercises, including their exact attribution and reuse treatment.
+The [first-import mapping](library-practice-import-mapping.md) records the pinned
+source files and proposed reuse treatment. The
+[fictional client walkthrough](../examples/library-practice-import-walkthrough.md)
+shows discovery, full exercise retrieval and exact-version navigation. Both
+are review drafts. The import and service implementation are separate decisions.
