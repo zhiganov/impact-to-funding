@@ -2,17 +2,22 @@
 
 The main way for an agent to update your ItFtI profile. Connect an MCP-capable
 agent to `https://mcp.itfti.org/mcp` to read public profiles, search their
-public index and prepare changes to your own profile. Each publish or unpublish
-still needs your confirmation in a browser.
+public index and prepare changes to your own profile. You approve each exact
+change through the browser or an opted-in connection's chat flow.
 
 This is a separate [AGPL-3.0 service](https://github.com/zhiganov/itfti-server),
 hosted on Railway. It keeps an encrypted copy of your sign-in session. If you'd
-rather not use a server, the [local file handoff](../references/profile-draft-handoff.md)
-does the same job through the app, with nothing leaving your machine until you
-import the file. The skill and the local reference-library MCP work without
+rather not use this server, the [local file handoff](../references/profile-draft-handoff.md)
+uses the app's browser review without the hosted profile MCP. Your agent
+provider's normal processing and retention still apply.
+The skill and the local reference-library MCP work without
 either. The plugin and `itf setup` do not register this hosted server.
 
 ## Status
+
+The current server has eight tools. A public preflight on 3 December 2026
+verified HTTPS health, OAuth discovery, MCP initialization and tool discovery.
+It registered no client and made no account write.
 
 On 2 December 2026, MCP `2025-11-25` was deployed as `822469a` and verified
 with **OpenCode 2.4.3**. All 15 direct HTTPS checks passed. OpenCode read a
@@ -27,8 +32,10 @@ on the migrated revision.
 
 Codex and Claude Code setup below follows their current documentation; those
 client connections were not live-tested in this cycle. The hosted route's
-new-profile creation, unpublishing, token-expiry/refresh and sign-out/revocation
-checks remain incomplete. See the
+new-profile creation, unpublishing, authenticated-limit exhaustion,
+token-expiry/refresh and sign-out/revocation checks remain incomplete.
+Chat-approved publication and connection-only permission revocation also lack
+live coverage in this record. See the
 [dated server verification record](https://github.com/zhiganov/itfti-server/blob/main/docs/verification-2026-12-02.md).
 The browser app's separate create/edit/delete checks do not cover the MCP.
 
@@ -39,18 +46,21 @@ You don't need to know what MCP is. In Claude.ai this server is a
 update your profile in any chat where you switch it on. You need a Bluesky (or
 other ATProto) account for updates; reading public profiles needs none.
 
-1. In Claude.ai, open **Customize**, then **Connectors**.
-2. Click **+ Add**, then **Add custom connector**.
+1. In Claude.ai, open **Customize**, then **Connectors**. Reuse an existing
+   connector for this exact endpoint if there is one.
+2. Click **Add → Custom → Web**.
 3. Name it `ItFtI` and enter the address `https://mcp.itfti.org/mcp`. Click
-   **Continue**, then **Continue** again on the sign-in settings it detects.
-4. Choose **Sign in when needed**, then click **Add**.
+   **Continue**, then review the detected authentication settings.
+4. Choose **Sign in when needed**. For **OAuth client**, choose **Register
+   automatically**: this server advertises dynamic registration, not Client ID
+   Metadata Documents. Leave fixed request headers empty, then click **Add**.
 5. In a chat, click **+** at the lower left, open **Connectors** and switch on
    **ItFtI**.
 6. Ask, for example: "Read my ItFtI profile for `<your handle>`." When you
    ask for a change, Claude signs you in through a browser window. Sign in
    yourself; never paste a password into the chat.
-7. When you approve a change, Claude gives you a confirmation link. Open it,
-   check the changes, and confirm. Nothing is published until you do.
+7. Start with a read and a draft. For publication, use the approval mode below.
+   Browser confirmation is the default; chat publishing needs an explicit opt-in.
 
 Claude.ai's free plan allows one custom connector. On Team and Enterprise
 plans, an owner adds the connector for the organisation and members click
@@ -144,17 +154,19 @@ Local scope is private to you in that project. In Claude Code, open `/mcp`,
 select the connection and follow its authentication flow for account tools.
 No Claude Code connection was exercised for this verification record.
 
-## Read, prepare, then confirm
+## Read, prepare, then approve
 
-The server has six tools:
+The server has eight tools:
 
 | Tool | Sign-in | Effect |
 |---|---|---|
 | `profile_get` | No | Read a published profile directly from its PDS by handle or DID. |
 | `profile_search` | No | Search the server's public index. |
-| `profile_prepare_update` | Yes | Return a validated candidate, content diff and current `expectedCid`. |
+| `profile_prepare_update` | Yes | Return the signed-in profile, validated candidate, exact diff and current `expectedCid`. An eligible chat-publishing draft also gets a one-use `updateId`. |
+| `profile_publish_update` | Yes, plus a publishing grant | Publish the exact reviewed `updateId` for an existing profile, then read it back. |
 | `profile_publish` | Yes | Store a pending publication and return a confirmation link. |
 | `profile_unpublish` | Yes | Store a pending removal and return a confirmation link. |
+| `profile_revoke_publishing` | Yes | Remove this connection's chat-publishing permission and invalidate its drafts while keeping it signed in. |
 | `profile_sign_out` | Yes | End the account's access across this server's clients and remove its stored sessions and pending confirmations. |
 
 Start with a public read. For example, ask your agent:
@@ -167,7 +179,15 @@ Preparation preserves omitted fields and returns the candidate without
 writing it to your account. Keep private evidence and other people's personal
 details out of the proposed record.
 
-To publish:
+An empty diff means there is nothing to publish. For a changed draft, choose
+the mode you agreed at sign-in.
+
+### Browser confirmation — the default
+
+Choose **Allow with browser confirmation** at sign-in. Existing connections
+keep this mode unless you explicitly opt in to chat publishing.
+
+To publish through the browser:
 
 1. Review the prepared candidate and diff.
 2. If you want to proceed, ask the agent to call `profile_publish` with that
@@ -190,6 +210,28 @@ uncertain write.
 
 The agent must never click the browser's confirmation on your behalf.
 
+### Chat approval — opt-in existing-profile updates
+
+At sign-in, **Allow updates in this connection** gives that client authority
+to update your existing profile. Choose it only if you trust the client to show
+the account and exact changes and wait for your approval. The server checks the
+grant, prepared draft and record revision; it relies on the client for chat
+approval.
+
+1. Prepare the changes with `profile_prepare_update`.
+2. Review the returned handle, candidate and exact field-level diff.
+3. Explicitly approve that draft in chat. The client then calls
+   `profile_publish_update` with its one-use `updateId`.
+4. Check the returned public profile link and read the saved record back.
+
+The ID belongs to the connection that prepared it and expires after ten
+minutes. If it expires or the source changes, prepare again and approve the
+fresh diff. A grant alone is not approval to publish a draft.
+
+First publication and removal still use browser confirmation. To stop chat
+publishing without signing out, call `profile_revoke_publishing`. Reads, drafts
+and browser-confirmed updates remain available.
+
 ## Data and sign-out
 
 Your source profile stays in your PDS. The hosted service discovers eligible
@@ -202,11 +244,12 @@ stores your account's OAuth session and the hosted browser's session; that
 browser uses its own session cookie. These records are separate from the
 static app's sign-in.
 
-Preparation sends proposed content to the service. Requesting publication
-stores a pending candidate before you confirm it. The confirmation link's
-10-minute expiry is not a storage-deletion deadline: expired actions can
-remain until cleanup. Sessions, registrations and pending actions are encrypted
-at rest; the running service can use them.
+Preparation sends proposed content to the service. Browser publication requests
+store pending candidates in the encrypted store. Eligible chat-publishing drafts
+are held in server memory and are lost on restart. Draft IDs and confirmation
+links expire after ten minutes; expired content can remain until cleanup.
+Sessions, registrations and pending browser confirmations are encrypted at rest;
+the running service can use them.
 
 Tool requests, profile text and results can enter your agent's model context
 and history. Server logs include method/tool names, account DIDs, client IDs
@@ -216,8 +259,9 @@ See the [app privacy page](https://app.itfti.org/privacy) and the
 
 To end hosted access, call `profile_sign_out` before removing the connection.
 It affects all of that account's clients on this server, not just the current
-agent. It removes the stored account and browser sessions and pending
-confirmations, invalidates MCP access and attempts revocation at the account
+agent. It also revokes their chat-publishing permission. It removes the stored
+account and browser sessions and pending confirmations, invalidates MCP access
+and attempts revocation at the account
 provider. If `remoteRevoked` is false, also remove the grant in the provider's
 settings. Public profiles and the public index are not deleted by sign-out.
 Unbound client registrations and a sign-out timestamp are retained for access
@@ -242,6 +286,11 @@ These commands were checked against current documentation on 2 December 2026:
 - [OpenCode V2 MCP servers](https://opencode.ai/docs/mcp-servers)
 - [Codex MCP configuration](https://developers.openai.com/codex/mcp)
 - [Claude Code MCP servers](https://code.claude.com/docs/en/mcp)
+
+Claude.ai's connector and OAuth-client options were checked on 3 December 2026:
+
+- [Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+- [Custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 Documentation and CLI-help checks establish syntax, not a successful native
 connection. The live-client evidence above is limited to OpenCode 2.4.3.

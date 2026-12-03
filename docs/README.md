@@ -33,7 +33,7 @@ Guides, contracts and design notes stay in this folder. Fictional cases stay in
 - [Organisation contribution playbook](../playbooks/organisation-contributions.md): source guidance for builders without projects, supplied organisation needs and compatible read-only discovery, with [fictional cases](../examples/organisation-contributions.md). The [design](organisation-contributions-design.md) records the broader path. No live catalogue or placement is supplied.
 - [Mentor pool scoping](mentor-pool-scoping.md): whether ItF should keep a pool of willing mentors. It recommends no pool yet: help people find mentors and communities themselves, including people they don't know.
 - [Profile access and demand](profile-access-and-demand.md): current public-profile evidence, a guided account-creation slice and the existing self-hosting route. Directory/search and an ItFtI-hosted static fallback stay deferred.
-- [Profile draft handoff](../references/profile-draft-handoff.md): prepare a versioned JSON file for the app's import and human review flow. No account write or automatic publication.
+- [Profile update guide](../references/profile-draft-handoff.md): prepare an approved change through the hosted MCP or a local JSON file. Covers browser confirmation, opt-in chat approval and public read-back.
 - [ItF records for community dashboards](itf-records-sketch.md): a validated sketch of profile, contribution and need records for #102. The profile is live as `org.itfti.profile`; contribution and need records remain sketches.
 - [Projects and guilds on ATProto](projects-and-guilds-records.md): one set of record types for projects and guilds with several contributors, working in public repos, a member space on an ordinary PDS, or an Atmosphere group. Design only.
 - [Platform handoff](platform-handoff.md): how ItF and a community platform hand off reports, records and funding links, collected from [#29](https://github.com/zhiganov/impact-to-funding/issues/29)'s answers. Design only.
@@ -49,7 +49,7 @@ Guides, contracts and design notes stay in this folder. Fictional cases stay in
 - [Library MCP contract](reference-library-mcp-contract.md) and [fictional walkthrough](../examples/reference-library-mcp-walkthrough.md): the read-only `itf.library/0.1-draft` interface from [#44](https://github.com/zhiganov/impact-to-funding/issues/44).
 - [Connector guidance decision](connector-guidance-decision.md): the hosted connector (#96) will serve the skill's guidance as a second tool family on the library server.
 - [Local library MCP](../mcp/README.md): a local stdio server for that interface, using prepared public snapshots. Its [check record](checks/reference-library-mcp-checks.md) lists what was tested and the limits of each client.
-- [Hosted profile MCP](hosted-profile-mcp.md): optional client setup, human confirmation, server-side data handling and current verification limits. Separate from the local library MCP.
+- [Hosted profile MCP](hosted-profile-mcp.md): client setup, eight tools, browser and opt-in chat approval, server-side data handling and current verification limits. Separate from the local library MCP.
 - [Historical profile-editing MCP assessment](profile-mcp-assessment.md): the 26 November route comparison and candidate local design, superseded by the hosted-server decision in #168. The browser JSON handoff remains available.
 
 ## Evidence, reporting and support

@@ -4,11 +4,35 @@ Use this guide when someone asks their agent to create or update a public impact
 
 ## Choose the route
 
-1. **Hosted profile MCP, if it's connected.** If your tools include `profile_prepare_update`, use it. Prepare the change, show the person the signed-in handle and the exact field-by-field diff, and wait for their approval before asking to publish. The person confirms each publish or removal in their browser. You can't do that for them.
-2. **Offer to connect it, if it isn't.** Explain first that the server at `mcp.itfti.org` keeps an encrypted copy of their sign-in session, and that they sign in themselves in the browser. Add the connection only if they agree. In a chat app such as Claude.ai you can't add it yourself: call it "the ItFtI connector", not "an MCP server", give the address `https://mcp.itfti.org/mcp`, and walk them through the clicks. In a coding agent, offer the command. The [setup guide](https://github.com/zhiganov/impact-to-funding/blob/main/docs/hosted-profile-mcp.md) has the steps for each. Tell them that publishing ends with a confirmation link they open themselves.
-3. **A local file, if they'd rather not use a server, or your host can't add a remote MCP.** Nothing leaves their machine until they import the file in the app. The rest of this guide covers that route.
+1. **Hosted profile MCP, if it's connected.** If your tools include `profile_prepare_update`, use it. Show the signed-in handle and exact field-by-field diff. Use the hosted approval flow below.
+2. **Offer to connect it, if it isn't.** Explain first that the server at `mcp.itfti.org` keeps an encrypted copy of their sign-in session, and that they sign in themselves in the browser. Add the connection only if they agree. In a chat app such as Claude.ai you can't add it yourself: call it "the ItFtI connector", give the address `https://mcp.itfti.org/mcp`, and walk them through the clicks. In a coding agent, offer the command. The [setup guide](https://github.com/zhiganov/impact-to-funding/blob/main/docs/hosted-profile-mcp.md) has the steps for each. Browser confirmation is the default. Explain the extra authority before offering chat approval for existing-profile updates.
+3. **A local file, if they'd rather not use a server, or your host can't add a remote MCP.** This route skips the hosted profile service. Your agent provider's normal processing and retention still apply. Use the local-file steps below.
 
-Both routes need the same approved content, so start with step 1 below either way.
+Establish the approved public content first. Then use the hosted approval flow
+or the numbered local-file steps.
+
+## Hosted approval flow
+
+1. Read the current profile and prepare only the chosen changes. Show the
+   returned signed-in handle and exact diff. If the diff is empty, there is
+   nothing to publish.
+2. For a changed existing profile, an opted-in connection can receive a one-use
+   `updateId`. Wait for the person's explicit approval of that exact draft in
+   chat, then call `profile_publish_update` with that ID. A publishing grant
+   gives the connection write authority; it is not approval of this draft.
+3. Without an eligible `updateId`, use `profile_publish` with the candidate and
+   `expectedCid`. The person opens the returned link and confirms in their
+   browser. First publication uses `profile_publish`; removal uses
+   `profile_unpublish` with the current CID. Both need browser confirmation.
+4. Draft IDs and confirmation links expire after ten minutes. A stale or expired
+   draft needs a fresh preparation, diff and approval. Read the public profile
+   after a successful write; check an uncertain outcome before another attempt.
+
+The server checks the chat-publishing grant, draft binding and record revision.
+It relies on the client to show the diff and wait for the person's approval.
+The person can call `profile_revoke_publishing` to remove this connection's chat
+publishing permission while keeping sign-in, drafting and browser-confirmed
+updates. `profile_sign_out` ends access across the account's clients.
 
 ## 1. Establish the approved content
 
@@ -65,10 +89,9 @@ Import changes only the current browser tab. It does not save or publish anythin
 
 ## Limits
 
-Reuse an existing hosted-MCP connection rather than adding a second one. On
-either route, every publish or removal needs the person to confirm the exact
-action themselves, in the app or on the confirmation page. The agent cannot do
-that for them.
+Reuse an existing hosted-MCP connection rather than adding a second one.
+Keep draft IDs, confirmation links and credentials out of shared logs.
+On the local-file route, the person reviews and publishes in the app.
 
 For either route, report validation or a public result only after inspecting it
 through an authorised tool or browser read. Keep private evidence and other
