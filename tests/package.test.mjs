@@ -45,6 +45,25 @@ test('reciprocal content and MIT software have separate explicit licence scopes'
   assert.deepEqual(manifest.projects[0].licenses, ['spdx:CC-BY-SA-4.0', 'spdx:MIT']);
 });
 
+test('hosted profile guidance distinguishes publishing permission from draft approval', () => {
+  const guide = readFileSync(path.join(root, 'docs/hosted-profile-mcp.md'), 'utf8');
+  const reference = readFileSync(path.join(root, 'references/profile-draft-handoff.md'), 'utf8').replace(/\s+/g, ' ');
+  const privacy = readFileSync(path.join(root, 'PRIVACY.md'), 'utf8').replace(/\s+/g, ' ');
+  const toolNames = [...guide.matchAll(/^\| `(profile_[a-z_]+)` \|/gm)].map((match) => match[1]).sort();
+  assert.deepEqual(toolNames, [
+    'profile_get', 'profile_search', 'profile_prepare_update', 'profile_publish_update',
+    'profile_publish', 'profile_unpublish', 'profile_revoke_publishing', 'profile_sign_out',
+  ].sort());
+  assert.match(reference, /Wait for the person's explicit approval of that exact draft/);
+  assert.match(reference, /it is not approval of this draft/);
+  assert.match(reference, /First publication uses `profile_publish`; removal uses `profile_unpublish` with the current CID/);
+  assert.match(reference, /It relies on the client to show the diff/);
+  assert.match(privacy, /With chat approval enabled, the client is responsible/);
+  assert.match(guide, /First publication and removal still use browser confirmation/);
+  assert.match(guide, /held in server memory and are lost on restart/);
+  assert.doesNotMatch(guide, /The server has six tools/);
+});
+
 test('optional notice routing reads the reference, runs the check and preserves the moved rules', () => {
   const skill = readFileSync(path.join(root, 'SKILL.md'), 'utf8');
   const section = skill.split('## Optional update notice\n\n')[1]?.split('\n## ')[0];
