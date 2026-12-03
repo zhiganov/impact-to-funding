@@ -115,7 +115,10 @@ async function buildFolder({ commit, tag, target, prepare, snapshot, probe, inst
     const lock = JSON.parse(readFileSync(path.join(clone, 'mcp/package-lock.json'), 'utf8'));
     const production = productionDependencies(lock);
     mkdirSync(path.join(target, 'server'), { mode: 0o700 });
-    for (const file of SERVER_FILES) {
+    const serverFiles = [...SERVER_FILES];
+    // Earlier selected source revisions predate the practice module.
+    if (existsSync(path.join(clone, 'mcp/practices.mjs'))) serverFiles.push('practices.mjs');
+    for (const file of serverFiles) {
       copyFileSync(path.join(clone, 'mcp', file), path.join(target, 'server', file));
     }
     for (const dependency of production) {

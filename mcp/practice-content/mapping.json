@@ -1,0 +1,42 @@
+{
+  "mappingRevision": "tangle-exercises/1",
+  "sourceCommit": "57f264f607231ad1f2f50773bb21899962d2577c",
+  "publishedOn": "2026-09-07",
+  "inspectedOn": "2026-12-01",
+  "patternCommit": "a75d6967676ff759b3692fec0c00cec7efba9e9d",
+  "records": [
+    {
+      "id": "practice:tangle:transposing-theory",
+      "recordRevision": 1,
+      "title": "Transposing theory: move up to a pattern and back down",
+      "purpose": "Test a structural analogy rather than importing a solution because two situations sound alike.",
+      "scope": "A basic abstraction-and-return rehearsal for the framework's transposing-theory row. Its resource list also cites Yi Lin's systemic yoyo; this exercise does not teach or validate that distinct formal model. The terminology and intended depth should be checked with your tutor.",
+      "rationale": "P003 draws on abstracting a structural correspondence, naming where it breaks and returning to the situation with a testable question.",
+      "blob": "cea28d4454e6a1607cacea6af43d18dec08fb51b",
+      "tasksSha256": "64d3cc95dfd95163bcce8582886da726c60daf6b7805fbf3e1e43f87aa69908e",
+      "answersSha256": "0f1cdd10b0cd233265012a4cd4b71a6e7381e9a9122c0e27ba17f4bb0b65fd6b"
+    },
+    {
+      "id": "practice:tangle:participative-inquiry",
+      "recordRevision": 1,
+      "title": "Participative inquiry: test who your evidence leaves out",
+      "purpose": "Build an engagement and evidence plan that does not confuse influence with the right to be heard.",
+      "scope": "A basic inquiry-design rehearsal. An invented engagement plan is not evidence of actual facilitation, safe participation or sustained relationships.",
+      "rationale": "P003 draws on auditing who was counted, distinguishing influence from affectedness and inviting accounts without assuming agreement.",
+      "blob": "87ad3cbe61c8847b4aff92742da45c463222f38d",
+      "tasksSha256": "9b8144a4962bb869be9d0e14b1e142cc0ba5a26078b1eb6897ba604ff28d5be1",
+      "answersSha256": "f69d14a2b05249c1660a79934bcb272afa3fa61aa97a27ddd111f418a60f2008"
+    },
+    {
+      "id": "practice:tangle:evaluation-and-reflexivity",
+      "recordRevision": 1,
+      "title": "Evaluation and reflexivity: test the claim you are tempted to make",
+      "purpose": "Distinguish a measured change from a causal claim and use evaluation to revise both intervention and framing.",
+      "scope": "A basic mixed-evidence evaluation rehearsal. It is not a complete impact evaluation, statistical inference course or assessment of real practitioner behaviour.",
+      "rationale": "P003 draws on separating reported change from cause, retaining negative accounts and examining the evaluator’s influence.",
+      "blob": "fa4a4183b52128643be8b6beb2455cf4b0231195",
+      "tasksSha256": "0efda854fcaf6fc32c5ef8a438573daf40b2cfd4d55f6beaef4c347a2b6d920d",
+      "answersSha256": "9ff6956e82287209adc0c763c3744934173a377fa66a6676ac76fa751cdba294"
+    }
+  ]
+}

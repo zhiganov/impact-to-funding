@@ -10,6 +10,8 @@ A later guidance tool family for the hosted connector will have its own contract
 version and leaves this one unchanged; see the [guidance decision](connector-guidance-decision.md).
 The [fictional walkthrough](../examples/reference-library-mcp-walkthrough.md)
 specifies expected behaviour, not observed calls.
+The [imported practice tools](../mcp/README.md#practise-with-an-imported-exercise)
+use their own contract version and coverage.
 
 ## 1. Three read-only tools, not a new record standard
 

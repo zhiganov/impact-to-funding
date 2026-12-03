@@ -2,12 +2,14 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { BOUNDS, createSnapshot, permittedPath } from './library.mjs';
+import { createPracticeSnapshot } from './practices.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
 // Only read committed regular blobs from this producer's fixed public mapping.
-function publicBlob(revision, path, maxBytes = 1024 * 1024) {
+function publicBlob(revision, path, maxBytes = 1024 * 1024, optional = false) {
   const entry = execFileSync('git', ['ls-tree', revision, '--', path], { cwd: root, encoding: 'utf8', timeout: 5000, stdio: 'pipe' }).trim();
+  if (optional && !entry) return null;
   if (!/^100(?:644|755) blob [0-9a-f]{40}\t/.test(entry)) throw new Error('Not a permitted committed regular file.');
   const blobId = entry.split(' ')[2].split('\t')[0];
   const size = Number(execFileSync('git', ['cat-file', '-s', blobId], { cwd: root, encoding: 'utf8', timeout: 5000, stdio: 'pipe' }));
@@ -43,7 +45,20 @@ export function prepare(revision) {
       // Missing, non-regular, undecodable and unreadable declared records remain counted.
     }
   }
-  return createSnapshot({ sourceRevision: revision, mapping, documents, indexMarkdown });
+  const snapshot = createSnapshot({ sourceRevision: revision, mapping, documents, indexMarkdown });
+  const practiceMapping = publicBlob(revision, 'mcp/practice-content/mapping.json', BOUNDS.maxDocumentBytes, true);
+  if (!practiceMapping) return snapshot;
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+  const practiceSnapshot = createPracticeSnapshot(revision, JSON.parse(decoder.decode(practiceMapping)), (path) => {
+    try {
+      const bytes = publicBlob(revision, path, BOUNDS.maxDocumentBytes);
+      if (bytes.length <= BOUNDS.maxDocumentBytes) return decoder.decode(bytes);
+    } catch {
+      // Declared exercise text may be missing, non-regular or undecodable.
+    }
+    return undefined;
+  });
+  return Object.freeze({ ...snapshot, practiceSnapshot });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
