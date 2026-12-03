@@ -1,110 +1,96 @@
-# Native guild collaboration: workflow assessment
+# How guild members help each other: workflow assessment
 
-**Date:** 2026-11-09. **Scope:** offline assessment for [#53][I53], including its
-complementary-manifest clarification. **Result:** a documentation-only cooperation
-layer over the existing contribution and collaborative-project designs, with a
-native Groups mapping. This is not an implemented application, an adopted guild
-process, a user trial or evidence that collaboration improves impact or income.
+**Date:** 2026-11-09. **For:** [#53][I53].
 
-The [guild concept](guilds-itfti-atproto.md) supplies the framing. The
-[entirely fictional Harbour journey](../examples/guilds-itfti-atproto.md) supplies
-the worked example, including declined help, capacity, changed plans and departure.
-Guilds are people sustaining useful practice together, not merely applicant lists.
+A guild is a group of people who keep a useful practice going together. It's
+more than a list of applicants. This assessment asks what ItF needs so guild
+members can help each other's projects, and answers: a short guide, not new
+software. It adds no new record type, form or score. It also maps each step to
+ATProto's proposed Groups and Spaces, so a future app knows where things go.
 
-## 1. Reuse and the actual gap
+Read it alongside the [guild concept](guilds-itfti-atproto.md) and the
+[fictional Harbour example](../examples/guilds-itfti-atproto.md). The example
+covers declined help, limited time, changed plans and someone leaving.
 
-| Existing source/design | Already sufficient | Remaining guild-level job |
+## 1. What already exists
+
+Most of what guilds need is already in ItF:
+
+| Existing guidance | What it already covers | What guilds add |
 |---|---|---|
-| [Contribution guidance](../references/contributions.md) | Bounded roles, selected portfolios, capacity, shared credit, privacy and historical participation. | Apply it to reciprocal help across independent projects, not a new individual-purpose form. |
-| [Collaborative workflow #16][C16] | Proposals, integration, exact-version decisions, separately accepted responsibilities, dissent and learning reports. | Let a guild help with several projects without becoming their approver or requiring a report for every interaction. |
-| [Report template](../assets/report.md) | Intentions, observations, failures, learning, resources and next decisions. | Use a short relevant section only when useful; no guild-specific cadence or additional reporting template. |
-| #11–#14 identity, grants, privacy and content designs | Technical identity and access separated from human authority; protocol-neutral content semantics. | Map the help journey to those boundaries, not a new charter, editor, roster or Lexicon. |
-| #15 and #19–#20 review, disputes and portability | Version-bound review, correction, dissent/moderation distinctions and bounded exit. | Do not turn helpful advice into evaluation or technical moderation into a verdict on contribution. |
+| [Contribution guidance](../references/contributions.md) | Bounded roles, chosen portfolios, capacity, shared credit, privacy, past participation. | Using it for help between separate projects. |
+| [Collaborative workflow, #16][C16] | Proposals, decisions on exact versions, accepted responsibilities, dissent, learning reports. | Letting a guild help several projects without becoming their approver, and without a report for every exchange. |
+| [Report template](../assets/report.md) | Intentions, what happened, failures, learning, resources, next decisions. | Use a short section when it helps. Guilds get no reporting schedule or template of their own. |
+| #11–#14: identity, access, privacy and content | Technical access kept separate from who decides. | Mapping the help steps onto those designs. |
+| #15 and #19–#20: review, disputes, leaving | Review tied to a version, corrections, dissent, leaving cleanly. | Keeping friendly advice from turning into an evaluation. |
 
-**Recommendation:** retain the core skill, report template and existing contracts
-unchanged. Add this small cooperation guide and extend the existing fictional
-walkthrough. The gap is the guild-level journey and native mapping, not a missing
-impact score, matching service or another mandatory record type. The separate
-[#52 curation assessment](guild-curation-assessment.md) supplies policy/selection
-reuse guidance; neither assessment adopts typed relationships.
+**Recommendation:** leave the skill, the report template and existing formats
+as they are. Add this guide and extend the fictional example. The
+[curation assessment, #52](guild-curation-assessment.md), covers how guilds
+select and present work.
 
-## 2. Smallest useful cooperation journey
+## 2. The help journey
 
-These are human actions and optional prose sections, not new API states or fields.
-One permission-appropriate, versioned account can carry several steps. An ordinary
-conversation need not become a permanent record; keep only what the action requires.
+These are things people do, not app states. One account of the work can cover
+several steps. A conversation doesn't have to become a record: keep only what
+the step needs.
 
-| Moment | Who does what | Minimum useful account and boundary |
+| Step | What happens | What to keep in mind |
 |---|---|---|
-| Find shared practice | People identify work they want to help sustain, existing efforts and relevant limits. | A provisional shared purpose can coexist with different or undisclosed personal motivations. Belonging is not agreement with every project theory. No peers or willing participants are supplied by ItF. |
-| Offer/request bounded help | A person describes a concrete task or question to an appropriate audience, with context, effort/capacity and timing only where known. | Separate an offer, a request and an actual agreement. Public availability or membership is not availability to help; silence is not acceptance. Do not expose a protected project merely to make the request legible. |
-| Accept, narrow or decline | Each intended contributor decides what they can do; the project's actual responsible people agree any changed project plan. | State the accepted role, scope and period where established. A guild editor cannot assign another person's effort. Declining, renegotiating or not reporting work is not poor standing. No unpaid availability is presumed. |
-| Work and support others | Contributors do the agreed work and may provide care, maintenance, facilitation, coordination or practical advice. | Describe actual work separately from proposals and benefits. Preserve coauthors and enabling work without requiring a visible artifact, public story, score or causal-credit percentage. |
-| Learn and reconsider | At an actually agreed useful point, people compare intentions with what happened, missing perspectives, burden and uncertainty. | Use the existing report or a short conversation. AI may help formulate questions and alternatives; people interpret meaning, and any account or summary drafted with AI help is labelled AI-assisted. Advice is formative, not claim-specific review or proof of impact. Someone who helped on a project, or shares a guild with its contributors, discloses that if they later review its claims; their review is partner review at most. No new survey or collection is implied. |
-| Change a plan | The affected contributors revise their commitments; the actual project approvers consider an exact changed candidate under their own rule. | Reuse #16's versioned decisions and dissent. Preserve earlier intentions, unresolved objections and capacity conflicts. Neither a summary, silence nor a group signature supplies consensus. |
-| End or continue | People may complete, reduce or end help, leave a guild or stay involved in a project. | Record a role ending where useful and permitted; replacement responsibility needs actual acceptance. Historical work and unresolved dissent do not vanish or become current endorsement. No universal erasure or ongoing obligation is invented. |
+| Find shared practice | People name work they want to keep going, efforts already under way, and their limits. | People can share a purpose while having different, or private, reasons. Joining a guild doesn't mean agreeing with every project. ItF doesn't supply members. |
+| Offer or ask for help | Someone describes a concrete task or question, with the effort and timing they know about. | An offer, a request and an agreement are three different things. Being a member doesn't mean being free to help, and silence isn't a yes. Don't expose a private project just to explain a request. |
+| Accept, narrow or decline | Each helper decides what they can do. The project's own decision-makers agree any change to its plan. | Write down the agreed role, scope and period. Nobody can commit someone else's time. Saying no, or not reporting, doesn't count against anyone. Nobody is expected to work unpaid. |
+| Do the work | Helpers do what they agreed. That can include care, maintenance, facilitation, coordination or advice. | Describe the actual work separately from plans and benefits. Credit co-authors and enabling work, even without a visible output or a public story. Don't score it or split credit into percentages. |
+| Learn and reconsider | At a point people agreed on, they compare what they meant to do with what happened: who was missing, the burden, what's still unclear. | Use the report template or a short conversation. AI can suggest questions; people decide what things mean, and anything drafted with AI is labelled AI-assisted. Advice is not a review of a claim. Someone who helped a project, or shares a guild with it, says so if they later review its claims, and counts as a partner reviewer at most. |
+| Change a plan | Helpers revise their own commitments. The project's decision-makers consider the exact new plan under their own rules. | Use #16's versioned decisions. Keep earlier intentions and unresolved objections visible. A summary, silence or a group signature isn't consensus. |
+| End or continue | People can finish, reduce or stop helping, leave a guild, or stay on a project. | Note when a role ends, if that's useful and allowed. A replacement needs someone who actually agrees to take it on. Past work and dissent stay in the record. They don't become a current endorsement. |
 
-One guild may support several projects, one project may draw on several guilds,
-and a person may contribute without membership. Each project keeps its own purpose
-and decision authority. Withheld affiliations are not gaps to collect before help
-can be considered. Membership, effort, compensation and contribution are not
-interchangeable measures of human worth.
+One guild can support several projects, and one project can draw on several
+guilds. People can help without joining. Each project keeps its own purpose and
+its own decisions. Nobody has to declare their affiliations before their help
+is considered. Membership, effort, pay and contribution aren't measures of a
+person's worth.
 
-## 3. Native Groups mapping—not a manual substitute
+## 3. Where each step goes in ATProto Groups
 
-The intended native experience uses the same group identity across compatible
-applications, while keeping people, projects, commitments and public presentation
-distinct. The map below carries forward the [#12 permission design][C12] and
-[#14 content/transport design][C14], interpreted against their pinned
-[Groups][A1] and [Spaces][A2] proposals. It is a proposed application use of those
-primitives, not a claim that a deployed client supports these steps.
+In a future app, a guild would keep one group identity across compatible apps,
+while people, projects, commitments and public pages stay separate. This map
+builds on the [permissions design, #12][C12] and the
+[content design, #14][C14], read against the proposed [Groups][A1] and
+[Spaces][A2] specifications. No app supports these steps yet.
 
-| Journey surface | Intended native carrier/actor | What must be checked or kept separate |
+| Step | Where it lives | What to keep separate |
 |---|---|---|
-| Guild identity and technical relationships | Group DID; upstream group metadata/membership spaces. | DIDs identify accounts/groups; changeable handles are display labels, not identity keys or evidence. Governance, project authority and financial mandates do not follow from a DID or roster. |
-| Personal help request, response or contribution | Individually attributed application content on the member's supported repo host, using the relevant personal session/grants and permitted modality space. | Do not assume an ordinary PDS login supports Spaces storage/sync or grants access to that audience. Reuse #14's semantic packet/version conventions; no help-request collection or schema is adopted here. |
-| Guild-authored selection or working account | Where supported, group-authored application content via an appropriately authorised group session. | Prefer a per-user group session: the host authenticates the authorising person through their own PDS and checks their current roles. A shared application session is instead authorised by an admin; the host checks that admin, so the app must separately authenticate and check the actual acting member's current effective permissions for each action. Preserve the acting author/editor and exact decision basis. Neither session supplies every member's consent. |
-| Project agreement and accepted help | Separately attributed proposals, exact candidate and actual decisions under #16's model. | Writing as the group does not appoint project approvers, accept personal commitments or resolve conflicting edits. A shared editor is not supplied by the protocol. |
-| Audience and access | Actual supported Space boundaries and role grants. | Roster acceptance is not the access gate; role grants combine by union, not deny overrides. A space index may be incomplete. No per-record secrecy is inferred from a client filter or absent index entry. |
-| Non-member help | Use only a channel and disclosure basis actually available to that person. A permitted attributed account can be brought into the application by an authorised participant. | Do not grant non-members automatic read/write access, impersonate them as member authors or copy protected source references. If no suitable supported access route exists, that interaction remains outside the native workflow rather than being counted as interoperable. |
-| Reflection and correction | Same versioned work/decision references, with permitted report excerpts and corrections under #16–#18. | A new summary or claim version inherits no review. Space access is not consent to send material to an AI provider, funding service or another application. |
-| Optional public presentation | Separately curated personal and/or collective `itf-manifest.json` views. | Neither is mandatory, reciprocal or exhaustive. No automatic roster export, private-Space access, review, representation mandate or double-counted work/cost follows. Current support fields have no contributor/guild relationship arrays or DID fields. |
-| Departure and handover | Reassess actual role grants, personal/group sessions, authored repos and application responsibilities. | A roster change alone is insufficient proof of denial or revocation. Migration does not automatically carry host-private join/moderation history or OAuth sessions. Keep only permitted history; distributed copies may remain. |
+| The guild itself | The group's DID, with its metadata and membership spaces. | A DID identifies an account or group. Handles can change, so they're display names, not identifiers. Being on the roster gives no say over a project or its money. |
+| A personal request, offer or contribution | The member's own repo, written with their own session, in the right space. | An ordinary Bluesky login may not support Spaces or grant access to that audience. This assessment defines no new record type for requests. |
+| Something the guild writes as a group | Group-authored content, through an authorised group session. | Prefer a session per person: the host checks the person signing in and their current role. If an admin authorises one shared app session, the app must check each acting member's permissions itself. Record who wrote or edited it and on what basis. Neither session means every member agreed. |
+| A project's agreement to accept help | Separate proposals and decisions under #16. | Writing as the group doesn't make anyone a project approver or accept anyone's commitment. The protocol doesn't provide a shared editor. |
+| Who can see what | The space's boundaries and role grants. | Being accepted on the roster doesn't grant access: role grants do, and they add up rather than override each other. A space's index can be incomplete. A record hidden by an app filter isn't secret. |
+| Help from non-members | Whatever channel that person actually has. An authorised member can bring in their attributed account. | Non-members don't get access automatically, and nobody posts as them. If there's no supported route, that help happens outside the app and isn't counted as part of it. |
+| Reflection and correction | The same versioned work and decisions, with permitted excerpts and corrections under #16–#18. | A new summary or claim version doesn't inherit earlier review. Access to a space isn't consent to send its content to an AI provider, a funder or another app. |
+| A public page | Separately curated personal or group `itf-manifest.json` files. | Neither is required or complete. Nothing private, no roster and no review is exported automatically, and work isn't counted twice. Support fields have no contributor or guild lists. |
+| Leaving and handing over | Review role grants, sessions, repos and responsibilities. | Removing someone from the roster doesn't revoke their access by itself. Moving hosts doesn't carry over private join history or sign-in sessions. Copies elsewhere can remain. |
 
-Application content belongs in suitable modality spaces, not a universal group
-metadata bucket; member-authored data remains on member repo hosts rather than
-automatically moving to the group host. Technical authenticity is bounded:
-Spaces access is not E2EE from hosts/apps, and private MAC-based authenticity is
-not transferable public attestation. No signature, CID or DID verifies a contribution,
-review independence or impact.
+App content goes in spaces made for it, not in the group's metadata. What
+members write stays in their own repos. Spaces aren't end-to-end encrypted:
+hosts and apps can read them. A signature, CID or DID shows who wrote a record.
+It doesn't verify a contribution, a reviewer's independence or an impact.
 
-If audiences must not share material, use a suitable supported access boundary,
-a separately approved derivative, or omit it. When those capabilities are absent,
-say the step is unsupported. Permission-appropriate local documents can still
-help people collaborate, but do not demonstrate the intended native experience.
+If two audiences mustn't see each other's material, use a supported access
+boundary, share an approved summary, or leave it out. Where the protocol can't
+do a step yet, say so. Shared local documents still help people work together.
 
-## 4. Independent work and readiness
+## 4. Limits
 
-This assessment supplies no reviewer/mentor pool, check-in programme, recruitment,
-matching, notification, treasury or service. Formative cooperation does not complete
-[#36 check-ins][I36] or [#37 mentor scoping][I37], and neither is a prerequisite.
-Claim-specific review stays with #15, curation semantics with #52 and allocation
-with #8. Funding and independent opportunity discovery remain optional.
-
-**Assessment complete; native execution unverified.** This document and the
-fictional journey close the offline workflow gap, not an implementation gate.
-The existing next runtime dependency is [#10][I10]: an actually supported deployed
-member-PDS/group-host/client tuple and authorised disposable resources/operator,
-terms, costs and owner. [#21][I21] retains bounded synthetic execution. The record
-model and permissions must be checked against that selected stack before use;
-this assessment selects no implementation, new host, test harness or live recheck.
-Deferred #29 remains deferred.
-
-The sources establish design intent, not working access. No participant, account,
-help request, commitment, consent, data collection, model trial or outcome was
-observed or created. The fictional story tests explanatory coverage only; it is
-not user validation. No third-party schema, method text or private provider design
-is reproduced.
+- This guide sets up no mentor pool, check-ins, matching, notifications,
+  treasury or service. It doesn't complete [check-ins, #36][I36] or
+  [mentor scoping, #37][I37], and doesn't depend on them.
+- Claim review stays with #15, curation with #52 and allocation with #8.
+- Nothing here has run. Running it needs a deployed member PDS, group host and
+  client, with test accounts and an owner ([#10][I10]). [#21][I21] holds the
+  bounded synthetic trial. #29 stays deferred.
+- No people, accounts, requests or consent were involved. The fictional story
+  checks that the explanation is complete, not that it works for users.
 
 [I53]: https://github.com/zhiganov/impact-to-funding/issues/53
 [C12]: https://github.com/zhiganov/impact-to-funding/issues/12#issuecomment-6647200776

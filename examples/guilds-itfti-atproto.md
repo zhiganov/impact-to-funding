@@ -1,197 +1,183 @@
-# Fictional walkthrough: an Atmospheric Group as an ItFtI guild
+# Fictional walkthrough: an ATProto group as an ItFtI guild
 
-**Entirely fictional.** Harbour Access Guild, its members, projects, funders, rules,
-records and permissions are invented for the [concept note](../docs/guilds-itfti-atproto.md).
-This is an authored design scenario, not a deployed group, schema, model response,
-real invitation, funding offer, payment route or evidence of impact. No DID, account,
-record, grant, participant dataset or network operation is created by this text.
+**Entirely fictional.** Harbour Access Guild, its members, projects, funders,
+rules, records and permissions are invented for the
+[concept note](../docs/guilds-itfti-atproto.md). No DID, account, record, grant,
+invitation, payment or network operation exists behind this text.
 
-## People working together, not just a funder-facing registry
+## People working together
 
-The guild's shared practice is making small community activities more accessible.
-Mira facilitates reflection and coordinates meeting access; Sol maintains a
-document-conversion tool; Ren cares for guides and helps newcomers use them.
-They work across two separate projects with different purposes and collaborators.
-Their personal motivations need not be identical, disclosed or subordinated to
-the guild. They can learn from each other even if no funding is available.
+The guild's shared practice is making small community activities more
+accessible. Mira facilitates reflection and arranges meeting access. Sol
+maintains a document-conversion tool. Ren looks after the guides and helps
+newcomers use them. They work across two separate projects with different
+purposes and collaborators. Their personal reasons can differ, and they don't
+have to share them. They learn from each other even when there's no funding.
 
-The fictional group has an agreed membership process, an elected technical
-administrator and a separately agreed editorial process. Joining does not make
-someone a project contributor, independent evaluator, spokesperson or payment signer.
-The tool predates the guild; its earlier work is not credited to the guild retroactively.
+The guild has an agreed membership process, an elected technical admin and a
+separate editorial process. Joining doesn't make anyone a project contributor,
+an evaluator, a spokesperson or a payment signer. Sol's tool is older than the
+guild, so its earlier work isn't credited to the guild.
 
-## Bounded help, declined help and learning that changes a plan
+## Help offered, help declined, and a plan that changes
 
-This extends the [#53 workflow assessment](../docs/guild-workflow-assessment.md);
-every action and decision below is invented, not a recorded interaction.
+This extends the [guild workflow assessment](../docs/guild-workflow-assessment.md).
 
-Mira asks for help simplifying one guide for the fictional Open Door project.
-Ren offers one editing pass, not responsibility for every guide or future meeting.
-Mira's request is not Ren's commitment until Ren accepts that exact scope. The
-guild's shared interest does not require Ren to disclose a personal theory.
+Mira asks for help simplifying one guide for the Open Door project. Ren offers
+one editing pass: not every guide, and not future meetings. Mira's request isn't
+Ren's commitment until Ren accepts that exact scope.
 
-Sol declines a request to add a new export feature: Sol's available maintenance
-capacity is already committed to a different project, Lantern Tools. Nothing is
-assigned to Sol because a summary says the feature is useful. Mira narrows the
-request instead of assuming unpaid work, replacing Sol or treating refusal as
-poor standing. The project can defer the feature; no available alternative helper
-is invented. Sol's private reasons need not be published.
+Sol declines a request to add an export feature, because Sol's maintenance time
+is already committed to another project, Lantern Tools. A summary saying the
+feature would be useful doesn't assign it to Sol. Mira narrows the request
+instead of expecting unpaid work or finding someone to replace Sol, and the
+refusal doesn't count against Sol. The project defers the feature. Sol doesn't
+have to explain why.
 
-In this scenario Mira and Ren are Open Door's agreed approvers, with both needed
-for a changed working plan. They agree guide candidate v1; Ren separately accepts
-only the editing pass. Sol's other project and its decisions remain independent.
-Another fictional guild, Quiet Tools, also supports Lantern Tools: neither guild
-owns that project or the whole result of Sol's contribution.
+Mira and Ren are Open Door's approvers, and a changed plan needs both. They
+agree guide version 1. Ren separately accepts only the editing pass. Sol's other
+project makes its own decisions. Another guild, Quiet Tools, also supports
+Lantern Tools; neither guild owns that project or all of Sol's work on it.
 
-After the pass, Ren finds that some instructions assume a desktop interface. The
-story supplies no participant experience or measured accessibility improvement.
-Ren proposes testing the assumption before distributing the guide more widely;
-Mira instead proposes a smaller revision that removes the desktop-only instruction.
-No test or recruitment is launched by either proposal. Mira and Ren approve exact
-candidate v2 as a limited interim plan, retaining Ren's unresolved concern that
-other barriers remain unknown. An AI summary cannot call that unanimous confidence
-or erase the objection. Their next learning question is whether the remaining
-instructions work in the intended setting; owner, resources and consent for any
-future check remain unestablished.
+After the pass, Ren notices that some instructions assume a desktop computer.
+Ren proposes testing that before sharing the guide more widely. Mira proposes a
+smaller fix: remove the desktop-only instruction. Neither proposal starts a test
+or recruits anyone. Mira and Ren approve version 2 as an interim plan, and Ren's
+concern that other barriers remain stays on record. An AI summary can't call
+that unanimous or drop the objection. Their next question is whether the rest of
+the instructions work where they'll be used. Nobody has yet agreed to own that
+check, fund it or seek consent for it.
 
-At their agreed reflection point, a short private account can say: one editing
-pass completed, an assumption identified, a feature deferred and a plan revised.
-It does not establish participant benefit or independent review. Mira's access
-coordination and Ren's care for newcomers remain meaningful work even without
-code commits, public testimonials or contribution scores. No additional guild
-reporting cadence is required.
+At the reflection point they agreed, a short private account can say: one
+editing pass done, an assumption found, a feature deferred, a plan revised. It
+doesn't show that participants benefited, and nobody independent reviewed it.
+Mira's access work and Ren's care for newcomers count as real work, with no code
+commits, testimonials or scores. The guild adds no reporting schedule.
 
-In a future native application, the request, Ren's accepted scope, Sol's declined
-request and the versioned project decision are distinct attributed meanings,
-not new record types selected by this example. Personal responses stay personally
-authored; a guild-authored summary retains its acting editor and actual decision
-basis. Neither a personal login nor a shared group session proves the permissions
-or consent needed for these actions. Sensitive reasons and affiliations stay out
-of any shared account. Where a safe supported carrier is unavailable, the step
-is not claimed as a working native interaction.
+In a future app, the request, Ren's accepted scope, Sol's refusal and the
+versioned project decision would be separate, attributed entries. This example
+doesn't choose record types for them. Personal replies stay in each person's
+name. A summary written as the guild names the member who edited it and the
+basis for it. Neither a personal login nor a shared group session proves the
+permissions or consent these steps need. Sensitive reasons stay out of shared
+accounts. Where the protocol can't carry a step safely, it isn't claimed as
+working.
 
-## One group identity, different application responsibilities
+## One group identity, separate jobs
 
-In the proposed native design, the guild has one group DID and uses suitable
-applications for its shared activities. The generic group spaces describe the
-group and roles. ItF-specific contribution, reflection and decision content belongs
-in an appropriate application/modality model, not an invented record collection
-in this example or a universal group-metadata bucket.
+In the proposed design, the guild has one group DID and uses suitable apps for
+its activities. The group's general spaces describe the group and its roles.
+ItF content (contributions, reflection, decisions) goes in app spaces, not in
+the group's metadata.
 
-| Fictional item | Author/decision basis | Intended audience and limit |
+| Fictional item | Who writes or decides it | Who can see it |
 |---|---|---|
-| Shared project account v1 | Project collaborators approve a bounded description; the guild does not own their whole theory or results. | Approved project/guild readers; a public excerpt would need a separate decision. |
-| Sol's maintenance account v1 | Sol describes the work actually done, its period and limitations; others may add their own accounts. | Permitted guild reflection, not a claim of exclusive credit for the whole tool. |
-| Mira's coordination account v1 | Mira describes access arrangements and unresolved concerns without identifying participants. | Permitted guild reflection; no attendance-to-wellbeing inference. |
-| Ren's guide and newcomer support v1 | Ren and coauthors preserve shared authorship and correction history. | Recognised even when there is no code commit or promotional post. |
-| Peer checklist v1 | A collaborator examines one guide version and records scope, conflicts and findings. | Partner/peer review, not independent impact validation or review of every related project. |
-| Restricted account of an access barrier | A member supplies information for a narrow internal purpose only. | Not available to all members, funders or the public; its existence may also be restricted. |
+| Shared project account, version 1 | The project's collaborators approve a bounded description. The guild doesn't own their theory or results. | Approved project and guild readers. A public excerpt needs a separate decision. |
+| Sol's maintenance account, version 1 | Sol describes the work done, its period and its limits. Others can add their own accounts. | Guild reflection. It isn't a claim to all the credit for the tool. |
+| Mira's coordination account, version 1 | Mira describes access arrangements and open concerns, without naming participants. | Guild reflection. It doesn't infer wellbeing from attendance. |
+| Ren's guide and newcomer support, version 1 | Ren and co-authors keep shared authorship and the correction history. | Recognised without a code commit or promotional post. |
+| Peer checklist, version 1 | A collaborator checks one guide version and records the scope, any conflicts and the findings. | Peer review by a partner, not independent validation. |
+| Restricted account of an access barrier | A member shares it for one narrow internal purpose. | Not all members, funders or the public. Even its existence may be restricted. |
 
-Member-authored records would remain attributable to the members' repo hosts;
-group-authored statements would be distinguishable. A third-party client may
-assemble a permitted view, not infer collective approval from a group signature
-or turn a MAC/CID into portable proof that the content is true.
+Members' records stay in their own repos and in their own names. Statements
+written as the group are marked as such. Another app can assemble a view people
+are allowed to see. It can't treat a group signature as everyone's approval, or
+a MAC or CID as proof that the content is true.
 
-The restricted item cannot be protected merely by hiding a row in a client that
-has downloaded it. If no supported, suitable access boundary is available, it
-stays outside the proposed shared workflow. Access to a group space also does not
-authorise uploading its contents to an AI provider or funding-discovery query.
+Hiding the restricted item in an app that has already downloaded it doesn't
+protect it. If there's no supported access boundary that fits, it stays out of
+the shared workflow. Access to a group space also doesn't allow uploading its
+contents to an AI provider or a funding search.
 
-## A disagreement is not a moderator's impact verdict
+## A disagreement isn't for the admin to settle
 
-A summary accidentally credits the tool's maintenance entirely to Mira, because
-Mira presented it publicly. Sol challenges the attribution. Ren's documentation
-and Mira's real coordination work remain visible; neither is dismissed as “just
-communication.” The response corrects the specific shared-credit claim instead
-of moving every contribution to Sol or awarding an AI-generated impact percentage.
+A summary credits all the tool's maintenance to Mira, because Mira presented it
+in public. Sol challenges that. The fix corrects that one claim. It doesn't move
+all the credit to Sol or assign an AI-made percentage, and Ren's documentation
+and Mira's real coordination work stay visible.
 
-The technical administrator can enforce the group's access rules. That power does
-not settle the attribution dispute or let the administrator impersonate a project's
-approval. The applicable policy version, permitted challenge, decision and remaining
-disagreement are kept distinct from a content-moderation action. No private
-allegation or sensitive association is published as part of making a correction.
+The technical admin can enforce the group's access rules. That doesn't let the
+admin settle the credit dispute or approve things for a project. The policy
+version, the challenge, the decision and any remaining disagreement are recorded
+separately from moderation. Making the correction publishes no private
+allegation or sensitive membership.
 
-If the guild later wants allocation weights, members must agree what those weights
-mean and who decides them. This example chooses no method, numbers, treasury or
-payment system. Compensation, causal impact and voting power are not interchangeable.
-Historical recognition must not silently become permanent control over newcomers.
+If the guild later wants allocation weights, members must agree what the weights
+mean and who sets them. This example picks no method, numbers, treasury or
+payment system. Pay, impact and voting power aren't the same thing, and past
+recognition mustn't quietly become permanent control over newcomers.
 
-## Two support possibilities, no automatic hand-off of evidence
+## Two funders, and nothing sent automatically
 
-Fictional Funder A says it supports maintenance by informal collectives if an
-acceptable fiscal arrangement is established. Funder B requests a public story
-about an affected person. Neither is a real opportunity or a verified eligibility
-match; no deadline, fee, identity document or application endpoint is invented.
+Funder A says it supports maintenance by informal collectives, if an acceptable
+fiscal arrangement is set up. Funder B asks for a public story about one person
+affected by the work. Neither is a real opportunity or a confirmed match.
 
-The guild can use ItF to examine support needs and select a separately approved
-aggregate account for A. A group DID and administrator role do not establish a
-legal applicant, fiscal-host acceptance, representation mandate or payee. The
-actual terms and these unresolved roles remain visible. The same maintenance
-cost cannot be requested once for Sol and again as if it were new guild work.
+The guild can use ItF to work out its support needs and approve a summary for
+Funder A. A group DID and an admin role don't make anyone the legal applicant,
+a fiscal host, a representative or the payee: those roles are still open, and
+the account says so. Sol's maintenance cost can't be asked for once for Sol and
+again as new guild work.
 
-B's request does not release the restricted account, even if the guild can read
-other records. Its requirement stays unmet; a clarification or different permitted
-presentation can be proposed without sending it. FtI can help interpret the supplied
-funder terms without receiving the guild's private evidence or deciding who deserves support.
+Funder B's request doesn't unlock the restricted account, even though the guild
+can read other records. That requirement stays unmet. The guild can ask for
+clarification or propose a different presentation without sending anything. FtI
+can help read Funder B's terms without receiving the guild's private evidence or
+deciding who deserves support.
 
-The outward account may use the preferred standalone `itf-manifest.json` convention
-only if a separately curated support document is actually appropriate. The file
-does not replace the private group workflow or prove eligibility. A funder's
-`fti-manifest.json` would describe its funding intentions/opportunities, not grant
-access to member records. No manifest is published in this scenario.
+If a public support document is right for Funder A, the guild can publish it as
+`itf-manifest.json`. That file doesn't replace the private workflow or prove
+eligibility. A funder's `fti-manifest.json` describes its funding intentions and
+opportunities, and gives no access to member records. Nothing is published in
+this scenario.
 
-## Complementary public views, not complete directories
+## Public views that don't list everything
 
-Suppose the guild prepares a collective `itf-manifest.json` presentation of its
-selected shared work and support needs, while Sol prepares a separate individual
-presentation of selected contributions across Harbour and another project. Either
-view can stand alone; Mira need not publish an individual manifest, and the other
-project need not publish a collective one. These are fictional prose descriptions
-of possible views, not JSON fields or actual published files.
+The guild prepares a group `itf-manifest.json` with its selected shared work and
+support needs. Sol prepares a personal one with selected contributions across
+Harbour and another project. Each stands alone. Mira doesn't have to publish a
+personal one, and the other project doesn't have to publish a group one. These
+are described in prose; no file exists.
 
-The guild's view recognises Sol's maintenance account v1 and Ren's guide v1 where
-attribution is cleared. Sol's view references that same maintenance account v1,
-describing Sol's bounded role rather than claiming the whole tool or every guild
-outcome. If both publishers acknowledge that particular account, the reciprocal
-references mean scoped acknowledgement, not independent review or agreement with
-everything in the other view. The maintenance cost remains one cost, not two asks.
+The guild's view credits Sol's maintenance account and Ren's guide, where those
+people agreed. Sol's view points to the same maintenance account and describes
+Sol's role in it, not the whole tool or every guild outcome. When both point to
+that account, it means both acknowledge it, not that each endorses everything in
+the other. The maintenance cost stays one cost.
 
-An invented non-member, Ivo, helped test the guide and permits that contribution
-to be recognised without joining. A current member, Tavi, has no contribution to
-report for this period; that does not imply poor standing. Sol can later retain
-the historical maintenance account after leaving, clearly marked as historical
-work rather than current membership or endorsement.
+Ivo isn't a member but helped test the guide, and agreed to be credited without
+joining. Tavi is a member with nothing to report this period, which doesn't
+count against Tavi. If Sol leaves later, Sol keeps the maintenance account,
+marked as past work rather than current membership.
 
-Neither view lists everyone's associations. Sol omits a sensitive affiliation;
-the guild omits any attribution not cleared for that audience. Absence does not
-mean no work or relationship exists. Where the native design references an
-ATProto identity, it would use the DID with a readable handle that may change;
-this example creates no identity or handle. Non-ATProto participation remains valid.
+Neither view lists every connection. Sol leaves out a sensitive affiliation, and
+the guild leaves out any credit that wasn't cleared. A missing entry doesn't
+mean there was no work. Where an ATProto identity is referenced, it's by DID,
+with a handle as a changeable label. Taking part without ATProto is fine.
 
-The technical group roster/access records, contribution claims or recognition,
-and these separately curated public views remain distinct. No roster is exported
-automatically. A group administrator's access cannot supply publishing consent,
-representation authority or applicant eligibility. The current support contract
-defines no contributor/guild relationship arrays or DID fields; any typed addition
-requires a separate decision, not an inferred extension from this example.
+The group's roster and access records, contribution claims, and these public
+views stay separate. No roster is exported automatically. An admin's access
+doesn't give consent to publish, authority to represent anyone or eligibility to
+apply. The support profile format has no contributor or guild lists and no DID
+fields, and this example doesn't add any.
 
-## Departure, correction and continuity
+## Leaving, correction and continuity
 
-Sol leaves the guild while remaining involved in one project. Current membership
-changes; the permitted historical account is not rewritten to erase the work or
-treated as a continuing endorsement. Access and any shared sessions must be
-reassessed under actual host and application rules, not an assumption that roster
-acceptance alone controls access.
+Sol leaves the guild but stays on one project. Sol's membership changes; the
+past maintenance account isn't erased or treated as a current endorsement.
+Sol's access and any shared sessions must be checked under the host's and apps'
+actual rules, since removing someone from the roster doesn't revoke access by
+itself.
 
-A future host handover would need to account separately for member-authored repos,
-group-authored repos, policy and claim versions, restricted copies and host-private
-state. Migrating a group repository does not promise to migrate moderation queues,
-join requests or OAuth sessions, nor to erase third-party copies.
+Moving to a new host would mean handling members' repos, group repos, policy
+and claim versions, restricted copies and the host's private data separately.
+Moving a group repo doesn't move moderation queues, join requests or sign-in
+sessions, and doesn't erase copies held elsewhere.
 
-The people may keep working together through permitted local documents while
-native readiness is unresolved. That preserves useful collaboration but does not
-demonstrate the intended cross-application ATProto experience. The existing host/
-client readiness and synthetic pilot gates still apply before a live experiment.
+Until a working setup exists, the members can keep collaborating in shared local
+documents. That keeps the work going but doesn't show the cross-app ATProto
+experience. The host and client checks and the synthetic pilot still come before
+any live trial.
 
 ## In a community dashboard: a need, a decision and a rule change
 
@@ -202,16 +188,16 @@ admin tool. No such module exists. The screens, records and actions below are in
 
 **What members see.** Harbour's admin tool holds its member list. The dashboard's
 ItF tile reads each member's profile live from their own account. Mira's profile
-shows her coordination work. Ren's shows the guides. Sol's shows the maintenance
+shows Mira's coordination work. Ren's shows the guides. Sol's shows the maintenance
 account. Tavi's profile has nothing for this period, and the tile shows no count,
-ranking or "most active" list. Ivo isn't a member, so he isn't listed. His testing
-appears on the guide's page, as he agreed.
+ranking or "most active" list. Ivo isn't a member, so Ivo isn't listed. Ivo's testing
+appears on the guide's page, as Ivo agreed.
 
-**Posting a need.** Mira saves a need to her own account:
+**Posting a need.** Mira saves a need to Mira's own account:
 "one more editing pass on the meeting guide, about two hours, before the next session."
 It appears in the members' dashboards. Ren is busy this month and says so. Ivo
-can't see the need because he isn't a member. Mira asks him directly, by email,
-and he agrees. Mira's request and Ivo's acceptance stay separate entries. Nothing
+can't see the need because Ivo isn't a member. Mira asks Ivo directly, by email,
+and Ivo agrees. Mira's request and Ivo's acceptance stay separate entries. Nothing
 assigns the task to anyone. Ordinary records are public, so a members-only need
 needs Spaces or a gated store. Until #10 confirms a working setup, Harbour keeps
 this step in a shared document.
