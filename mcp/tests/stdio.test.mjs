@@ -165,8 +165,8 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
       stdio: ['ignore', 'pipe', 'pipe'],
     }));
     assert.equal(preparation.sourceRevision, SOURCE_REVISION);
-    assert.equal(preparation.declaredRecords, 11);
-    assert.equal(preparation.availableRecords, 11);
+    assert.equal(preparation.declaredRecords, 12);
+    assert.equal(preparation.availableRecords, 12);
     const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'));
     assert.equal(snapshot.snapshotId, preparation.snapshotId);
     // Independent expected committed bytes, read before tool calls; never fetch links.
@@ -182,10 +182,10 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
         const info = await call('library_info');
         assert.equal(info.snapshotId, snapshot.snapshotId);
         assert.equal(info.coverage.status, 'complete');
-        assert.equal(info.coverage.declaredRecords, 11);
-        assert.equal(info.coverage.availableRecords, 11);
+        assert.equal(info.coverage.declaredRecords, 12);
+        assert.equal(info.coverage.availableRecords, 12);
         assert.equal(info.coverage.unavailableRecords, 0);
-        assert.deepEqual(info.data.availableByKind, { case: 5, pattern: 3, lens: 3 });
+        assert.deepEqual(info.data.availableByKind, { case: 6, pattern: 3, lens: 3 });
         assert.deepEqual(info.data.bounds, BOUNDS);
         assert.equal(info.data.searchMode, 'literal_all_tokens_id_order');
         assert.equal(info.data.history, 'not_guaranteed');

@@ -19,8 +19,8 @@ test('preparation keeps the actual commit and all mapped library records availab
   const snapshot = prepare(commitRevision);
   assert.equal(snapshot.sourceRevision, commitRevision);
   assert.match(snapshot.snapshotId, /^sha256:[0-9a-f]{64}$/);
-  assert.equal(snapshot.records.length, 11);
-  assert.equal(snapshot.records.filter((record) => record.available).length, 11);
+  assert.equal(snapshot.records.length, 12);
+  assert.equal(snapshot.records.filter((record) => record.available).length, 12);
   // The mapping only accepts the current library index, so an old commit can't be
   // pinned here. Check instead that the same commit always prepares the same snapshot.
   assert.equal(prepare(commitRevision).snapshotId, snapshot.snapshotId);

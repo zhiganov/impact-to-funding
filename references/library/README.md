@@ -1,6 +1,6 @@
 # Case-grounded reference library
 
-**Seed collection, index revision 4, updated 2026-11-25.** Original source-linked
+**Seed collection, index revision 5, updated 2026-12-03.** Original source-linked
 case notes and candidate patterns for exploring contributions and theories of
 change. This is a small, deliberately selected collection, not comprehensive
 coverage, a set of universal best practices or an independent impact assessment.
@@ -13,9 +13,9 @@ publication, observation and retrieval dates are recorded separately in each cas
 
 ## Seed records
 
-All records below are revision 1. The collection contains five historical case
+All records below are revision 1. The collection contains six historical case
 notes, three candidate patterns and three optional lens records. It does not imply
-five successes or five independent evaluations of a shared mechanism.
+six successes or six independent evaluations of a shared mechanism.
 
 | Case | Domains | Theory and evidence view |
 |---|---|---|
@@ -24,6 +24,7 @@ five successes or five independent evaluations of a shared mechanism.
 | [C003 — Teaching at the Right Level](cases/teaching-at-the-right-level.md) | Education, foundational learning, implementation | Reconstructed short pathway from published programme mechanisms; randomised delivery-package evaluations with positive and null variants. |
 | [C004 — At Home/Chez Soi](cases/at-home-chez-soi.md) | Housing, mental health, supported participation | Reconstructed pathway from published model; randomised housing/support comparison with different findings across outcomes. |
 | [C005 — Rural Mali CLTS](cases/mali-community-led-sanitation.md) | Public health, sanitation, collective action | Reconstructed pathway; cluster-randomised trial with increased uptake, primary health null findings, qualified secondary gains and ethical concerns. |
+| [C006 — OpenSSL after Heartbleed](cases/openssl-after-heartbleed.md) | Open-source maintenance, digital infrastructure, security response | Funder-published support rationale; mixed-methods single-project study with activity/code/process changes, vulnerability-count caveats and no isolated funding effect. |
 
 **Coverage gap:** food systems are not represented in this seed. A proposed WFP
 Purchase for Progress case was omitted because its programme/theory and evaluation
