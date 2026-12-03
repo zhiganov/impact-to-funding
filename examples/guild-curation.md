@@ -1,116 +1,111 @@
 # Fictional curation case: two guilds, one shared contribution
 
 **Entirely fictional.** This extends the [Harbour story](guilds-itfti-atproto.md)
-for the [#52 curation assessment](../docs/guild-curation-assessment.md). All people,
-work, policies, roles, decisions, permissions and reviews are invented. No guild
-is operating, manifest is published, account is created or user outcome observed.
-The labels below are prose references, not JSON fields, schemas, real DIDs/CIDs
-or deployable policy/selection records.
+for the [curation assessment](../docs/guild-curation-assessment.md). The people,
+work, policies, decisions, permissions and reviews are invented. Labels such as
+"P1 revision 1" are names used in this story, not JSON fields, real DIDs or CIDs,
+or records anyone could deploy.
 
-## Same work, different attributed selections
+## The same work, selected two ways
 
-Sol's maintenance account v1 describes work on Lantern Tools and its limits. Ren's
-guide v1 and Ivo's bounded guide-testing contribution are distinct shared-work
-references. The tool predates Harbour; none of these references credits its entire
-history or results to a guild. Existing support and the actual cost basis remain
-unknown; no amount or second maintenance ask is invented.
+Sol's maintenance account, version 1, describes work on Lantern Tools and its
+limits. Ren's guide, version 1, and Ivo's guide testing are separate pieces of
+shared work. The tool is older than Harbour, so none of this credits its whole
+history to a guild. Existing funding and the real cost of the work aren't known,
+and the story invents no amount and no second request for the same maintenance.
 
-For this case, Harbour's fictional policy P1 revision 1 recognises maintenance,
-care and enabling work for learning in period A. Mira may curate the permitted
-public selection; Mira and Ren must both approve a policy change under the guild's
-invented rule. That curation mandate does not follow from a protocol role or make
-Mira an independent reviewer. In the story, exact selection H1 revision 1 is separately
-approved for the intended public audience with its attribution/disclosure limits.
+Harbour's policy P1, revision 1, recognises maintenance, care and enabling work
+that supports learning in period A. Mira may curate the public selection. A
+policy change needs both Mira and Ren, under the guild's rule. Mira's role as
+curator comes from that rule, not from a protocol role, and doesn't make Mira an
+independent reviewer. Selection H1, revision 1, is approved separately for its
+public audience, with its credit and disclosure limits.
 
-Quiet Tools uses its own policy Q1 revision 1, focused on technical reuse. Ren
-curates its selection Q1-selection revision 1 and discloses, where permitted,
-being a collaborator rather than an independent evaluator. That policy and mandate
-are separate from Harbour's; neither is an authority over Sol's own account.
+Quiet Tools has its own policy, Q1 revision 1, focused on technical reuse. Ren
+curates its selection and says, where allowed, that Ren is a collaborator, not
+an independent evaluator. Neither guild's policy has any authority over Sol's
+own account.
 
-| Fictional selection | Source/version and curator's meaning | What remains unproven |
+| Fictional selection | What the curator selects and why | What it doesn't show |
 |---|---|---|
-| Harbour H1 revision 1 under P1 revision 1 | Mira selects Sol's maintenance account v1 as enabling shared practice, alongside guide/care work where public use is cleared. | No verified accessibility benefit, exclusive guild credit or approval by every member. |
-| Quiet Tools Q1-selection revision 1 under Q1 revision 1 | Ren selects that same maintenance account v1 for potential reuse, while noting that accessibility effects remain unknown. | No independent corroboration, new work, second outcome or additional maintenance cost. |
-| Sol's optional individual view | Sol references maintenance account v1 with Sol's bounded role and may acknowledge only the corresponding specific statements. | Not agreement with either guild's whole policy, authority to speak for them or a complete public portfolio. |
+| Harbour H1, under P1 | Mira selects Sol's maintenance account as work that enables shared practice, alongside guide and care work cleared for public use. | That accessibility improved, that the guild deserves sole credit, or that every member approved. |
+| Quiet Tools' selection, under Q1 | Ren selects the same maintenance account for possible reuse, noting that accessibility effects are unknown. | Independent confirmation, new work, a second outcome or a second maintenance cost. |
+| Sol's own view (optional) | Sol points to the maintenance account, describes Sol's role, and can acknowledge the specific statements that match. | Agreement with either guild's whole policy, the right to speak for them, or a complete portfolio. |
 
-The interpretations can differ without changing the source account. If Sol supplies
-no reciprocal manifest, neither selection is thereby refuted. If both sides do
-acknowledge the specific account, that is still not independent verification.
-Neither guild owns the other publisher's canonical support representation.
+The two guilds can read the same account differently without changing it. If
+Sol publishes no view of Sol's own, neither selection is disproved. If both sides
+acknowledge the account, that still isn't independent verification. Neither
+guild owns the other's support document.
 
-Ivo is not a Harbour member; permitted recognition of Ivo's specific work does not
-require joining or imply private-space access. Tavi is a current member with no
-period-A contribution to report, not a person deemed inactive or in poor standing.
-Ren declines public attribution for a separate newcomer-support activity without
-a membership penalty. The public selection omits the protected activity/association,
-not a row announcing a hidden contributor or a private reason. This narrator's
-explanation is not content that the fictional public selection must disclose.
+Ivo isn't a Harbour member. Crediting Ivo's testing doesn't require joining or
+give access to private spaces. Tavi is a member with nothing to report for
+period A, which doesn't make Tavi inactive. Ren declines public credit for a
+separate newcomer-support activity, with no penalty. The public selection simply
+leaves that out: no placeholder row, no hint of a hidden contributor, no reason
+given. Only this narration mentions it.
 
-Any reference to an ATProto identity would distinguish the DID from a changeable
-readable handle. This story creates neither, does not merge identities by name,
-and does not require accounts for non-ATProto contribution. The current support
-profile's local subject/report IDs are not substitutes for identity fields.
+Any ATProto identity would be referenced by DID, with the handle as a
+changeable label. The story creates neither, doesn't merge identities by name,
+and needs no account from people who don't use ATProto. The support profile's
+local IDs aren't identity fields.
 
-## A changed policy is not a revised history
+## A new policy doesn't rewrite history
 
-Mira and Ren approve policy P2 revision 1 for a narrower selection of documented
-reusable artifacts. The policy explains that this scope can leave care and other
-less-visible work out; omission is not a finding that such work is unimportant or
-did not occur. Neither policy chooses numerical weights, seniority rights or money.
+Mira and Ren approve policy P2, revision 1, which selects only documented,
+reusable work. The policy says this can leave out care and other less visible
+work, and that being left out doesn't mean the work was unimportant or didn't
+happen. Neither policy sets weights, seniority rights or money.
 
-Mira prepares new candidate H2 revision 1 under P2 revision 1, selecting guide v2
-and maintenance account v1. H2 would replace H1 revision 1 only if actually approved;
-the permitted historical H1 remains an account made under P1 revision 1. It is not
-silently relabelled or made to appear retrospectively comprehensive under P2.
-The new policy's approval does not approve H2's exact public wording or grant every
-new use of contributor material. H2 remains a candidate pending its actual
-publication/disclosure basis, rather than inheriting H1's approval.
+Mira prepares a new candidate, H2, under P2, selecting guide version 2 and the
+maintenance account. H2 replaces H1 only if it's approved. H1 stays on record as
+a selection made under P1. It isn't relabelled, and it isn't made to look as if
+P2 always applied. Approving the policy doesn't approve H2's exact wording or
+every new use of contributors' material, so H2 waits for its own approval rather
+than inheriting H1's.
 
-The existing fictional peer checklist concerns guide v1 only, with its actual
-collaborator/review limits. It does not review guide v2, Sol's maintenance account,
-H1, H2 or either policy. A private-space record's MAC, a content CID, a public
-signature or a group DID would not make those additional reviews exist. No source
-or selection is called certified.
+The peer checklist from the Harbour story covers guide version 1 only. It
+doesn't review guide version 2, Sol's account, H1, H2 or either policy. A MAC, a
+CID, a signature or a group DID can't create those reviews. Nothing is called
+certified.
 
-Ren raises a concern that the narrower policy under-recognises enabling work.
-That is a policy disagreement, not an allegation that guide v2 is false or a
-moderator's verdict on Ren. Mira and Ren can retain the concern and their actual
-decision through the existing versioned collaboration process. The story invents
-no staffed appeal body or promise of a response outside their stated roles.
+Ren worries that the narrower policy under-credits enabling work. That's a
+disagreement about policy. It doesn't claim guide version 2 is wrong, and it
+isn't a moderation matter. Mira and Ren keep the concern and their decision on
+record through the usual versioned process. The story invents no appeals body.
 
-## A permission change, a review withdrawal and a factual correction differ
+## A permission change, a withdrawn review and a correction are different
 
-Suppose permission for a limited source excerpt changes. Mira stops the affected
-use while checking its actual audience/purpose/retention scope and reassesses
-dependent wording against what remains permitted. That does not let Mira withdraw
-the peer review on the reviewer's behalf or declare the underlying work false.
-If required attribution cannot be supplied safely, Mira omits the reused material
-or chooses another permitted presentation rather than falsely assigning authorship.
+Suppose permission to quote a source excerpt changes. Mira stops that use while
+checking what's still allowed, then rewords anything that depended on it. That
+doesn't let Mira withdraw the peer review for the reviewer, or declare the work
+false. If the required credit can't be given safely, Mira leaves the material
+out or presents it another way, rather than misstating who wrote it.
 
-If the reviewer instead withdraws their own finding, it is not shown as current
-endorsement; it is not silently replaced with Mira's statement. A separately
-supported factual correction to a work account requires its own new version and
-reference explanation. These actions may affect a controlled public view, but do
-not promise to remove copies elsewhere or retain prohibited private history.
+If the reviewer withdraws their own finding instead, it's no longer shown as an
+endorsement, and Mira doesn't replace it with Mira's own words. A factual
+correction to a work account needs its own new version and an explanation.
+These changes can update a public view Mira controls. They can't remove copies
+held elsewhere, and they don't justify keeping private history that shouldn't
+be kept.
 
-Sol's later departure can leave the permitted maintenance account identified as
-historical work. It does not imply current membership, endorsement of P2 or a
-retraction of all earlier contributions. A protected affiliation remains omitted;
-no complete social graph, roster export or automatic identity matching is needed.
+If Sol leaves later, the maintenance account can stay, marked as past work. It
+doesn't mean Sol is still a member, endorses P2 or withdraws earlier work. A
+private affiliation stays out. No social graph, roster export or automatic
+identity matching is needed.
 
-## How another tool could understand this today
+## How another tool could read this today
 
-A permitted prose account can preserve the curator, policy/version, selected
-source/version, meaning, limitations and current correction/approval basis. An
-appropriate person/collective `itf-manifest.json` can use existing subject,
-description, report-reference and limitation meanings for support discovery;
-it does not acquire typed policy/selection/contributor/DID fields from this story.
-`derivedFrom` would apply only to an actual transformed support document under
-its contract, not to the three sources a curator happens to mention.
+A prose account can carry the curator, the policy and its version, the selected
+work and its version, the meaning, the limits, and how corrections and approval
+work. A person's or collective's `itf-manifest.json` can use the existing subject,
+description, report-reference and limitation fields for discovery. It gains no
+policy, selection, contributor or DID fields from this story. `derivedFrom`
+applies only to a transformed support document, not to sources a curator
+mentions.
 
-A receiving tool must not infer machine-enforceable policy, inspected evidence,
-current authority or an independent review from that prose. Missing or unsupported
-typed meanings and restricted omissions remain explicit without disclosing private
-items. Native authoring, Spaces reference compatibility and cross-client curation
-behaviour have not been tested. Local readability is useful, but is not proof of
-the intended native interoperability, collective approval or social benefit.
+A tool reading this mustn't infer an enforceable policy, checked evidence,
+current authority or an independent review from the prose. Missing meanings and
+deliberate omissions stay visible without revealing private items. Writing these
+records natively, Spaces compatibility and curation across different apps
+haven't been tested. Reading it locally is useful, but doesn't show that it works
+across apps, that the group approved it, or that it helps anyone.
