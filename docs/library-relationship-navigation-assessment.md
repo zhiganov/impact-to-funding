@@ -10,7 +10,10 @@ follows from this assessment.
 benefit, not merely a future possibility to dismiss. The [import assessment](library-source-import-assessment.md)
 compares curated, source-preserving records from The Necessary Tangle or Converge
 with external links and a read-only provider adapter. It identifies the content,
-rights, provenance, mapping and maintenance needed before selecting an import.
+rights, provenance, mapping and maintenance needed for an import. The
+[first practice batch](../mcp/README.md#practise-with-an-imported-exercise) now
+serves three Necessary Tangle exercises with an inline link to the pinned
+P003 pattern. Case–pattern–lens navigation remains a separate question.
 
 ## The client question
 
@@ -108,8 +111,9 @@ framework labels or similar text.
 
 ## Fictional round-trip acceptance
 
-Before implementation, a wholly fictional pattern P900 and case C900 should
-exercise this route:
+The [fictional contract walkthrough](../examples/library-relationship-navigation-walkthrough.md)
+drafts this route using pattern P900 and case C900. Review it against these
+checks before selecting implementation:
 
 1. `get_reference` P900 returns the canonical note under the unchanged contract.
 2. `search_relationships` P900 returns C900 as `challenges`, not `supports`, for
@@ -153,7 +157,7 @@ Source curation and publication remain separate authorised work. The hosted
 connector in #96 can later expose the separate family after a compatible
 contract is chosen; this assessment does not resume it.
 
-Next decide whether to approve a **fictional contract walkthrough for the
-separate family**. Implementation, mapping changes and a new application-contract
-version need that reviewed walkthrough and an explicit selection. If the current
-full-text route is sufficient for actual clients, retain it and document why.
+Next review the **fictional contract walkthrough for the separate family**.
+Implementation, mapping changes and a new application-contract version need
+that reviewed walkthrough and an explicit selection. If the current full-text
+route is sufficient for actual clients, retain it and document why.
