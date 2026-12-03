@@ -1,13 +1,16 @@
-# Optional hosted profile MCP
+# Hosted profile MCP
 
-Connect an MCP-capable agent to `https://mcp.itfti.org/mcp` to read public
-ItFtI profiles, search their public index and prepare changes to your own
-profile. Each publish or unpublish still needs your confirmation in a browser.
+The main way for an agent to update your ItFtI profile. Connect an MCP-capable
+agent to `https://mcp.itfti.org/mcp` to read public profiles, search their
+public index and prepare changes to your own profile. Each publish or unpublish
+still needs your confirmation in a browser.
 
 This is a separate [AGPL-3.0 service](https://github.com/zhiganov/itfti-server),
-hosted on Railway. It is optional: the skill, the local reference-library MCP
-and the [browser JSON handoff](../references/profile-draft-handoff.md) still
-work without it. The plugin and `itf setup` do not register this hosted server.
+hosted on Railway. It keeps an encrypted copy of your sign-in session. If you'd
+rather not use a server, the [local file handoff](../references/profile-draft-handoff.md)
+does the same job through the app, with nothing leaving your machine until you
+import the file. The skill and the local reference-library MCP work without
+either. The plugin and `itf setup` do not register this hosted server.
 
 ## Status
 
