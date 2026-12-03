@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { BOUNDS, createSnapshot, permittedPath } from './library.mjs';
 import { createPracticeSnapshot } from './practices.mjs';
+import { createRelationshipSnapshot } from './relationships.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -47,18 +48,24 @@ export function prepare(revision) {
   }
   const snapshot = createSnapshot({ sourceRevision: revision, mapping, documents, indexMarkdown });
   const practiceMapping = publicBlob(revision, 'mcp/practice-content/mapping.json', BOUNDS.maxDocumentBytes, true);
-  if (!practiceMapping) return snapshot;
+  const relationshipMapping = publicBlob(revision, 'mcp/relationship-mapping.json', BOUNDS.maxDocumentBytes, true);
+  const prepared = { ...snapshot };
   const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
-  const practiceSnapshot = createPracticeSnapshot(revision, JSON.parse(decoder.decode(practiceMapping)), (path) => {
-    try {
-      const bytes = publicBlob(revision, path, BOUNDS.maxDocumentBytes);
-      if (bytes.length <= BOUNDS.maxDocumentBytes) return decoder.decode(bytes);
-    } catch {
-      // Declared exercise text may be missing, non-regular or undecodable.
-    }
-    return undefined;
-  });
-  return Object.freeze({ ...snapshot, practiceSnapshot });
+  if (practiceMapping) {
+    prepared.practiceSnapshot = createPracticeSnapshot(revision, JSON.parse(decoder.decode(practiceMapping)), (path) => {
+      try {
+        const bytes = publicBlob(revision, path, BOUNDS.maxDocumentBytes);
+        if (bytes.length <= BOUNDS.maxDocumentBytes) return decoder.decode(bytes);
+      } catch {
+        // Declared exercise text may be missing, non-regular or undecodable.
+      }
+      return undefined;
+    });
+  }
+  if (relationshipMapping) {
+    prepared.relationshipSnapshot = createRelationshipSnapshot(snapshot, JSON.parse(decoder.decode(relationshipMapping)));
+  }
+  return Object.freeze(prepared);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

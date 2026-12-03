@@ -205,6 +205,11 @@ export function searchPage(records, args, snapshotId, signingKey, searchText) {
     const haystack = normalise(searchText(record));
     return tokens.every((token) => haystack.includes(token));
   }).sort((a, b) => ascii(a.id, b.id));
+  return paginate(matches, args, signingKey, key);
+}
+
+export function paginate(matches, args, signingKey, key) {
+  const limit = args.limit ?? BOUNDS.defaultPageSize;
   let offset = 0;
   if (Object.hasOwn(args, 'cursor')) {
     try {

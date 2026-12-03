@@ -116,8 +116,10 @@ async function buildFolder({ commit, tag, target, prepare, snapshot, probe, inst
     const production = productionDependencies(lock);
     mkdirSync(path.join(target, 'server'), { mode: 0o700 });
     const serverFiles = [...SERVER_FILES];
-    // Earlier selected source revisions predate the practice module.
-    if (existsSync(path.join(clone, 'mcp/practices.mjs'))) serverFiles.push('practices.mjs');
+    // Older supported revisions may predate these optional tool families.
+    for (const file of ['practices.mjs', 'relationships.mjs']) {
+      if (existsSync(path.join(clone, 'mcp', file))) serverFiles.push(file);
+    }
     for (const file of serverFiles) {
       copyFileSync(path.join(clone, 'mcp', file), path.join(target, 'server', file));
     }

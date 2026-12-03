@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,9 @@ import { Client, ProtocolError, ProtocolErrorCode } from '@modelcontextprotocol/
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import Ajv from 'ajv';
 import { createPracticeSnapshot } from '../practices.mjs';
+import { createRelationshipSnapshot, RELATION_VERSION } from '../relationships.mjs';
+import { RELATIONSHIP_SCHEMAS } from '../schemas.mjs';
+import { checkLibraryStdio } from '../../tools/skill-package/lib/setup-runtime.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SERVER = fileURLToPath(new URL('../server.mjs', import.meta.url));
@@ -23,7 +27,8 @@ const SOURCE_REVISION = execFileSync('git', ['commit-tree', execFileSync('git', 
 }).trim();
 const CONTRACT_VERSION = 'itf.library/0.1-draft';
 const TOOL_NAMES = ['get_reference', 'library_info', 'search_references'];
-const BOTH_FAMILIES = ['get_practice', 'get_reference', 'library_info', 'search_practices', 'search_references'];
+const WITH_PRACTICES = ['get_practice', 'get_reference', 'library_info', 'search_practices', 'search_references'];
+const ALL_FAMILIES = [...WITH_PRACTICES, ...RELATIONSHIP_SCHEMAS.map(({ name }) => name)].sort();
 const BOUNDS = {
   queryCodePoints: 240, queryTokens: 8, defaultPageSize: 10, maxPageSize: 25,
   maxDocumentBytes: 131072, snapshotIdCharacters: 256, cursorCharacters: 1024,
@@ -112,8 +117,14 @@ async function application(client, validators, wire, mode, options, name, args, 
   assert.equal(result.content.length, 1);
   assert.equal(result.content[0].type, 'text');
   assert.deepEqual(JSON.parse(result.content[0].text), payload, 'text retains the entire application JSON');
-  assert.equal(payload.contractVersion, name.endsWith('practice') || name.endsWith('practices')
-    ? 'itf.practice/0.1-draft' : CONTRACT_VERSION);
+  const version = {
+    get_practice: 'itf.practice/0.1-draft',
+    search_practices: 'itf.practice/0.1-draft',
+    get_relationship: RELATION_VERSION,
+    search_relationships: RELATION_VERSION,
+    get_source: RELATION_VERSION,
+  }[name] ?? CONTRACT_VERSION;
+  assert.equal(payload.contractVersion, version);
   assert.match(payload.asOf, /^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/);
   assert.ok(Number.isFinite(Date.parse(payload.asOf)));
   if (errorCode) {
@@ -123,8 +134,10 @@ async function application(client, validators, wire, mode, options, name, args, 
   } else {
     assert.equal(payload.status, 'ok');
     assert.equal(payload.sourceRevision, SOURCE_REVISION);
-    assert.ok(payload.coverage.limitations.length > 0, 'even complete coverage retains caveats');
-    assert.ok(payload.coverage.limitations.every((item) => typeof item === 'string' && item.length > 0));
+    if (version !== RELATION_VERSION) {
+      assert.ok(payload.coverage.limitations.length > 0, 'even complete coverage retains caveats');
+      assert.ok(payload.coverage.limitations.every((item) => typeof item === 'string' && item.length > 0));
+    }
   }
   return payload;
 }
@@ -164,7 +177,7 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
 
     for (const mode of MODES) {
       await withServer(t, snapshotPath, directory, mode, async ({ client, wire, stderr, options }) => {
-        const validators = await discover(client, options, BOTH_FAMILIES);
+        const validators = await discover(client, options, ALL_FAMILIES);
         const call = (name, args = {}, code) => application(client, validators, wire, mode, options, name, args, code);
         const info = await call('library_info');
         assert.equal(info.snapshotId, snapshot.snapshotId);
@@ -282,6 +295,49 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
         await call('get_practice', { ...exact, snapshotId: info.snapshotId }, 'snapshot_unavailable');
         await call('get_practice', { ...exact, id: 'practice:tangle:not-declared' }, 'not_found');
         await call('get_reference', { id: 'P003', snapshotId: batch.snapshotId }, 'snapshot_unavailable');
+
+        const incoming = { anchorId: 'P001', anchorRevision: 1, direction: 'incoming' };
+        const page = await call('search_relationships', { ...incoming, limit: 1 });
+        assert.equal(page.librarySnapshotId, info.snapshotId);
+        assert.notEqual(page.snapshotId, info.snapshotId);
+        assert.notEqual(page.snapshotId, batch.snapshotId);
+        assert.deepEqual(page.coverage, {
+          relationships: { status: 'complete', declared: 16, available: 16 },
+          sources: { status: 'complete', declared: 8, available: 8 },
+        });
+        assert.equal(page.data.items[0].id, 'R001');
+        const continued = { ...incoming, snapshotId: page.snapshotId, limit: 1, cursor: page.data.nextCursor };
+        assert.equal((await call('search_relationships', continued)).data.items[0].id, 'R002');
+        for (const change of [{ anchorId: 'P002' }, { direction: 'outgoing' }, { relation: 'informs' }, { limit: 2 }]) {
+          await call('search_relationships', { ...continued, ...change }, 'invalid_cursor');
+        }
+        await call('search_relationships', { ...incoming, anchorRevision: 2 }, 'revision_unavailable');
+        await call('search_relationships', { ...continued, snapshotId: batch.snapshotId }, 'snapshot_unavailable');
+        await call('search_relationships', { ...incoming, contractVersion: CONTRACT_VERSION }, 'unsupported_version');
+
+        const challenges = await call('search_relationships', { ...incoming, relation: 'challenges' });
+        const [challenge] = challenges.data.items;
+        assert.deepEqual(challenge.from, { id: 'C003', recordRevision: 1 });
+        assert.deepEqual(challenge.to, { id: 'P001', recordRevision: 1 });
+        assert.equal(challenge.relation, 'challenges');
+        const relationship = (await call('get_relationship', { id: challenge.id,
+          revision: challenge.relationshipRevision, snapshotId: page.snapshotId })).data.relationship;
+        assert.equal(relationship.author.name, 'Impact to Funding');
+        assert.match(relationship.scope, /stronger extrapolation/);
+        const [basis] = relationship.basis;
+        assert.equal(basis.sourceAvailability, 'available');
+        const { data: { source } } = await call('get_source', { id: basis.sourceRefId, snapshotId: page.snapshotId });
+        assert.deepEqual(source.record, challenge.from);
+        assert.equal(source.anchor, basis.anchor);
+        assert.equal(source.role, 'randomised_evaluation');
+        assert.match(source.work.revision, /Working Paper 22746, October 2016/);
+        assert.match(source.inspectedMaterial, /Tables 3 and 5/);
+        assert.match(source.rights, /redistribution/);
+        await call('get_relationship', { id: challenge.id, revision: 2 }, 'revision_unavailable');
+        assert.deepEqual((await call('search_relationships', { ...incoming, direction: 'outgoing',
+          relation: 'challenges' })).data.items, []);
+        assert.equal((await call('search_relationships', { anchorId: 'P003' })).data.anchorCoverage, 'unmapped');
+        assert.equal((await call('search_relationships', { anchorId: 'L001', direction: 'outgoing' })).data.items[0].relation, 'questions');
         await protocolError(client, wire, options, { method: 'tools/call',
           params: { name: 'not_a_library_tool', arguments: {} } });
         await protocolError(client, wire, options, { method: 'tools/call', params: { name: 42 } });
@@ -289,7 +345,14 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
       });
     }
 
-    const { practiceSnapshot, ...legacy } = snapshot;
+    const runtimeCheck = await checkLibraryStdio({
+      server: SERVER, snapshot: snapshotPath, expectedCommit: SOURCE_REVISION, cwd: directory,
+      clientRequire: createRequire(import.meta.url), clientInfo: { name: 'itf-prepared-runtime-test', version: '0.1.0' },
+    });
+    assert.deepEqual(runtimeCheck.tools, ALL_FAMILIES);
+    assert.deepEqual(runtimeCheck.operations.toSorted(), ALL_FAMILIES);
+
+    const { practiceSnapshot, relationshipSnapshot, ...legacy } = snapshot;
     const previousPath = join(directory, 'legacy.json');
     await writeFile(previousPath, JSON.stringify(legacy));
     const mode = MODES[0];
@@ -311,7 +374,7 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
     const partialPath = join(directory, 'partial-practices.json');
     await writeFile(partialPath, JSON.stringify({ ...legacy, practiceSnapshot: partial }));
     await withServer(t, partialPath, directory, mode, async ({ client, wire, options }) => {
-      const validators = await discover(client, options, BOTH_FAMILIES);
+      const validators = await discover(client, options, WITH_PRACTICES);
       const call = (name, args = {}, code) => application(client, validators, wire, mode, options, name, args, code);
       const result = await call('search_practices');
       assert.equal(result.coverage.status, 'partial');
@@ -324,12 +387,44 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
     });
 
     const corruptPath = join(directory, 'corrupt-practices.json');
-    await writeFile(corruptPath, JSON.stringify({ ...legacy, practiceSnapshot: { ...practiceSnapshot, sourceCommit: '0'.repeat(40) } }));
+    await writeFile(corruptPath, JSON.stringify({
+      ...legacy, practiceSnapshot: { ...practiceSnapshot, sourceCommit: '0'.repeat(40) },
+      relationshipSnapshot: { ...relationshipSnapshot, librarySnapshotId: 'wrong-reference-view' },
+    }));
     await withServer(t, corruptPath, directory, mode, async ({ client, wire, options }) => {
-      const validators = await discover(client, options, BOTH_FAMILIES);
+      const validators = await discover(client, options, ALL_FAMILIES);
       const info = await application(client, validators, wire, mode, options, 'library_info', {});
       assert.equal(info.snapshotId, snapshot.snapshotId);
       await application(client, validators, wire, mode, options, 'search_practices', {}, 'snapshot_unavailable');
+      await application(client, validators, wire, mode, options, 'search_relationships', { anchorId: 'P001' }, 'snapshot_unavailable');
+    });
+
+    const relationMapping = JSON.parse(sourceBytes('mcp/relationship-mapping.json'));
+    relationMapping.mappingRevision = 'partial-fixture';
+    // Same revision label but a note digest differs from the reviewed mapping.
+    relationMapping.bindings.C001 = '0'.repeat(64);
+    relationMapping.sources.find(({ id }) => id === 'SR006').work.locator = ['invalid'];
+    const partialRelationships = createRelationshipSnapshot(legacy, relationMapping);
+    const partialRelationsPath = join(directory, 'partial-relationships.json');
+    await writeFile(partialRelationsPath, JSON.stringify({ ...legacy, practiceSnapshot, relationshipSnapshot: partialRelationships }));
+    await withServer(t, partialRelationsPath, directory, mode, async ({ client, wire, options }) => {
+      const validators = await discover(client, options, ALL_FAMILIES);
+      const call = (name, args = {}, code) => application(client, validators, wire, mode, options, name, args, code);
+      const search = await call('search_relationships', { anchorId: 'P001', direction: 'incoming' });
+      assert.notEqual(search.snapshotId, relationshipSnapshot.snapshotId);
+      assert.equal(search.data.anchorCoverage, 'partial');
+      assert.equal(search.coverage.relationships.available, 14);
+      assert.equal(search.coverage.sources.available, 4);
+      assert.ok(!search.data.items.some(({ id }) => id === 'R001'));
+      const challenge = await call('get_relationship', { id: 'R004', snapshotId: search.snapshotId });
+      assert.equal(challenge.data.relationship.basis[0].sourceAvailability, 'unavailable');
+      const missingSource = await call('get_source', { id: 'SR006', snapshotId: search.snapshotId }, 'record_unavailable');
+      assert.deepEqual(missingSource.coverage, search.coverage);
+      await call('get_relationship', { id: 'R001' }, 'record_unavailable');
+      await call('get_source', { id: 'SR999' }, 'not_found');
+      await call('search_relationships', { anchorId: 'P001', snapshotId: relationshipSnapshot.snapshotId }, 'snapshot_unavailable');
+      assert.equal((await call('library_info')).snapshotId, legacy.snapshotId);
+      assert.equal((await call('search_practices')).snapshotId, practiceSnapshot.snapshotId);
     });
 
     const malformedPath = join(directory, 'private-artifact-malformed.json');
