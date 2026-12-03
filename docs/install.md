@@ -8,10 +8,10 @@ The optional [managed CLI](#optional-the-managed-cli) can install, update and ro
 
 **Claude Code:** the [plugin](#optional-install-as-a-claude-code-plugin) is the shortest route.
 
-**Codex, OpenCode and other agents:** from your project, run `npx skills add zhiganov/impact-to-funding#v0.7.0`. It uses the [skills CLI](https://www.npmjs.com/package/skills), asks which agents to install for and pins the v0.7.0 commit. It sends usage data unless you set `DO_NOT_TRACK=1`. Without Node.js, clone the release into your agent's skill folder from the table below:
+**Codex, OpenCode and other agents:** from your project, run `npx skills add zhiganov/impact-to-funding#v0.8.0`. It uses the [skills CLI](https://www.npmjs.com/package/skills), asks which agents to install for and pins the v0.8.0 commit. It sends usage data unless you set `DO_NOT_TRACK=1`. Without Node.js, clone the release into your agent's skill folder from the table below:
 
 ```sh
-git clone --depth 1 --branch v0.7.0 https://github.com/zhiganov/impact-to-funding .agents/skills/impact-to-funding
+git clone --depth 1 --branch v0.8.0 https://github.com/zhiganov/impact-to-funding .agents/skills/impact-to-funding
 ```
 
 `git clone` stops if the folder already exists. A tag can in principle be moved; to be sure you get exactly what was checked, use the exact-commit steps below.

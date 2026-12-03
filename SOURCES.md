@@ -73,6 +73,13 @@ live monitoring, paid model evaluation or detailed Cynefin workflow are supplied
 |---|---|---|
 | The Necessary Tangle, [practice pack](https://transduction.systems/systems-thinking/practice/), published 2026-09-07: [Transposing theory](https://transduction.systems/systems-thinking/practice/transposing-theory/), [Participative inquiry](https://transduction.systems/systems-thinking/practice/participative-inquiry/) and [Evaluation and reflexivity](https://transduction.systems/systems-thinking/practice/evaluation-and-reflexivity/) | The shared teaching arrangement: an attempt, a worked comparison, a model or claim to repair, and a changed case. | The pages state that original practice material is CC BY-SA 4.0. Linked third-party works keep their own terms, and the source repository's software is MIT. P003 paraphrases the method only, with no copied cases, answers, diagrams or assets. The pack calls itself alpha material without independent specialist review. Linked courses and theory sources weren't reviewed. |
 
+The local library MCP also serves the complete original teaching text of these
+three exercises. The [import mapping](docs/library-practice-import-mapping.md)
+records the exact upstream Git revision and blobs reviewed on 2026-12-01. The
+Markdown conversion splits tasks from answers and omits browser controls and
+external resource listings. It credits Benjamin P Taylor and keeps the original
+CC BY-SA 4.0 terms. The P003 link is ItF's editorial interpretation.
+
 ## Reference-library MCP design sources
 
 The [accepted design contract](docs/reference-library-mcp-contract.md) uses the following

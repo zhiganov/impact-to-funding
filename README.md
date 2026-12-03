@@ -16,9 +16,9 @@ Start with your situation. You don't need a theory of change, a project, evidenc
 
 ItF is open source. It's for developers, maintainers and independent builders who already use AI agents. Community organisers, small teams and facilitators may find it useful too.
 
-**Experimental, latest release v0.7.0:** ItF offers conversation, optional templates, reference material and optional local tools. It doesn't find collaborators, provide funding or certify impact. We haven't yet tested how useful it is to people or whether it helps them raise money.
+**Experimental, latest release v0.8.0:** ItF offers conversation, optional templates, reference material and optional local tools. It doesn't find collaborators, provide funding or certify impact. We haven't yet tested how useful it is to people or whether it helps them raise money.
 
-**What's new:** [v0.7.0 release notes](docs/releases/v0.7.0.md).
+**What's new:** [v0.8.0 release notes](docs/releases/v0.8.0.md).
 
 [Get started](#install-and-use) · [Choose a task](#four-ways-to-start) ·
 [See an example](#outputs-and-examples) · [What's available](#what-is-available) ·
@@ -39,18 +39,18 @@ Then type `/itf:impact-to-funding`.
 **Codex, OpenCode and other agents:** from your project, run
 
 ```sh
-npx skills add zhiganov/impact-to-funding#v0.7.0
+npx skills add zhiganov/impact-to-funding#v0.8.0
 ```
 
 It asks which agents to install for. Without Node.js, clone the release into your agent's skill folder instead, for example for Codex:
 
 ```sh
-git clone --depth 1 --branch v0.7.0 https://github.com/zhiganov/impact-to-funding .agents/skills/impact-to-funding
+git clone --depth 1 --branch v0.8.0 https://github.com/zhiganov/impact-to-funding .agents/skills/impact-to-funding
 ```
 
 For OpenCode use `.opencode/skills/impact-to-funding`. Then type `$impact-to-funding` in Codex or `@impact-to-funding` in OpenCode.
 
-**What's been checked:** v0.6.0 ran in Claude Code 2.1.328. v0.7.0 installs and updates as the Claude Code plugin with its library server connected, and Codex 0.171.0 and OpenCode 1.19.6 find it. No model ran in those checks ([record](docs/checks/install-commands-2026-11-23.md)).
+**What's been checked:** v0.7.0 installed and updated as the Claude Code plugin with its library server connected. Codex 0.171.0 and OpenCode 1.19.6 discovered the same release. No model ran in those checks ([record](docs/checks/install-commands-2026-11-23.md)). See the [v0.8.0 notes](docs/releases/v0.8.0.md#evidence-and-limits) for the new tools' checks.
 
 The [installation guide](docs/install.md) covers installing an exact checked commit, personal installs, updates, removal and troubleshooting. Conversation needs no signup or plugin. Your agent's model costs and privacy terms still apply.
 
@@ -88,11 +88,11 @@ After you invoke the skill, try one of these. They're starting points, not comma
 
 > Help me prepare a private case for sustaining this work. Keep what happened apart from what I'm proposing, use only known costs and commitments, and say what's uncertain. Do not invent impact, submit an application or contact a funder.
 
-For this task, the current source includes a [support-brief playbook](playbooks/support-brief.md). For GitHub-specific drafts, use the optional [sponsorship playbook](playbooks/github-sponsorship.md). The versions the install steps above give you don't include these playbooks.
+Use the [support-brief playbook](playbooks/support-brief.md). For GitHub-specific drafts, use the optional [sponsorship playbook](playbooks/github-sponsorship.md).
 
 A few sentences are enough to start. A useful result might be a possible contribution, a clearer question, a smaller commitment or a decision to stop. It doesn't have to be a report. The [usage guide](docs/usage.md) has more prompts and examples with incomplete evidence.
 
-To understand an existing project's unstated theory of change, use the optional [reconstruction playbook](playbooks/reconstruct-theory-of-change.md). It keeps stated intentions, inferred pathways, people's accounts and supported observations apart. The [fictional walkthrough](examples/theory-reconstruction.md) shows how. The versions the install steps above give you don't include it.
+To understand an existing project's unstated theory of change, use the optional [reconstruction playbook](playbooks/reconstruct-theory-of-change.md). It keeps stated intentions, inferred pathways, people's accounts and supported observations apart. The [fictional walkthrough](examples/theory-reconstruction.md) shows how.
 
 ## Outputs and examples
 
@@ -100,7 +100,7 @@ To understand an existing project's unstated theory of change, use the optional 
 
 ItF helps with that kind of distinction. Describe your actual role, keep claims within their evidence and learn whether the next contribution is worth it. A careful account still isn't verified impact or a funding decision.
 
-To help an existing organisation without starting a project, use the optional [organisation contribution playbook](playbooks/organisation-contributions.md). It covers needs the organisation has shared, and paid or pro bono work. Its [cases](examples/organisation-contributions.md) are fictional. The versions the install steps above give you don't include it.
+To help an existing organisation without starting a project, use the optional [organisation contribution playbook](playbooks/organisation-contributions.md). It covers needs the organisation has shared, and paid or pro bono work. Its [cases](examples/organisation-contributions.md) are fictional.
 
 Other starting points:
 
@@ -116,7 +116,7 @@ This table describes the current source. Older installed versions may not have e
 | Capability | What it does | Main limit |
 |---|---|---|
 | [Conversational skill](SKILL.md) and optional templates | Guides you through finding a contribution, working with others, learning what difference it makes and asking for support. | Results vary by agent and model. It doesn't match people, fund work or judge it independently. |
-| [Reference library](references/library/README.md) | Cases, candidate patterns and lenses from others' work, with sources. Your agent reads them as part of the skill, or searches them through an optional [local MCP server](mcp/README.md) (Node.js 22+). | Few domains so far, and patterns aren't recipes. The server runs on your machine, uses a saved copy of the library and doesn't search the web. |
+| [Reference library](references/library/README.md) | Source-linked cases, candidate patterns and lenses. The optional [local MCP server](mcp/README.md) also serves three complete practice exercises from The Necessary Tangle (Node.js 22+). | Few domains so far, and patterns aren't recipes. The server uses a saved copy of the library and doesn't search the web. |
 | [Hosted profile MCP](docs/hosted-profile-mcp.md) | The main way for an agent to read, search and update profiles. The local file handoff is the no-server alternative. | Stores sign-in sessions on its server. Browser confirmation is the default; you can opt in to approving existing-profile updates in chat. First publication and removal stay browser-confirmed. Live client verification is limited to OpenCode 2.4.3. |
 | [Framework](references/frameworks.md) and [systems](references/systems-and-complexity.md) guidance | Optional questions drawn from frameworks such as Doughnut Economics, and for work where conditions change and effects are delayed. | No framework is required. These aren't official methods. |
 | [Claim objections](references/claims.md#before-a-claim-goes-public-look-for-what-counts-against-it) | Before a claim goes public, the agent asks what counts against it and keeps what it finds. | It's a prompt to look, not an independent review. |
