@@ -56,8 +56,8 @@ person's worth.
 In a future app, a guild would keep one group identity across compatible apps,
 while people, projects, commitments and public pages stay separate. This map
 builds on the [permissions design, #12][C12] and the
-[content design, #14][C14], read against the proposed [Groups][A1] specification and the
-[Spaces][A2] beta (released 1 December 2026). No app supports these steps yet.
+[content design, #14][C14], read against the [Atmosphere Groups][A1] and [Spaces][A2] betas (both
+released 1 December 2026). No app supports these steps yet.
 
 | Step | Where it lives | What to keep separate |
 |---|---|---|
@@ -100,5 +100,5 @@ do a step yet, say so. Shared local documents still help people work together.
 [I37]: https://github.com/zhiganov/impact-to-funding/issues/37
 [I10]: https://github.com/zhiganov/impact-to-funding/issues/10
 [I21]: https://github.com/zhiganov/impact-to-funding/issues/21
-[A1]: https://tangled.org/opensocial.group/proposal/blob/2b41a9bf9171c03a1aa5ee26c6e39823ba27c79d/proposal.md
+[A1]: https://tangled.org/atmospheregroups.org/spec/blob/6bb0f3a81381722e627432a0d3473cc12e31f0a1/spec.md
 [A2]: https://github.com/bluesky-social/proposals/blob/9624615ac48b9c77ee1a37967e3dc8c13865dfc9/0016-permissioned-data/README.md

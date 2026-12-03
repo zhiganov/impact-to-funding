@@ -108,10 +108,11 @@ exchange that requires them, and a deliberate format decision.
 ## 3. What ATProto adds, and its limits
 
 The [Groups introduction][A1] shows the idea: one group identity and its
-relationships can serve several apps. The [Groups proposal][A2] leaves
-governance out of scope. [Spaces][A3], in beta since 1 December 2026, controls
-access but doesn't encrypt content end to end. Groups is still a proposal, and
-there's no working ItFtI setup.
+relationships can serve several apps. The [Atmosphere Groups spec][A2], which
+grew out of that proposal and uses the `org.atgrp` namespace, leaves governance
+out of scope. Both it and [Spaces][A3] have been in beta since 1 December 2026.
+Spaces controls access but doesn't encrypt content end to end. There's no
+working ItFtI setup.
 
 | Protocol piece | Possible guild use | Keep in mind |
 |---|---|---|
@@ -122,7 +123,7 @@ there's no working ItFtI setup.
 | Roles, access and group sign-in | Limit what a person or app can do as the group, and what it can read. | Access rights don't mean editorial approval, independent review, group consent, eligibility or permission to pay. A shared session authorised by an admin isn't every member's consent. |
 | Separate apps and views | People can collaborate in different apps without rebuilding the group or handing it to one app. | An app that reads the records correctly isn't automatically an editor, allocator or evaluator. Moving data isn't the same as moving a whole workflow. |
 
-In the Groups proposal, role grants add up; none can deny what another allows.
+In the Groups spec, role grants add up; none can deny what another allows.
 Accepting a member changes the roster, not the whole access policy. So a visible
 roster doesn't list everyone who can read a record.
 
@@ -232,7 +233,7 @@ participant is represented.
 [G1]: https://paragraph.com/@guildguild/guilds-reference-architecture
 [G2]: https://paragraph.com/@guildguild/the-prestige-ponzi-and-the-guild-response
 [A1]: https://atproto.com/blog/atmospheric-groups-intro
-[A2]: https://tangled.org/opensocial.group/proposal/blob/2b41a9bf9171c03a1aa5ee26c6e39823ba27c79d/proposal.md
+[A2]: https://tangled.org/atmospheregroups.org/spec/blob/6bb0f3a81381722e627432a0d3473cc12e31f0a1/spec.md
 [A3]: https://github.com/bluesky-social/proposals/blob/9624615ac48b9c77ee1a37967e3dc8c13865dfc9/0016-permissioned-data/README.md
 [I8]: https://github.com/zhiganov/impact-to-funding/issues/8
 [I9]: https://github.com/zhiganov/impact-to-funding/issues/9
