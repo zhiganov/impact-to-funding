@@ -147,7 +147,7 @@ Keep one owner for the library. The plugin provides its own `itf_library` server
 
 To remove the plugin: `claude plugin uninstall itf`. This removes the skill and its library server together; your conversation history and outputs follow their own rules. The plugin has no manager receipt for the [update notice](update-notices.md), so a plugin copy silently skips that optional check. Updates come from Claude Code's plugin manager.
 
-## Optional: hosted profile MCP
+## Hosted profile MCP, for profile updates
 
 To read, search or prepare changes to public ItFtI profiles from your agent,
 see the [hosted profile MCP setup guide](hosted-profile-mcp.md).

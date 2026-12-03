@@ -1,6 +1,14 @@
-# Prepare an impact-profile draft for app.itfti.org
+# Prepare an impact-profile update for app.itfti.org
 
-Use this guide when someone asks their agent to create or update a public impact profile for [app.itfti.org](https://app.itfti.org). The agent prepares a local JSON file. The person imports it and handles sign-in and publication in the app.
+Use this guide when someone asks their agent to create or update a public impact profile for [app.itfti.org](https://app.itfti.org).
+
+## Choose the route
+
+1. **Hosted profile MCP, if it's connected.** If your tools include `profile_prepare_update`, use it. Prepare the change, show the person the signed-in handle and the exact field-by-field diff, and wait for their approval before asking to publish. The person confirms each publish or removal in their browser. You can't do that for them.
+2. **Offer to connect it, if it isn't.** Explain first that the server at `mcp.itfti.org` keeps an encrypted copy of their sign-in session, and that they sign in themselves in the browser. Add the connection only if they agree. In a chat app such as Claude.ai you can't add it yourself: call it "the ItFtI connector", not "an MCP server", give the address `https://mcp.itfti.org/mcp`, and walk them through the clicks. In a coding agent, offer the command. The [setup guide](https://github.com/zhiganov/impact-to-funding/blob/main/docs/hosted-profile-mcp.md) has the steps for each. Tell them that publishing ends with a confirmation link they open themselves.
+3. **A local file, if they'd rather not use a server, or your host can't add a remote MCP.** Nothing leaves their machine until they import the file in the app. The rest of this guide covers that route.
+
+Both routes need the same approved content, so start with step 1 below either way.
 
 ## 1. Establish the approved content
 
@@ -57,11 +65,9 @@ Import changes only the current browser tab. It does not save or publish anythin
 
 ## Limits
 
-This is a file handoff. If the person chooses the separate hosted route, read
-the [profile MCP setup guide](https://github.com/zhiganov/impact-to-funding/blob/main/docs/hosted-profile-mcp.md) and explain its
-server-side session storage before connecting. Reuse an existing connection;
-adding one needs the person's approval. Every publish or removal still needs
-the person to confirm the exact action in their browser. The agent cannot do
+Reuse an existing hosted-MCP connection rather than adding a second one. On
+either route, every publish or removal needs the person to confirm the exact
+action themselves, in the app or on the confirmation page. The agent cannot do
 that for them.
 
 For either route, report validation or a public result only after inspecting it

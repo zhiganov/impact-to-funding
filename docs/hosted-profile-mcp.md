@@ -1,13 +1,16 @@
-# Optional hosted profile MCP
+# Hosted profile MCP
 
-Connect an MCP-capable agent to `https://mcp.itfti.org/mcp` to read public
-ItFtI profiles, search their public index and prepare changes to your own
-profile. Each publish or unpublish still needs your confirmation in a browser.
+The main way for an agent to update your ItFtI profile. Connect an MCP-capable
+agent to `https://mcp.itfti.org/mcp` to read public profiles, search their
+public index and prepare changes to your own profile. Each publish or unpublish
+still needs your confirmation in a browser.
 
 This is a separate [AGPL-3.0 service](https://github.com/zhiganov/itfti-server),
-hosted on Railway. It is optional: the skill, the local reference-library MCP
-and the [browser JSON handoff](../references/profile-draft-handoff.md) still
-work without it. The plugin and `itf setup` do not register this hosted server.
+hosted on Railway. It keeps an encrypted copy of your sign-in session. If you'd
+rather not use a server, the [local file handoff](../references/profile-draft-handoff.md)
+does the same job through the app, with nothing leaving your machine until you
+import the file. The skill and the local reference-library MCP work without
+either. The plugin and `itf setup` do not register this hosted server.
 
 ## Status
 
@@ -29,7 +32,38 @@ checks remain incomplete. See the
 [dated server verification record](https://github.com/zhiganov/itfti-server/blob/main/docs/verification-2026-12-02.md).
 The browser app's separate create/edit/delete checks do not cover the MCP.
 
-## Choose one client
+## In a chat app: Claude.ai
+
+You don't need to know what MCP is. In Claude.ai this server is a
+**connector**: you add it once, by its address, and Claude can then read and
+update your profile in any chat where you switch it on. You need a Bluesky (or
+other ATProto) account for updates; reading public profiles needs none.
+
+1. In Claude.ai, open **Customize**, then **Connectors**.
+2. Click **+ Add**, then **Add custom connector**.
+3. Name it `ItFtI` and enter the address `https://mcp.itfti.org/mcp`. Click
+   **Continue**, then **Continue** again on the sign-in settings it detects.
+4. Choose **Sign in when needed**, then click **Add**.
+5. In a chat, click **+** at the lower left, open **Connectors** and switch on
+   **ItFtI**.
+6. Ask, for example: "Read my ItFtI profile for `<your handle>`." When you
+   ask for a change, Claude signs you in through a browser window. Sign in
+   yourself; never paste a password into the chat.
+7. When you approve a change, Claude gives you a confirmation link. Open it,
+   check the changes, and confirm. Nothing is published until you do.
+
+Claude.ai's free plan allows one custom connector. On Team and Enterprise
+plans, an owner adds the connector for the organisation and members click
+**Connect**. These steps follow Claude's help centre as of 3 December 2026;
+no Claude.ai connection has been live-tested yet
+([itfti-server#15](https://github.com/zhiganov/itfti-server/issues/15)).
+
+ChatGPT documents custom servers for Business and Enterprise workspaces,
+where an admin adds them, and allows Pro users read-only access. On those
+terms you can read profiles from ChatGPT but not update your own. Use the
+[app](https://app.itfti.org/edit) or the local file handoff instead.
+
+## In a coding agent: choose one client
 
 First check whether your client already has this endpoint configured. Reuse
 that connection rather than adding an alias or duplicate. `itfti` below is a
