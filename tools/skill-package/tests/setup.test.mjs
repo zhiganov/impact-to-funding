@@ -16,6 +16,7 @@ function fixture(t, config = null, overrides = {}) {
   const root = realpathSync(mkdtempSync(path.join(tmpdir(), 'itf-setup-')));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const home = path.join(root, 'home');
+  const configHome = path.join(home, '.config');
   const project = path.join(root, 'project');
   mkdirSync(home);
   mkdirSync(project);
@@ -31,7 +32,7 @@ function fixture(t, config = null, overrides = {}) {
     ...overrides,
   });
   return { root, home, project, file, calls, setup,
-    options: { harness: 'opencode', scope: 'project', home, project, commit } };
+    options: { harness: 'opencode', scope: 'project', home, project, configHome, commit } };
 }
 
 test('setup preview has no filesystem, network, runtime or host effects', async (t) => {
@@ -142,7 +143,7 @@ test('configuration changes during preparation are preserved', async (t) => {
 
 test('inherited registrations and linked configs are not taken over', async (t) => {
   const f = fixture(t);
-  const global = path.join(f.home, '.config/opencode');
+  const global = path.join(f.options.configHome, 'opencode');
   mkdirSync(global, { recursive: true });
   writeFileSync(path.join(global, 'opencode.json'), '{"mcp":{"servers":{"itf_library":{"type":"local","command":["fixture"]}}}}');
   await assert.rejects(f.setup.run(f.options), /inherited/);
