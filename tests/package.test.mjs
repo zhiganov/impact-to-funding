@@ -296,3 +296,18 @@ test('the package holds exactly one SKILL.md', () => {
   walk(root);
   assert.deepEqual(found, ['SKILL.md']);
 });
+
+test('the itf-profile plugin only connects to the hosted profile MCP, and itf stays offline', () => {
+  const marketplace = JSON.parse(readFileSync(path.join(root, '.claude-plugin/marketplace.json'), 'utf8'));
+  const itf = marketplace.plugins.find((plugin) => plugin.name === 'itf');
+  const profile = marketplace.plugins.find((plugin) => plugin.name === 'itf-profile');
+  assert.equal(itf.source.source, 'archive');
+  assert.equal(profile.source, './plugins/itf-profile');
+
+  const manifest = JSON.parse(readFileSync(path.join(root, 'plugins/itf-profile/.claude-plugin/plugin.json'), 'utf8'));
+  assert.equal(manifest.name, 'itf-profile');
+  assert.equal(manifest.version, profile.version, 'Bump the marketplace entry with plugin.json');
+  assert.deepEqual(manifest.mcpServers, { itfti: { type: 'http', url: 'https://mcp.itfti.org/mcp' } });
+  assert.equal(manifest.skills, undefined, 'itf-profile carries no skill');
+  assert.deepEqual(readdirSync(path.join(root, 'plugins/itf-profile')).sort(), ['.claude-plugin', 'README.md']);
+});
