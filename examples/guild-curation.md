@@ -46,7 +46,7 @@ given. Only this narration mentions it.
 
 Any ATProto identity would be referenced by DID, with the handle as a
 changeable label. The story creates neither, doesn't merge identities by name,
-and needs no account from people who don't use ATProto. The support profile's
+and needs no account from people who don't use ATProto. The `itf-manifest.json`
 local IDs aren't identity fields.
 
 ## A new policy doesn't rewrite history

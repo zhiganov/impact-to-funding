@@ -113,7 +113,7 @@ Funder A says it supports maintenance by informal collectives, if an acceptable
 fiscal arrangement is set up. Funder B asks for a public story about one person
 affected by the work. Neither is a real opportunity or a confirmed match.
 
-The guild can use ItF to work out its support needs and approve a summary for
+The guild can use ItF to work out what help it needs and approve a summary for
 Funder A. A group DID and an admin role don't make anyone the legal applicant,
 a fiscal host, a representative or the payee: those roles are still open, and
 the account says so. Sol's maintenance cost can't be asked for once for Sol and
@@ -134,7 +134,7 @@ this scenario.
 ## Public views that don't list everything
 
 The guild prepares a group `itf-manifest.json` with its selected shared work and
-support needs. Sol prepares a personal one with selected contributions across
+the help it's looking for. Sol prepares a personal one with selected contributions across
 Harbour and another project. Each stands alone. Mira doesn't have to publish a
 personal one, and the other project doesn't have to publish a group one. These
 are described in prose; no file exists.
@@ -158,7 +158,7 @@ with a handle as a changeable label. Taking part without ATProto is fine.
 The group's roster and access records, contribution claims, and these public
 views stay separate. No roster is exported automatically. An admin's access
 doesn't give consent to publish, authority to represent anyone or eligibility to
-apply. The support profile format has no contributor or guild lists and no DID
+apply. The `itf-manifest.json` format has no contributor or guild lists and no DID
 fields, and this example doesn't add any.
 
 ## Leaving, correction and continuity

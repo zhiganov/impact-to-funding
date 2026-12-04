@@ -1,4 +1,4 @@
-# Author a support profile and use the optional local tools
+# Say how people can support your work (`itf-manifest.json`) and use the optional local tools
 
 Use this guide when you want a **machine-readable public support candidate** or
 local inspection of one. A candidate is a separately curated draft, not permission
@@ -16,15 +16,15 @@ this page is usage guidance, not an execution or compatibility-test record.
 
 | Your purpose | Appropriate path |
 |---|---|
-| Explore a contribution, relationships or support | Continue the conversation; no profile required. |
+| Explore a contribution, relationships or support | Continue the conversation; no file required. |
 | Prepare a machine-readable support candidate in any domain | Author a standalone support document using cleared facts. Non-financial and prospective cases are welcome. |
 | Check a supplied standalone or enriched OSS candidate locally | Use `inspect` if requested; it checks structure and declared relationships. |
 | Connect a suitable standalone OSS candidate to existing financial facts | Use `bind` with a separately supplied real funding.json base and explicit case-to-plan mapping. |
 | Obtain the ItF-free financial view of an enriched OSS input | Use `financial-view`; read its loss notes before considering any subsequent use. |
 
-These commands help you describe your contribution and support needs. They do not
+These commands help you describe your contribution and the help you're looking for. They do not
 ask you to design or implement ItF features, or to create tracker issues in your
-own project; maintaining the tool is separate from authoring your profile.
+own project; maintaining the tool is separate from writing your file.
 
 ## Author only the public candidate
 

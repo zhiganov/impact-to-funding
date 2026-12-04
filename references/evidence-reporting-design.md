@@ -239,6 +239,6 @@ The later [funding-interchange design](https://github.com/zhiganov/impact-to-fun
 [accepted architecture](https://github.com/zhiganov/impact-to-funding/blob/main/docs/funding-interchange-direction-decision.md) for an optional
 curated public support-document output across domains, including OSS compatibility
 where appropriate. The [field contract](support-profile-contract.md) is now an
-accepted design baseline with separate [optional local support-profile tools](support-profile-tools.md).
+accepted design baseline with separate [optional local tools for `itf-manifest.json`](support-profile-tools.md).
 Neither the contract nor those tools makes a public manifest part of this private
 collection/crosswalk path or authorises exporting a person's packet.

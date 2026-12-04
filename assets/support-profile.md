@@ -1,4 +1,4 @@
-# Optional support-profile authoring worksheet
+# Optional worksheet: say how people can support your work
 
 Use this only when a person requests a **machine-readable public support
 candidate**. It is an agent-authoring aid, not a form everyone must complete, a

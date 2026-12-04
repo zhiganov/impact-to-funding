@@ -67,7 +67,7 @@ For a custom link, prefer a human-readable funding page. Link the approved repor
 and optional `itf-manifest.json` from that page or the README. Keep report data and
 extra ItF keys out of `FUNDING.yml`.
 
-The [support-profile contract](../references/support-profile-contract.md) has no defined
+The [`itf-manifest.json` contract](../references/support-profile-contract.md) has no defined
 standalone payment-channel field. Reuse supplied funding.json channels or an
 explicit separate mapping; don't invent a profile field or infer a payment route
 from a subject's name.

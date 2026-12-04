@@ -35,7 +35,7 @@ Text limits use UTF-8 bytes. Some also count graphemes, or characters as a reade
 | `links` | Up to 8 objects. Each needs `label` (string, up to 60 graphemes and 600 bytes) and `url` (a URI string). |
 | `status` | String up to 32 bytes. Use `active`, `paused` or `ended`. |
 | `reports` | Up to 10 report objects, as described below. |
-| `supportProfile` | URI string linking to the public support profile. |
+| `supportProfile` | Link to where the project says how people can support it: a page or an `itf-manifest.json` file. |
 
 Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 bytes), `provenance` and `state`. All are strings. Use `self-report`, `ai-assisted`, `peer-review` or `independent-evaluation` for `provenance`. Use `current`, `corrected`, `out-of-date` or `withdrawn` for `state`. Both are limited to 32 bytes. Optional strings are `title` (up to 120 graphemes and 1,200 bytes), `period` (up to 64 bytes), `published` (a date and time with a time zone) and `statusUrl` (a URI).
 

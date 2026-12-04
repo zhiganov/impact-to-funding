@@ -40,7 +40,7 @@ node --test tests/package.test.mjs
 git diff --check
 ```
 
-The [MCP](mcp/README.md#checks-and-compatibility), [support-profile](tools/support-profile/README.md#local-checks) and [skill metadata](tools/skill-package/README.md#checks) packages have their own optional checks.
+The [MCP](mcp/README.md#checks-and-compatibility), [`itf-manifest.json` tools](tools/support-profile/README.md#local-checks) and [skill metadata](tools/skill-package/README.md#checks) packages have their own optional checks.
 
 Node.js is a development-only requirement; there are no package dependencies to install for these checks. They validate package structure and text/link integrity, not reasoning or privacy completeness.
 

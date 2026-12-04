@@ -71,7 +71,7 @@ Keep the person's requested work central when they add supporting context. Incor
 - Only when the person asks for GitHub Sponsors material or a repository's `FUNDING.yml`, read the [GitHub sponsorship playbook](playbooks/github-sponsorship.md). It supports drafts, not account setup or payment actions.
 - When sustaining the work comes up, or for a public candidate or report, read [funding and review](references/funding-and-review.md).
 - When planning evidence collection or drafting for a particular audience or funder, read the [evidence and reporting guidance](references/evidence-reporting-design.md) and use relevant parts of the [optional private worksheet](assets/evidence-crosswalk.md). Reuse existing claims and evidence. Keep requirement and source versions, evidence fit, destination permission and presentation checks separate.
-- Only when a machine-readable public support profile or local inspection is requested, read [support-profile authoring and tools](references/support-profile-tools.md) and use relevant parts of the [optional worksheet](assets/support-profile.md). It's separate from private evidence and per-funder packets. Local validation doesn't approve disclosure or establish impact.
+- Only when the person wants a machine-readable public file saying how people can support their work (`itf-manifest.json`), or a local check of one, read [the guide to that file and its tools](references/support-profile-tools.md) and use relevant parts of the [optional worksheet](assets/support-profile.md). It's separate from private evidence and per-funder packets. Local validation doesn't approve disclosure or establish impact.
 - Use relevant sections of the [assessment packet](assets/assessment.md). Don't fill every section mechanically or leave placeholder text in final prose.
 - For a reporting update, use the [periodic report](assets/report.md).
 - When planning bounded discovery of project or contribution signals, read [signal discovery](references/signal-discovery.md).
@@ -93,7 +93,7 @@ Where relevant, keep clear:
 - what is observed, plausibly contributed, proposed, assumed or unknown;
 - important claims, evidence limits and actual reviewer information;
 - an evaluation, funding or reporting plan if requested;
-- relationships, capacity, support needs, harms and disclosure limits;
+- relationships, capacity, the help they're looking for, harms and disclosure limits;
 - any useful next step, open question or review condition, without implying a commitment the person hasn't made.
 
 Before calling anything a public candidate, check permission, identifiers, sensitive stories, evidence access, important caveats and the destination. Redacting a private case or labelling it "synthetic" doesn't make it safe to publish. Don't write output into this skill's own directory unless it's chosen as a safe destination.

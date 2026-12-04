@@ -99,12 +99,12 @@ file only when asked and in an appropriate authorised location.
 ## Optional formats
 
 Prepare a `funding.json` candidate only if asked and appropriate to real OSS
-work and supplied financial facts. A general support profile is a separate,
+work and supplied financial facts. A public file saying how people can support the work is a separate,
 curated candidate: use `itf-manifest.json` if desired, including for nonfinancial
-support. Follow the [support-profile guide](../references/support-profile-tools.md).
+support. Follow the [guide to that file](../references/support-profile-tools.md).
 Leave missing facts open rather than inventing an account or funding destination.
 
-Once the person has an approved public report and a support profile, you can offer
+Once the person has an approved public report and a page saying how to support the work, you can offer
 a repo badge and card that link to it, using the [impact badge tool](../tools/impact-badge/README.md).
 Help them write the badge input from the public report only. The badge shows the
 report's period and review basis, never "proven" or "verified". Offer it only when
