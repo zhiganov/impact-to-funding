@@ -15,6 +15,7 @@ with tests. Nothing is published and no app code changes.
    Reuse `org.itfti.defs#reportLink` for `reports`. `links` items are
    `{label (≤ 60 graphemes), url (uri)}`. `status` uses `knownValues`.
    `contributors` is an array of `did` strings, max 50.
+   `readings` is an array of `com.atproto.repo.strongRef`, max 10.
 2. **`org.itfti.theoryOfChange`** lexicon, key `tid`, fields as in the design.
    `project` is a strong ref (`com.atproto.repo.strongRef`). `view`, `kind`,
    `support` and `relation` use `knownValues`. Node `id`: 1 to 32 characters,

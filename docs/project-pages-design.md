@@ -56,6 +56,7 @@ owner removes them.
 | `contributors` | no | Up to 50 DIDs, named with their agreement. |
 | `reports` | no | Up to 10, the profile's `reportLink`. |
 | `supportProfile` | no | A link, as in the profile. |
+| `readings` | no | Up to 10 strong references to `inferred` theories of change by other people that the owner chooses to show. |
 | `movedTo` | no | The `at://` URI of the record that replaces this one. |
 | `createdAt`, `updatedAt` | `createdAt` | Datetimes. |
 
@@ -82,10 +83,12 @@ They're judgements with reasons, not measurements, and the page says so.
 Every link carries its own support label. A pathway is a set of claims, and a
 diagram that draws them all the same way would present guesses as findings.
 
-**Whose diagram the page shows.** By default, only theories of change written
-by the account that holds the project. An `inferred` reading by someone else
-appears only if the owner links to it. Otherwise anyone could pin a critical
-reading to someone else's page.
+**Whose diagram the page shows.** The latest theory of change written by the
+account that holds the project. An "Earlier versions" link lists older ones by
+date, each viewable on its own. An `inferred` reading by someone else appears
+only if the owner lists it in `readings`; otherwise anyone could pin a critical
+reading to someone else's page. Its author can delete it at any time, and the
+page then shows the reading as withdrawn rather than silently dropping it.
 
 ## Drawing it with Mermaid
 
@@ -169,7 +172,7 @@ something to look at in a Markdown file without publishing anything.
 | Part | Repo | Notes |
 |---|---|---|
 | Lexicons, validator, fictional examples, the Mermaid generator | ItF, `tools/itfti-records` | Next to the other draft records. The generator is a small pure function, shared by the app and ItF. |
-| ItF skill | ItF | The reconstruction playbook can save a theory of change in this shape, and show it as Mermaid in Markdown. |
+| ItF skill | ItF | Writes the theory-of-change record: the reconstruction playbook saves a theory of change in this shape as a local JSON file, and shows it as Mermaid in Markdown. This is the only way to author one at first. |
 | Project page and editor | itfti-website, `app/` | `app.itfti.org/project/<handle or DID>/<rkey>`. A profile lists the projects its account holds. |
 | Index and MCP tools | itfti-server | `project_get` and `project_search`, as for profiles. Later. |
 
@@ -183,25 +186,27 @@ signed in already will be asked to approve again. Say that on the consent page.
    Mermaid generator with tests for escaping, limits and missing nodes. In ItF.
 2. **Read-only page** in the app, with the text list and the diagram. Checked
    on desktop and phone with fictional records on a local PDS.
-3. **Editing** in the app: create a project, add a theory of change, preview,
-   publish, unpublish. Then Artem publishes his own projects.
-4. **Contributors:** confirmed versus named, from contribution records.
-5. **Index and MCP tools** in itfti-server.
-6. **Moving** a project to a project account or a group.
+3. **ItF output:** the skill saves a theory of change as a record-shaped JSON
+   file, checked against the lexicon, plus its Mermaid in Markdown.
+4. **Publishing** in the app: a form for the project record, and an import for
+   the theory-of-change file (like the profile's JSON import), with preview,
+   publish and unpublish. No diagram editor. Then Artem publishes his own
+   projects.
+5. **Contributors:** confirmed versus named, from contribution records.
+6. **Index and MCP tools** in itfti-server.
+7. **Moving** a project to a project account or a group.
 
-## Open questions
+## Decisions
 
-- **Namespace.** The records design says to settle it before publishing
-  anything. `org.itfti.profile` is already live, so `org.itfti.*` is the natural
-  choice. Confirm it.
-- **Editing the diagram.** Slice 3 could start with a list editor (add a node,
-  add a link) and a live preview, rather than drag-and-drop. Check that it's
-  usable on a phone.
-- **Versions.** Does the page show only the latest theory of change, or offer
-  earlier ones? Earlier ones help comparison, as the playbook suggests, but add
-  clutter.
-- **Others' readings.** How an owner links to an `inferred` reading by someone
-  else, and whether that person can withdraw it.
+Made by Artem on 2026-12-04:
+
+- **Namespace:** `org.itfti.*`, matching the live `org.itfti.profile`.
+- **Authoring:** no diagram editor at first. The ItF skill writes the theory of
+  change, and the app previews and publishes it. A list editor can come later if
+  people ask for one.
+- **Versions:** the page shows the latest, with an "Earlier versions" link.
+- **Others' readings:** shown only when the owner lists them in `readings`. The
+  author can withdraw one; the page then marks it withdrawn.
 
 ## Limits
 
