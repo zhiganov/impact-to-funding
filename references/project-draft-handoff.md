@@ -172,4 +172,10 @@ Show the exact draft JSON for approval, including the update target if supplied.
 
 ## Limits
 
-The checker leaves the file unchanged. It doesn't assess evidence or publish. The app can't import this file yet. Import comes in slice 4. Until then, hand off the JSON and, for a theory, the Mermaid diagram and text list.
+The checker leaves the file unchanged. It doesn't assess evidence or publish.
+
+## Publish it
+
+Hand the person the JSON file. To publish, they sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import the file into a new project or the project it updates. The app shows a preview and publishes only after they approve it. Each imported theory of change becomes a new version; earlier versions stay listed on the project page. People who signed in before projects existed are asked to approve the new access once.
+
+Don't publish for them, and don't ask for their password.
