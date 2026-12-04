@@ -83,12 +83,16 @@ test('theory fields keep open vocabularies and the design limits', () => {
   }
   assert.equal(main.record.properties.nodes.maxLength, 40);
   assert.equal(main.record.properties.links.maxLength, 80);
+  assert.equal(main.record.properties.uncertainty.maxGraphemes, 300);
+  assert.equal(main.record.properties.uncertainty.maxLength, 3000);
   assert.equal(node.properties.id.minLength, 1);
   assert.equal(node.properties.id.maxLength, 32);
   assert.equal(node.properties.label.maxGraphemes, 120);
   assert.equal(node.properties.note.maxGraphemes, 300);
   assert.equal(link.properties.mechanism.maxGraphemes, 300);
   assert.equal(link.properties.assumptions.maxLength, 5);
+  assert.equal(link.properties.assumptions.items.maxGraphemes, 200);
+  assert.equal(link.properties.assumptions.items.maxLength, 2000);
   assert.equal(link.properties.evidence.maxLength, 5);
 });
 

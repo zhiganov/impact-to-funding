@@ -46,6 +46,8 @@
           },
           "uncertainty": {
             "type": "string",
+            "maxGraphemes": 300,
+            "maxLength": 3000,
             "description": "The biggest gap or open question."
           },
           "createdAt": {
@@ -120,7 +122,9 @@
           "type": "array",
           "maxLength": 5,
           "items": {
-            "type": "string"
+            "type": "string",
+            "maxGraphemes": 200,
+            "maxLength": 2000
           }
         },
         "evidence": {

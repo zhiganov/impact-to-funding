@@ -1,5 +1,48 @@
 [
   {
+    "note": "uncertainty over 300 graphemes",
+    "record": {
+      "$type": "org.itfti.theoryOfChange",
+      "project": {
+        "uri": "at://did:web:maple-desk.example/org.itfti.project/3mwcj3b6uak2f",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "view": "stated",
+      "title": "A fictional oversized uncertainty",
+      "nodes": [],
+      "links": [],
+      "uncertainty": "Whether residents can complete later applications without further help is still unknown. We have not followed up after the workshops, checked missed deadlines, compared outcomes with other residents, or asked which parts of the guide were useful. This fictional uncertainty is deliberately longer than the record allows.",
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "note": "one assumption over 200 graphemes",
+    "record": {
+      "$type": "org.itfti.theoryOfChange",
+      "project": {
+        "uri": "at://did:web:maple-desk.example/org.itfti.project/3mwcj3b6uak2f",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "view": "stated",
+      "title": "A fictional oversized assumption",
+      "nodes": [
+        {"id": "workshops", "kind": "activity", "label": "Weekly workshops"},
+        {"id": "forms", "kind": "output", "label": "Help with forms"}
+      ],
+      "links": [
+        {
+          "from": "workshops",
+          "to": "forms",
+          "support": "not-assessed",
+          "assumptions": [
+            "Participants can reach the workshops, volunteers understand the current forms, the council keeps the same process, the guide remains accurate, and residents have enough time and support to complete later applications without further help."
+          ]
+        }
+      ],
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
     "note": "project reading without a CID",
     "record": {
       "$type": "org.itfti.project",
