@@ -6,6 +6,8 @@ The member-space design ran on a local PDS 0.6.1 on 2026-12-03, with invented
 accounts ([stage A results](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7372257812)); groups haven't been tried. All examples are
 fictional.
 
+**Changed 2026-12-04:** projects now use their own record, `org.itfti.project` (key `tid`), which can sit in a person's account or a project's. `org.itfti.group` covers guilds only. See [Project pages](project-pages-design.md).
+
 ItF needs projects and guilds that several people contribute to. This design
 gives them one set of record types that work in three places:
 
