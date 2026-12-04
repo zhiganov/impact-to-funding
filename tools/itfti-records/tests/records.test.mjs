@@ -6,8 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dir = path.join(here, 'lexicons/org/itfti');
-const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+const dir = path.join(here, 'lexicons');
+const files = readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.json')).sort();
 const docs = Object.fromEntries(
   files.map((f) => {
     const doc = JSON.parse(readFileSync(path.join(dir, f), 'utf8'));
@@ -17,7 +17,7 @@ const docs = Object.fromEntries(
 
 test('each lexicon id matches its file name', () => {
   for (const [id, { file }] of Object.entries(docs)) {
-    assert.equal(id, `org.itfti.${path.basename(file, '.json')}`);
+    assert.equal(id, file.slice(0, -5).split(path.sep).join('.'));
   }
 });
 
@@ -49,6 +49,47 @@ test('the shared-work space lists only defined record types', () => {
 
 test('exact-version references require a CID', () => {
   assert.deepEqual(docs['org.itfti.defs'].doc.defs.strongRef.required, ['uri', 'cid']);
+  assert.deepEqual(docs['com.atproto.repo.strongRef'].doc.defs.main.required, ['uri', 'cid']);
+});
+
+test('projects and theories have independent tid keys; groups describe guilds', () => {
+  for (const id of ['org.itfti.project', 'org.itfti.theoryOfChange']) {
+    assert.equal(docs[id].doc.defs.main.key, 'tid');
+  }
+  assert.deepEqual(docs['org.itfti.group'].doc.defs.main.record.properties.kind.enum, ['guild']);
+  const project = docs['org.itfti.project'].doc.defs.main.record;
+  assert.deepEqual(project.required, ['name', 'createdAt']);
+  assert.equal(project.properties.reports.items.ref, 'org.itfti.defs#reportLink');
+  assert.equal(project.properties.contributors.items.format, 'did');
+  assert.equal(project.properties.contributors.maxLength, 50);
+  assert.equal(project.properties.links.maxLength, 8);
+  assert.equal(project.properties.readings.maxLength, 10);
+  assert.equal(project.properties.readings.items.ref, 'com.atproto.repo.strongRef');
+  assert.equal(docs['org.itfti.project'].doc.defs.link.properties.label.maxGraphemes, 60);
+});
+
+test('theory fields keep open vocabularies and the design limits', () => {
+  const { main, node, link } = docs['org.itfti.theoryOfChange'].doc.defs;
+  assert.deepEqual(main.record.required, ['project', 'view', 'title', 'nodes', 'links', 'createdAt']);
+  assert.equal(main.record.properties.project.ref, 'com.atproto.repo.strongRef');
+  for (const [property, values] of [
+    [main.record.properties.view, ['stated', 'inferred']],
+    [node.properties.kind, ['activity', 'output', 'outcome', 'impact', 'condition']],
+    [link.properties.support, ['supported', 'partly-supported', 'insufficient', 'conflicting', 'not-assessed']],
+    [link.properties.relation, ['causes', 'condition']],
+  ]) {
+    assert.deepEqual(property.knownValues, values);
+    assert.equal(property.enum, undefined);
+  }
+  assert.equal(main.record.properties.nodes.maxLength, 40);
+  assert.equal(main.record.properties.links.maxLength, 80);
+  assert.equal(node.properties.id.minLength, 1);
+  assert.equal(node.properties.id.maxLength, 32);
+  assert.equal(node.properties.label.maxGraphemes, 120);
+  assert.equal(node.properties.note.maxGraphemes, 300);
+  assert.equal(link.properties.mechanism.maxGraphemes, 300);
+  assert.equal(link.properties.assumptions.maxLength, 5);
+  assert.equal(link.properties.evidence.maxLength, 5);
 });
 
 test('report fields keep the closed lists, so "verified" or a score cannot be stored', () => {

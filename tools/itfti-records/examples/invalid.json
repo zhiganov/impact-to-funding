@@ -1,5 +1,27 @@
 [
   {
+    "note": "project reading without a CID",
+    "record": {
+      "$type": "org.itfti.project",
+      "name": "Maple Desk",
+      "readings": [
+        {
+          "uri": "at://did:web:reader.example/org.itfti.theoryOfChange/3mwcj3b6uak3a"
+        }
+      ],
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "note": "projects use their own record, not group kind project",
+    "record": {
+      "$type": "org.itfti.group",
+      "kind": "project",
+      "name": "Maple Desk",
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
     "note": "group without kind",
     "record": {
       "$type": "org.itfti.group",
@@ -30,7 +52,7 @@
     "note": "report provenance 'verified'",
     "record": {
       "$type": "org.itfti.group",
-      "kind": "project",
+      "kind": "guild",
       "reports": [
         {
           "id": "r1",
@@ -47,7 +69,7 @@
     "note": "report state 'stale'",
     "record": {
       "$type": "org.itfti.group",
-      "kind": "project",
+      "kind": "guild",
       "reports": [
         {
           "id": "r1",
@@ -130,6 +152,128 @@
       "$type": "org.itfti.supports",
       "project": "opendoor.example.org",
       "createdAt": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "note": "theory of change without view",
+    "record": {
+      "$type": "org.itfti.theoryOfChange",
+      "project": {
+        "uri": "at://did:plc:fictionalmapledesk0000000/org.itfti.project/3mwcj3b6uak2f",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "title": "How Maple Desk helps residents",
+      "nodes": [],
+      "links": [],
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "note": "theory of change with an unknown field type: numeric view",
+    "record": {
+      "$type": "org.itfti.theoryOfChange",
+      "project": {
+        "uri": "at://did:plc:fictionalmapledesk0000000/org.itfti.project/3mwcj3b6uak2f",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "view": 42,
+      "title": "How Maple Desk helps residents",
+      "nodes": [],
+      "links": [],
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "note": "41 nodes, limit is 40",
+    "record": {
+      "$type": "org.itfti.theoryOfChange",
+      "project": {
+        "uri": "at://did:plc:fictionalmapledesk0000000/org.itfti.project/3mwcj3b6uak2f",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "view": "stated",
+      "title": "A fictional oversized theory",
+      "nodes": [
+        {"id": "step-1", "kind": "activity", "label": "Step 1"},
+        {"id": "step-2", "kind": "activity", "label": "Step 2"},
+        {"id": "step-3", "kind": "activity", "label": "Step 3"},
+        {"id": "step-4", "kind": "activity", "label": "Step 4"},
+        {"id": "step-5", "kind": "activity", "label": "Step 5"},
+        {"id": "step-6", "kind": "activity", "label": "Step 6"},
+        {"id": "step-7", "kind": "activity", "label": "Step 7"},
+        {"id": "step-8", "kind": "activity", "label": "Step 8"},
+        {"id": "step-9", "kind": "activity", "label": "Step 9"},
+        {"id": "step-10", "kind": "activity", "label": "Step 10"},
+        {"id": "step-11", "kind": "activity", "label": "Step 11"},
+        {"id": "step-12", "kind": "activity", "label": "Step 12"},
+        {"id": "step-13", "kind": "activity", "label": "Step 13"},
+        {"id": "step-14", "kind": "activity", "label": "Step 14"},
+        {"id": "step-15", "kind": "activity", "label": "Step 15"},
+        {"id": "step-16", "kind": "activity", "label": "Step 16"},
+        {"id": "step-17", "kind": "activity", "label": "Step 17"},
+        {"id": "step-18", "kind": "activity", "label": "Step 18"},
+        {"id": "step-19", "kind": "activity", "label": "Step 19"},
+        {"id": "step-20", "kind": "activity", "label": "Step 20"},
+        {"id": "step-21", "kind": "activity", "label": "Step 21"},
+        {"id": "step-22", "kind": "activity", "label": "Step 22"},
+        {"id": "step-23", "kind": "activity", "label": "Step 23"},
+        {"id": "step-24", "kind": "activity", "label": "Step 24"},
+        {"id": "step-25", "kind": "activity", "label": "Step 25"},
+        {"id": "step-26", "kind": "activity", "label": "Step 26"},
+        {"id": "step-27", "kind": "activity", "label": "Step 27"},
+        {"id": "step-28", "kind": "activity", "label": "Step 28"},
+        {"id": "step-29", "kind": "activity", "label": "Step 29"},
+        {"id": "step-30", "kind": "activity", "label": "Step 30"},
+        {"id": "step-31", "kind": "activity", "label": "Step 31"},
+        {"id": "step-32", "kind": "activity", "label": "Step 32"},
+        {"id": "step-33", "kind": "activity", "label": "Step 33"},
+        {"id": "step-34", "kind": "activity", "label": "Step 34"},
+        {"id": "step-35", "kind": "activity", "label": "Step 35"},
+        {"id": "step-36", "kind": "activity", "label": "Step 36"},
+        {"id": "step-37", "kind": "activity", "label": "Step 37"},
+        {"id": "step-38", "kind": "activity", "label": "Step 38"},
+        {"id": "step-39", "kind": "activity", "label": "Step 39"},
+        {"id": "step-40", "kind": "activity", "label": "Step 40"},
+        {"id": "step-41", "kind": "activity", "label": "Step 41"}
+      ],
+      "links": [],
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "note": "node label over 120 graphemes",
+    "record": {
+      "$type": "org.itfti.theoryOfChange",
+      "project": {
+        "uri": "at://did:plc:fictionalmapledesk0000000/org.itfti.project/3mwcj3b6uak2f",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "view": "stated",
+      "title": "How Maple Desk helps residents",
+      "nodes": [
+        {
+          "id": "workshops",
+          "kind": "activity",
+          "label": "This fictional node label is deliberately longer than the one hundred and twenty graphemes that the theory of change record allows."
+        }
+      ],
+      "links": [],
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "note": "node id with an uppercase letter",
+    "record": {
+      "$type": "org.itfti.theoryOfChange",
+      "project": {
+        "uri": "at://did:plc:fictionalmapledesk0000000/org.itfti.project/3mwcj3b6uak2f",
+        "cid": "bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q"
+      },
+      "view": "stated",
+      "title": "How Maple Desk helps residents",
+      "nodes": [{"id": "Workshops", "kind": "activity", "label": "Workshops"}],
+      "links": [],
+      "createdAt": "2026-12-04T10:00:00Z"
     }
   },
   {

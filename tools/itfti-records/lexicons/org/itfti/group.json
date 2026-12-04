@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "ItF facts about a project or guild, written as the project or guild. For an Atmosphere group, take its name and description from org.atgrp.about rather than repeating them here.",
+      "description": "ItF facts about a guild, written as the guild. For an Atmosphere group, take its name and description from org.atgrp.about rather than repeating them here. Projects use org.itfti.project.",
       "key": "literal:self",
       "record": {
         "type": "object",
@@ -16,8 +16,7 @@
           "kind": {
             "type": "string",
             "maxLength": 32,
-            "knownValues": [
-              "project",
+            "enum": [
               "guild"
             ]
           },
