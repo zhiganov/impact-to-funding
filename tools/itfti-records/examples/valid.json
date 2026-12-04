@@ -132,6 +132,16 @@
     }
   },
   {
+    "note": "Alder Tool Library, a fictional project described by an outside account",
+    "record": {
+      "$type": "org.itfti.project",
+      "name": "Alder Tool Library",
+      "summary": "A neighbourhood lending library for household tools.",
+      "unclaimed": true,
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
     "note": "A project moved to its own account",
     "record": {
       "$type": "org.itfti.project",
