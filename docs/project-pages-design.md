@@ -195,6 +195,10 @@ signed in already will be asked to approve again. Say that on the consent page.
 5. **Contributors and readings:** confirmed versus named, from contribution
    records, and the owner listing others' readings (moved here from slice 4).
 6. **Index and MCP tools** in itfti-server.
+6b. **Publishing from an agent** through the hosted MCP: `project_publish` and
+   removal tools that return a link the person approves in the browser.
+   Added 2026-12-04 after a plugin playtest. Brief: itfti-server
+   `docs/plans/2026-12-04-project-publishing-mcp-brief.md`.
 7. **Moving** a project to a project account or a group.
 
 ## Decisions
