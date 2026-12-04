@@ -195,6 +195,6 @@ Either way, each theory of change becomes a new version. Earlier versions stay l
 
 ## Limits
 
-The checker leaves the file unchanged. A pass checks the draft's shape and graph. It doesn't check the account, assess evidence or approve publication.
+The checker leaves the file unchanged. A pass means the draft's shape and graph are valid. Checking the account and the evidence is still up to you.
 
 An older app or MCP may refuse an inferred draft even for an unclaimed project. If the route refuses it before creating a confirmation, check the account and the unclaimed flag. Use the other route if it supports unclaimed pages. Keep the draft if neither route accepts it.
