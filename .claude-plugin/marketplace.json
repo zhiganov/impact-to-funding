@@ -7,13 +7,19 @@
   "plugins": [
     {
       "name": "itf",
-      "description": "Impact to Funding: the skill and its optional local reference-library MCP, as one Claude Code plugin.",
+      "description": "Impact to Funding: the skill plus its optional local reference library, which runs on your machine and works offline. The main plugin.",
       "version": "0.8.0",
       "source": {
         "source": "archive",
         "url": "https://github.com/zhiganov/impact-to-funding/releases/download/v0.8.0/itf-claude-plugin-v0.8.0.zip",
         "sha256": "9d681e98a51fff9f9cbe4446334650262a49671ef3e15e52b90bd1eabdfa141e"
       }
+    },
+    {
+      "name": "itf-profile",
+      "description": "Optional add-on: a connection to the hosted ItFtI profile MCP (mcp.itfti.org), to read profiles and prepare changes to your own. Installed separately so itf stays offline.",
+      "version": "0.1.0",
+      "source": "./plugins/itf-profile"
     }
   ]
 }

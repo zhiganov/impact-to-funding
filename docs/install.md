@@ -152,7 +152,19 @@ To remove the plugin: `claude plugin uninstall itf`. This removes the skill and 
 To read, search or prepare changes to public ItFtI profiles from your agent,
 see the [hosted profile MCP setup guide](hosted-profile-mcp.md).
 The endpoint is `https://mcp.itfti.org/mcp`. It is a separate connection from
-the local `itf_library` server; the plugin and `itf setup` do not add it.
+the local `itf_library` server; the `itf` plugin and `itf setup` do not add it.
+
+Claude Code users can add it with a second, optional plugin:
+
+```sh
+claude plugin install itf-profile@impact-to-funding
+```
+
+It comes from the same marketplace as `itf`. There are two plugins so that `itf`
+stays offline and connecting to a hosted service that can publish stays a
+separate choice. `itf-profile` holds only the connection, with no skill or local
+code. Unlike `itf`, it installs from the repository's `main` branch rather than a
+release zip, and updates when its version number changes.
 
 Account tools use browser OAuth and encrypted server-side sessions. Every
 publish or unpublish still needs the person's confirmation of the exact action.

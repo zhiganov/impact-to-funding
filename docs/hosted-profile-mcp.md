@@ -143,15 +143,28 @@ the checks described above.
 
 ### Claude Code
 
-From the project that should use the connection:
+Either install the `itf-profile` plugin, which adds the connection for you:
+
+```sh
+claude plugin marketplace add https://github.com/zhiganov/impact-to-funding.git
+claude plugin install itf-profile@impact-to-funding
+```
+
+It is separate from the `itf` plugin, so installing `itf` alone never connects
+to this server. A plugin install applies to your user account, in every
+project. Its connection is named `plugin:itf-profile:itfti`. On 2026-12-04 an
+install from this repository's checkout listed that connection as connected;
+signing in and the tools were not exercised through the plugin.
+
+Or add the connection by hand, from the project that should use it:
 
 ```sh
 claude mcp add --transport http --scope local itfti https://mcp.itfti.org/mcp
 claude mcp get itfti
 ```
 
-Local scope is private to you in that project. In Claude Code, open `/mcp`,
-select the connection and follow its authentication flow for account tools.
+Local scope is private to you in that project. Either way, open `/mcp` in
+Claude Code, select the connection and follow its authentication flow for account tools.
 No Claude Code connection was exercised for this verification record.
 
 ## Read, prepare, then approve
