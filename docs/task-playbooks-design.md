@@ -3,8 +3,9 @@
 **Status:** design assessment for [#57](https://github.com/zhiganov/impact-to-funding/issues/57).
 Reviewed source: `8df16a66196837e60c6d62ded9862702558350a3`. Later source work
 for [#70](https://github.com/zhiganov/impact-to-funding/issues/70) adds the
-[support-brief playbook](../playbooks/support-brief.md). This document records the
-design; host behaviour for the new route remains unverified.
+[support-brief playbook](../playbooks/ask-for-support.md). This document records the
+design; host behaviour for the new route remains unverified. The playbook was renamed
+**Ask for support** (`ask-for-support.md`) on 2026-12-04; this record keeps the old name.
 
 ## Recommendation
 

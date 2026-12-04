@@ -9,7 +9,7 @@ Added 2026-11-22. These are working hypotheses about why someone would use ItF. 
 
 1. **Honest claims.** ItF keeps what you did apart from what it caused. It checks each claim against the evidence and asks what counts against it. Most writing tools make work sound bigger; ItF makes it believable.
 2. **Lessons from others' work.** A [reference library](../references/library/README.md) holds source-linked cases, candidate patterns and lenses. A builder can see how other theories of change held up, null findings included. An optional local [MCP server](../mcp/README.md) serves it to any agent.
-3. **The right ask to the right funder.** The support brief turns existing work into a request for support. It uses each funder's own page and records whether a call is open, with the date checked. You don't spend a week on a call you can't win.
+3. **The right ask to the right funder.** The ask-for-support playbook turns existing work into a request for support. It uses each funder's own page and records whether a call is open, with the date checked. You don't spend a week on a call you can't win.
 4. **Works where you already work.** It's a skill your own agent runs. There's no account and no ItF server, and your material stays on your machine unless you publish it.
 5. **A record you own.** Profiles and reports live in your own ATProto account, so they outlast any one application. The profile app is live. Reuse across funders isn't tested yet.
 6. **Not alone.** Guilds, mentors and matchmaking would let people find and support each other. These are mostly planned. The [uptake research](research/2026-11-21-tool-uptake-in-communities.md) suggests peers may matter more than any feature.

@@ -80,12 +80,12 @@ test('linked, unknown or malformed state produces no prompt', (t) => {
 
 test('the link pre-fills the public check-back form and bounds each answer', () => {
   const url = new URL(checkBackLink({
-    version: 'v0.6.0, Claude Code', usedAgain: 'Yes, a second support brief', whatFor: 'A grant draft',
+    version: 'v0.6.0, Claude Code', usedAgain: 'Yes, a second support request', whatFor: 'A grant draft',
     shown: 'Helped one colleague set it up', stopped: 'x'.repeat(5000),
   }));
   assert.equal(url.origin + url.pathname, 'https://github.com/zhiganov/impact-to-funding/issues/new');
   assert.equal(url.searchParams.get('template'), 'check-back.yml');
-  assert.equal(url.searchParams.get('used-again'), 'Yes, a second support brief');
+  assert.equal(url.searchParams.get('used-again'), 'Yes, a second support request');
   assert.equal(url.searchParams.get('shown'), 'Helped one colleague set it up');
   assert.equal(url.searchParams.get('stopped').length, 1000);
   assert.equal(new URL(checkBackLink({})).searchParams.has('what-for'), false);

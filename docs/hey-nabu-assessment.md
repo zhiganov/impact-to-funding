@@ -101,7 +101,7 @@ In short, Hey Nabu is a curated, server-side knowledge service an agent queries.
 
 ## How it fits ItF's funder-research rules
 
-The [support-brief playbook](../playbooks/support-brief.md) asks the agent to:
+The [support-brief playbook](../playbooks/ask-for-support.md) asks the agent to:
 
 - prefer each funder's own page to aggregator listings, and label which is which;
 - record open, rolling or closed status with the date checked;

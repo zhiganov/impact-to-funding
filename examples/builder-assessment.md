@@ -24,7 +24,7 @@ All assessments below are illustrative examination of supplied synthetic excerpt
 |---|---|---|
 | C1 | Volunteers distributed 60 copies in September 2026. | Supported within E1's stated scope. Not 60 unique households, visits or repairs. |
 | C2 | Five of eight voluntary respondents reported help finding opening hours. | Supported as a narrow self-report in E2. Small, self-selected sample; no causal estimate or generalisation to all recipients. |
-| C3 | The guide enabled 60 households to repair appliances. | Insufficient: E1 counts copies; E2 does not measure repairs. Do not use this claim in the funding brief. |
+| C3 | The guide enabled 60 households to repair appliances. | Insufficient: E1 counts copies; E2 does not measure repairs. Do not use this claim in the funding request. |
 | C4 | Each household saved EUR 100. | Insufficient: no savings evidence or baseline. Do not calculate aggregate savings or a return on donations. |
 | C5 | EUR 60 was spent printing 60 copies. | Supported by the synthetic receipt excerpt E3; no authenticity check, wider cost coverage or social-benefit inference. |
 | C6 | A next edition is estimated to need EUR 240. | Prospective estimate in E4, not observed expenditure or a supplier commitment. The printing basis comes from E3; editing is an unconfirmed estimate. |
@@ -39,7 +39,7 @@ If an edition is agreed, use a small, consented usability review to examine whet
 
 Owner, timing, participant consent and library capacity remain unconfirmed. Set a bounded effort limit before execution; stop/revise if the library does not want the work, existing information already meets the need, or burden exceeds plausible value. A study or new reporting system is not a prerequisite for narrowing the claims now.
 
-## Prospective funding brief
+## Prospective funding request
 
 > I drafted a plain-language repair-library access guide, which volunteers reviewed and distributed. Their September note records 60 copies handed out. Five of eight voluntary feedback respondents said it helped them find opening hours; we have not established visits, repairs or household savings.
 >

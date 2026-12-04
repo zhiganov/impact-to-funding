@@ -79,17 +79,17 @@ separates immediate assisted completion from later independence. This is current
 source guidance; the older host-tested pins omit it. Host/model routing to the
 playbook remains unverified.
 
-### Prepare a support or funding brief
+### Ask for support or funding
 
-The [support-brief playbook](../playbooks/support-brief.md) helps with this task. Ask in ordinary words. `support-brief` in the prompt below is optional text, not a separate command.
+The [ask-for-support playbook](../playbooks/ask-for-support.md) helps with this task. Ask in ordinary words. `ask-for-support` in the prompt below is optional text, not a separate command. The older `support-brief` still works.
 
 The playbook is in the v0.4.0 source. The older host-tested pins don't include it, and we haven't checked how hosts route to it.
 
-> @impact-to-funding support-brief Help me draft a private case for support.
+> @impact-to-funding ask-for-support Help me draft a private case for support.
 > Use the information I supply, check known costs and existing support, and mark
 > unknown recipients or evidence. Do not search for funders, submit or publish.
 
-For example, say a fictional repair guide needs printing money, and an existing grant may already cover part of that cost. The brief should name the overlap as an open question. The uncovered amount stays unknown until the real terms and costs are known. This is an authored example, not a model response.
+For example, say a fictional repair guide needs printing money, and an existing grant may already cover part of that cost. The request should name the overlap as an open question. The uncovered amount stays unknown until the real terms and costs are known. This is an authored example, not a model response.
 
 ### Prepare GitHub sponsorship material
 

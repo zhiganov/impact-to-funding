@@ -70,7 +70,7 @@ effort/cost/capacity, host/provider processing and disclosure basis, retention a
 correction, and stop/alternative conditions as relevant. Keep unknowns explicit;
 do not obtain extra data or make participation a condition of essential help.
 
-## Funding brief, if requested
+## Funding request, if asked for
 
 For a selected funder/round, use the [private requirement crosswalk](evidence-crosswalk.md#3-requirement-interpretation-only-for-a-selected-audienceuse)
 to preserve official wording, source/local versions and unresolved conditions.

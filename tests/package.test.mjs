@@ -140,12 +140,13 @@ test('text files have final newlines and no trailing whitespace or local-machine
   }
 });
 
-test('support-brief routing is optional and the shared funding reference leaves theory optional', () => {
+test('ask-for-support routing is optional and the shared funding reference leaves theory optional', () => {
   const skill = readFileSync(path.join(root, 'SKILL.md'), 'utf8');
   const funding = readFileSync(path.join(root, 'references/funding-and-review.md'), 'utf8');
-  const playbook = readFileSync(path.join(root, 'playbooks/support-brief.md'), 'utf8');
-  assert.match(skill, /When preparing or revising a support or funding brief/);
-  assert.match(skill, /\[support-brief playbook\]\(playbooks\/support-brief\.md\)/);
+  const playbook = readFileSync(path.join(root, 'playbooks/ask-for-support.md'), 'utf8');
+  assert.match(skill, /When preparing or revising a request for support or funding/);
+  assert.match(skill, /the older `support-brief`/);
+  assert.match(skill, /\[ask-for-support playbook\]\(playbooks\/ask-for-support\.md\)/);
   assert.match(skill, /If the skill is invoked without a task[^\n]*ask one open question/);
   assert.match(funding, /a named or completed theory is optional/i);
   assert.match(playbook, /A named or completed\s+theory of change is optional/i);
@@ -153,7 +154,7 @@ test('support-brief routing is optional and the shared funding reference leaves 
 
 test('a role with no fixed outputs is a legitimate support request', () => {
   const funding = readFileSync(path.join(root, 'references/funding-and-review.md'), 'utf8');
-  const playbook = readFileSync(path.join(root, 'playbooks/support-brief.md'), 'utf8');
+  const playbook = readFileSync(path.join(root, 'playbooks/ask-for-support.md'), 'utf8');
   const report = readFileSync(path.join(root, 'assets/report.md'), 'utf8');
   const example = readFileSync(path.join(root, 'examples/role-request.md'), 'utf8');
   assert.match(funding, /### A role, not a deliverable/);
@@ -173,7 +174,7 @@ test('GitHub sponsorship source routing is optional and preserves drafting bound
   const examples = readFileSync(path.join(root, 'examples/github-sponsorship.md'), 'utf8');
   assert.match(skill, /Only when the person asks for GitHub Sponsors material or a repository's `FUNDING\.yml`/);
   assert.match(skill, /\[GitHub sponsorship playbook\]\(playbooks\/github-sponsorship\.md\)/);
-  assert.match(playbook, /\[support-brief playbook\]\(support-brief\.md\)/);
+  assert.match(playbook, /\[ask-for-support playbook\]\(ask-for-support\.md\)/);
   assert.match(playbook, /Preserve existing entries/);
   assert.match(playbook, /inherited links as unknown/);
   assert.match(playbook, /A funding link does not activate an inactive plan/);
@@ -253,7 +254,7 @@ test('package includes workflow, templates, provenance and clearly labelled synt
     'README.md', 'LICENSE', 'SOURCES.md', 'references/claims.md', 'references/contributions.md',
     'references/update-notice.md',
     'references/funding-and-review.md', 'references/frameworks.md',
-    'assets/assessment.md', 'assets/report.md', 'playbooks/support-brief.md',
+    'assets/assessment.md', 'assets/report.md', 'playbooks/ask-for-support.md',
     'playbooks/github-sponsorship.md', 'examples/github-sponsorship.md',
     'playbooks/reconstruct-theory-of-change.md', 'examples/theory-reconstruction.md',
     'examples/builder-case.md', 'examples/builder-assessment.md',

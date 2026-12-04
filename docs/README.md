@@ -25,7 +25,7 @@ Guides, contracts and design notes stay in this folder. Fictional cases stay in
 
 - [Audience and positioning](audience-and-positioning.md): six value propositions, led by honest claims. Builders who work with AI agents are the first audience. Others are welcome. Losing a job or struggling to get hired is one reason people come, not a requirement.
 - [Responsible assistance](../references/responsible-assistance.md): the skill's conduct rules. It doesn't blacklist sectors, screen people or rank causes. See the [nine fictional cases](../examples/responsible-assistance.md).
-- [Task playbooks](task-playbooks-design.md): maps common jobs to guidance. The first playbook is the [support brief](../playbooks/support-brief.md).
+- [Task playbooks](task-playbooks-design.md): maps common jobs to guidance. The first playbook is [ask for support](../playbooks/ask-for-support.md), originally called the support brief.
 - [Theory reconstruction playbook](../playbooks/reconstruct-theory-of-change.md): infer pathways from existing work and compare intention with practice. The [fictional walkthrough](../examples/theory-reconstruction.md) shows expected treatment; host/model behaviour remains unverified.
 - [Supplied-material routing assessment](supplied-material-routing-assessment.md): #111 checks task-first use of existing material against eight fictional cases. Current guidance is retained; host/model routing remains unverified.
 - [Task-focus repair](checks/task-focus-checks.md): #101 adds a continuation rule and fictional cases for relationship context, an explicit change of task and a material missing fact. Checks cover the source, not observed model behaviour.

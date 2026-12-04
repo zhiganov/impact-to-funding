@@ -10,11 +10,11 @@ When sustaining the contribution matters, explore what continuing would take: ti
 
 An early-stage person can seek support for discovery or learning. Say what is not known, what funding will test, who will do the work and what would change or stop it. Historical success can inform a proposal without guaranteeing the marginal benefit of the next grant.
 
-A funding brief should explain:
+A funding request should explain:
 
 - Person/project, actual role, purpose and affected groups, without implying authority to speak for others.
 - What specific additional support enables and why it could help. An existing
-  theory of change can inform the brief; a named or completed theory is optional.
+  theory of change can inform the request; a named or completed theory is optional.
 - Any reported past results, supported claims, shared contributions and material
   limitations. When no past result is established, say so.
 - Amount, currency, duration and cost basis if supplied; otherwise explicitly unknown. Include essential dependencies and existing relevant support to avoid double-funding the same cost.
