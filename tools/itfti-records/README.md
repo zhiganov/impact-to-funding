@@ -111,6 +111,12 @@ and a project reference fill record-managed fields in memory only. The graph
 checks reject missing endpoints, duplicate IDs and links to themselves.
 Validation does not approve the content for publication.
 
+The fictional [Alder Tool Library draft](examples/alder-tool-library-draft.json)
+shows an outside reading with `project.unclaimed: true` and
+`theoryOfChange.view: "inferred"`. The flag means the account holding the record
+doesn't run the project. For a project the account runs, omit the flag or set it
+to `false`.
+
 The [project draft guide](../../references/project-draft-handoff.md) describes
 the full format and a route without the checker. App import comes in slice 4.
 

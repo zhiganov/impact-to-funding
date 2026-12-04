@@ -56,6 +56,15 @@
     }
   },
   {
+    "note": "a project uses a string for unclaimed",
+    "record": {
+      "$type": "org.itfti.project",
+      "name": "Alder Tool Library",
+      "unclaimed": "true",
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
     "note": "projects use their own record, not group kind project",
     "record": {
       "$type": "org.itfti.group",

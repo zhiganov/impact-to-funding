@@ -23,6 +23,24 @@ test('Maple Desk validates without changing the draft and prints the existing di
   assert.ok(!result.output.includes('1970-01-01'));
 });
 
+test('the fictional unclaimed project draft accepts an inferred theory', () => {
+  const input = JSON.parse(readFileSync(new URL('../../examples/alder-tool-library-draft.json', import.meta.url), 'utf8'));
+  assert.equal(input.project.unclaimed, true);
+  assert.equal(input.theoryOfChange.view, 'inferred');
+  const result = checkDraft(input);
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.output.includes('Lend household tools → Neighbours complete household repairs. Not assessed.'));
+});
+
+test('unclaimed is optional and must be a boolean when supplied', () => {
+  assert.deepEqual(checkDraft({ ...draft, project: { ...draft.project, unclaimed: false } }).errors, []);
+  for (const unclaimed of ['true', 1, null]) {
+    const result = checkDraft({ ...draft, project: { ...draft.project, unclaimed } });
+    assert.match(result.errors.join('\n'), /project:.*unclaimed/);
+    assert.equal(result.output, '');
+  }
+});
+
 test('the guide inline JSON is accepted by the real checker', () => {
   const guide = readFileSync(new URL('../../../../references/project-draft-handoff.md', import.meta.url), 'utf8');
   const example = guide.match(/```json\n([\s\S]*?)```/);
