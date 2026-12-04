@@ -90,6 +90,12 @@ only if the owner lists it in `readings`; otherwise anyone could pin a critical
 reading to someone else's page. Its author can delete it at any time, and the
 page then shows the reading as withdrawn rather than silently dropping it.
 
+**Exception: unclaimed pages.** Decided 2026-12-04: an ItFtI-run account can
+publish pages for projects that haven't joined, each with an `inferred` reading.
+The page says the project didn't write or endorse it. The project can claim the
+page or ask for removal. Open choices are in
+[#198](https://github.com/zhiganov/impact-to-funding/issues/198).
+
 ## Drawing it with Mermaid
 
 The record stores the theory of change as structured data. The page turns that
@@ -212,6 +218,13 @@ Made by Artem on 2026-12-04:
 - **Versions:** the page shows the latest, with an "Earlier versions" link.
 - **Others' readings:** shown only when the owner lists them in `readings`. The
   author can withdraw one; the page then marks it withdrawn.
+
+Made by Artem later on 2026-12-04:
+
+- **Seeding, publish first:** an ItFtI-run account publishes unclaimed project
+  pages with outside readings before asking the projects. Projects can claim or
+  remove their page. This is an exception to "Others' readings" above. Details
+  and open choices: [#198](https://github.com/zhiganov/impact-to-funding/issues/198).
 
 ## Limits
 
