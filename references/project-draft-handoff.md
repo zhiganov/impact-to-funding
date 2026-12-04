@@ -176,6 +176,15 @@ The checker leaves the file unchanged. It doesn't assess evidence or publish.
 
 ## Publish it
 
-Hand the person the JSON file. To publish, they sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import the file into a new project or the project it updates. The app shows a preview and publishes only after they approve it. Each imported theory of change becomes a new version; earlier versions stay listed on the project page. People who signed in before projects existed are asked to approve the new access once.
+Choose the first route that fits. The person approves every publish or removal themselves. Don't publish for them, and don't ask for their password.
 
-Don't publish for them, and don't ask for their password.
+1. **Hosted MCP, if it's connected.** If your tools include `project_publish`, use it.
+   - Call `project_list` first when updating, to find the project's `at://` URI for `projectUri`.
+   - Call `project_publish` with the checked draft object. Show the person the returned account handle and preview: the project fields or the before-and-after changes, and the theory of change as a text list.
+   - Give them the `confirmUrl`. They open it, see the project and the diagram, and choose **Publish project**, **Cancel** or **Ask for changes**. The link expires after ten minutes.
+   - Call `project_publish_wait` with the `pendingId`. On `still_waiting`, call it again. On `changes_requested`, show their note, revise the draft, check it again and call `project_publish` again. On `approved`, give them the public link. On `partial`, the project saved but the theory of change didn't: the page offers a retry. On `cancelled` or `expired`, stop and ask what they want.
+   - To remove a project or one theory-of-change version, use `project_unpublish` or `theory_unpublish` the same way.
+   - If the confirmation page asks them to sign in again, that is the one-time approval for project records.
+2. **The app.** Hand the person the JSON file. They sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import it into a new project or the project it updates. The app shows a preview and publishes only after they approve it.
+
+Either way, each theory of change becomes a new version. Earlier versions stay listed on the project page.

@@ -78,7 +78,7 @@ Keep the person's requested work central when they add supporting context. Incor
 - When revising a private claim or report from supplied social, forge or app records, read [signal enrichment](references/signal-enrichment.md). Discovery tooling isn't required.
 - When drafting a Bluesky publication or correction plan, read [Bluesky publishing](references/bluesky-publishing.md).
 - When preparing a profile for app.itfti.org, read the [profile update guide](references/profile-draft-handoff.md). Use the hosted profile MCP if it's connected, offer to connect it if not, and fall back to a local file for review in the app. The person confirms every publish or removal themselves.
-- When preparing a project page on app.itfti.org, read the [project draft guide](references/project-draft-handoff.md).
+- When preparing a project page on app.itfti.org, read the [project draft guide](references/project-draft-handoff.md). Use the hosted MCP's `project_publish` if it's connected; otherwise hand over the file to import in the app. The person confirms every publish or removal themselves.
 - For attribution and rights questions, see [sources and rights](SOURCES.md).
 - The [synthetic input](examples/builder-case.md) and [illustrative output](examples/builder-assessment.md) are examples only, never evidence about the person's work.
 - The [five-project input](examples/portfolio-case.md) and [authored portfolio](examples/portfolio-assessment.md) illustrate linked theories, shared work and capacity limits. They aren't observed behaviour.
