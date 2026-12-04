@@ -6,7 +6,7 @@ update. These are independent tasks, not a required sequence.
 
 Read the [shared boundaries](../SKILL.md#boundaries-that-always-apply) and
 [funding and review](../references/funding-and-review.md). Use relevant parts of
-the [support-brief playbook](support-brief.md) for purpose, costs, claims and overlap.
+the [ask-for-support playbook](ask-for-support.md) for purpose, costs, claims and overlap.
 Keep the person's own project separate from funding ItF itself.
 
 ## Start with the requested output

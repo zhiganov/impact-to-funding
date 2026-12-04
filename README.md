@@ -6,7 +6,7 @@ Impact to Funding (ItF) is a skill for your AI agent. It helps you:
 
 - **make claims that hold up:** what you did, kept apart from what it caused, and checked against your evidence;
 - **learn from others' work:** a [library](references/library/README.md) of source-linked cases, patterns and lenses, null results included;
-- **ask funders that fit:** a support brief built from funders' own pages, with open or closed status and the date checked.
+- **ask funders that fit:** a support request built from funders' own pages, with open or closed status and the date checked.
 
 It also helps you find where your skills could be useful and develop shared work with others.
 
@@ -88,7 +88,7 @@ After you invoke the skill, try one of these. They're starting points, not comma
 
 > Help me prepare a private case for sustaining this work. Keep what happened apart from what I'm proposing, use only known costs and commitments, and say what's uncertain. Do not invent impact, submit an application or contact a funder.
 
-Use the [support-brief playbook](playbooks/support-brief.md). For GitHub-specific drafts, use the optional [sponsorship playbook](playbooks/github-sponsorship.md).
+Use the [ask-for-support playbook](playbooks/ask-for-support.md). For GitHub-specific drafts, use the optional [sponsorship playbook](playbooks/github-sponsorship.md).
 
 A few sentences are enough to start. A useful result might be a possible contribution, a clearer question, a smaller commitment or a decision to stop. It doesn't have to be a report. The [usage guide](docs/usage.md) has more prompts and examples with incomplete evidence.
 

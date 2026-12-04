@@ -45,7 +45,7 @@ If the decision does not justify more evidence, preserve uncertainty rather than
 
 ## Before a claim goes public: look for what counts against it
 
-The checks above work with what the person supplies. Before a claim goes into a public brief, report or profile, offer one more step. The person can skip it.
+The checks above work with what the person supplies. Before a claim goes into a public support request, report or profile, offer one more step. The person can skip it.
 
 1. **Find the strongest objection.** Look in the supplied material first. Search outside it only if the person allows it and the host permits it, and keep private details out of the search terms. Give the objection's source and date, and say whether you inspected it.
 2. **Say who gains if the claim is true,** including the person making it, a partner or a funder. Gaining from a claim doesn't make it false. It changes how much weight an unchecked statement can carry.

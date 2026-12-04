@@ -1,6 +1,6 @@
 # Readability check
 
-A local check for drafts: support briefs, reports and profile text. It shows where writing is hard to read, so you can make it plainer before you share it.
+A local check for drafts: support requests, reports and profile text. It shows where writing is hard to read, so you can make it plainer before you share it.
 
 It runs on your machine. It sends nothing anywhere and needs no account or key. It needs Node 22 or later.
 

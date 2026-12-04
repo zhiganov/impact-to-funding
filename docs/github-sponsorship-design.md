@@ -45,7 +45,7 @@ payout arrangement are separate facts.
 The optional [playbook](../playbooks/github-sponsorship.md) is reached from the
 existing skill when someone asks for GitHub Sponsors material or `FUNDING.yml`.
 It reuses
-the [support-brief playbook](../playbooks/support-brief.md),
+the [support-brief playbook](../playbooks/ask-for-support.md),
 [funding guidance](../references/funding-and-review.md) and
 [support-profile tools](../references/support-profile-tools.md), rather than duplicating their
 evidence and disclosure rules. This follows the [one-package playbook design](task-playbooks-design.md).

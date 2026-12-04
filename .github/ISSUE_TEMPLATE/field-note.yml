@@ -30,7 +30,7 @@ body:
     id: question
     attributes:
       label: What did you ask ItF to help with?
-      description: For example a theory of change, a claim, a support brief, a report or finding a direction.
+      description: For example a theory of change, a claim, a support request, a report or finding a direction.
     validations:
       required: true
   - type: textarea

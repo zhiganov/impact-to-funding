@@ -25,7 +25,7 @@ body:
     id: what-for
     attributes:
       label: What for?
-      description: The kind of task is enough, for example a support brief or a report.
+      description: The kind of task is enough, for example a support request or a report.
   - type: textarea
     id: shown
     attributes:

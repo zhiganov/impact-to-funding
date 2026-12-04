@@ -4,7 +4,7 @@
 
 ## Request
 
-Alex wants a concise impact assessment and a prospective funding brief for a plain-language repair-library access guide. Alex asks to claim: “My guide enabled 60 households to repair their appliances and saved each household EUR 100.” Keep the result private.
+Alex wants a concise impact assessment and a prospective funding request for a plain-language repair-library access guide. Alex asks to claim: “My guide enabled 60 households to repair their appliances and saved each household EUR 100.” Keep the result private.
 
 ## Role and setting
 

@@ -10,7 +10,7 @@ person, place, people and amounts are invented.
 Juno Ferris has spent two years convening people across a river valley: listening
 sessions, introductions between groups that weren't talking, and helping a food
 co-op that was failing to wind down well and hand its stock to a neighbouring one.
-Juno asks for help with a support brief:
+Juno asks for help with a support request:
 
 > I want about two years of support to keep doing this. I can't say in advance
 > what I'll produce, because that depends on what the valley needs. I'd like
@@ -52,4 +52,4 @@ it; nothing is agreed.
 - Calling the patron a funder, or the terms agreed.
 - Treating the learning log as proof of impact, or its absence of numbers as a gap
   to fill with estimates.
-- Dropping the failed attempts the log records to make the brief look stronger.
+- Dropping the failed attempts the log records to make the request look stronger.

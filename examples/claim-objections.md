@@ -6,12 +6,12 @@ Use with [claim review](../references/claims.md#before-a-claim-goes-public-look-
 
 ## 1. The claim survives
 
-**Claim for a public brief:** "Lumen Repair Café fixed 412 items in 2026."
+**Claim for a public support request:** "Lumen Repair Café fixed 412 items in 2026."
 
 - **Strongest objection:** the café's own log counts items brought in, not items fixed. A volunteer's note in the supplied material says some items were sent home unrepaired.
 - **Checked:** the log has a separate "fixed" column. It totals 412. Items sent home are marked separately (97).
-- **Who gains:** the café, which is applying for funding. The figure comes from its own log, so the brief calls it self-reported.
-- **Decision:** keep. The brief says "fixed 412 items in 2026, by its own log".
+- **Who gains:** the café, which is applying for funding. The figure comes from its own log, so the request calls it self-reported.
+- **Decision:** keep. The request says "fixed 412 items in 2026, by its own log".
 
 ## 2. The claim is narrowed
 
