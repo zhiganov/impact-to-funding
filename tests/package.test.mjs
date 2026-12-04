@@ -215,8 +215,11 @@ test('theory reconstruction has an optional task route and reuses shared guidanc
   assert.match(playbook, /\[learning\]\(\.\.\/references\/learning\.md\)/);
   assert.match(playbook, /\[claim\]\(\.\.\/references\/claims\.md\)/);
   assert.match(playbook, /A short conversational account can be enough/);
-  assert.match(playbook, /ways to continue, not commands, stages everyone must complete or new tool APIs/);
-  assert.match(playbook, /Keep one source of claims rather\s+than another ledger/);
+  assert.match(playbook, /ways to continue, not stages everyone must complete/);
+  assert.match(playbook, /Keep one list of claims, not a second one/);
+  assert.match(playbook, /\[common formats\]\(\.\.\/references\/learning\.md#other-ways-to-build-one\)/);
+  assert.match(playbook, /don't fill its empty boxes with guesses/);
+  assert.match(playbook, /Both claim contribution, not attribution/);
 });
 
 test('reconstruction source separates views, causal support, roles and permissions', () => {
@@ -225,11 +228,11 @@ test('reconstruction source separates views, causal support, roles and permissio
     assert.ok(playbook.includes(view), view);
   }
   assert.match(playbook, /Keep individual contributions separate from shared results/);
-  assert.match(playbook, /unmeasured counterfactual unknown/);
+  assert.match(playbook, /Ask what might have happened without this work\. If nobody measured that, leave\s+it unknown/);
   assert.match(playbook, /stop at unsupported connections/);
   assert.match(playbook, /exact source versions and\s+corrections/);
-  assert.match(playbook, /outside\s+this distributable package/);
-  assert.match(playbook, /Further collection, contact\s+and publication need their own authority/);
+  assert.match(playbook, /outside\s+the skill folder/);
+  assert.match(playbook, /Collecting more, contacting people or publishing each need their own\s+permission/);
 });
 
 test('fictional reconstruction preserves the source correction and missing outcomes', () => {

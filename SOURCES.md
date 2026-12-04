@@ -69,7 +69,8 @@ live monitoring, paid model evaluation or detailed Cynefin workflow are supplied
 
 The [learning reference](references/learning.md#other-ways-to-build-one) names a few
 published ways to build a theory of change, so a person can pick one if they want a
-structured guide. The one-line descriptions are ItF's own. No steps, worksheets,
+structured guide. The reconstruction playbook adds two methods for looking back at
+existing work. The one-line descriptions are ItF's own. No steps, worksheets,
 diagrams or text are copied or adapted, and listing a method implies no endorsement
 or conformance. Checked 2026-12-04.
 
@@ -81,6 +82,8 @@ or conformance. Checked 2026-12-04.
 | [WEDC, Loughborough University — The Logical Framework](https://wedc-knowledge.lboro.ac.uk/resources/booklets/G006-The-Logical-Framework-online.pdf), 2011 | An introduction to logframes. | The booklet was read. It may be copied or adapted for non-commercial use with acknowledgement, except third-party items. Nothing is reproduced. |
 | [IDRC — Outcome Mapping](https://idrc-crdi.ca/en/book/outcome-mapping-building-learning-and-reflection-development-programs), Earl, Carden and Smutylo | Focusing on behaviour change among the people the work deals with directly. | The book's landing page was read; the book itself wasn't. No licence is stated on that page. |
 | [Hivos — Theory of Change Thinking in Practice](https://hivos.org/assets/2020/10/hivos_toc_guidelines.pdf), van Es, Guijt and Vogel, November 2015 | A stepwise approach for complex social change, with attention to power, gender and assumptions. | The guide's front matter and structure were read. It is under CC BY-NC-SA 3.0. Nothing is reproduced or adapted, so no share-alike terms apply to ItF's material. |
+| [Outcome Harvesting community — About OH](https://outcomeharvesting.net/about-oh), checked 2026-12-04 | Named in the [reconstruction playbook](playbooks/reconstruct-theory-of-change.md#trace-one-outcome) as a method that works back from changes that actually happened. | The page was read in full. It credits Ricardo Wilson-Grau and colleagues. No licence or copyright notice was found on it. The 2012 brief by Wilson-Grau and Britt wasn't read: its usual host was down. |
+| [John Mayne — Contribution analysis: An approach to exploring cause and effect](https://ageconsearch.umn.edu/record/52525/files/ILAC_Brief16_Contribution_Analysis.pdf), ILAC Brief 16, 2008, checked 2026-12-04 | Named in the reconstruction playbook as a way to show contribution without claiming sole credit. | The four-page brief was read in full, from the AgEcon Search repository. No licence is stated in the brief. Nothing is reproduced. |
 
 ## Reference-library method sources
 
