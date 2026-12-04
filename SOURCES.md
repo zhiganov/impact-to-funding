@@ -65,6 +65,23 @@ These source-informed notes are not a hybrid named method, empirical validation
 of ItF or proof that a model applies the perspectives reliably. No source assets,
 live monitoring, paid model evaluation or detailed Cynefin workflow are supplied.
 
+## Theory-of-change method references
+
+The [learning reference](references/learning.md#other-ways-to-build-one) names a few
+published ways to build a theory of change, so a person can pick one if they want a
+structured guide. The one-line descriptions are ItF's own. No steps, worksheets,
+diagrams or text are copied or adapted, and listing a method implies no endorsement
+or conformance. Checked 2026-12-04.
+
+| Source | Use here | Inspection and rights limits |
+|---|---|---|
+| [NPC — Theory of change in ten steps](https://www.thinknpc.org/resource-hub/ten-steps/), James Noble, October 2019 | A practical charity-sector method, common with UK charities and funders. | The web page and the PDF were read. The page shows an NPC copyright notice; no open licence was found. Nothing is reproduced. |
+| [Center for Theory of Change — What is Theory of Change?](https://www.theoryofchange.org/what-is-theory-of-change/) | Working backwards from long-term goals to the outcomes and activities needed. | The page was read in full. Copyright The Center for Theory of Change, Inc.; its terms of use weren't read. |
+| [W.K. Kellogg Foundation — resource directory](https://www.wkkf.org/resource-directory), listing the *Logic Model Development Guide* | A widely used logic-model guide. | Only the foundation's listing was read. The guide's own link refused automated access, so its text and terms weren't checked here. Copies elsewhere were not used. |
+| [WEDC, Loughborough University — The Logical Framework](https://wedc-knowledge.lboro.ac.uk/resources/booklets/G006-The-Logical-Framework-online.pdf), 2011 | An introduction to logframes. | The booklet was read. It may be copied or adapted for non-commercial use with acknowledgement, except third-party items. Nothing is reproduced. |
+| [IDRC — Outcome Mapping](https://idrc-crdi.ca/en/book/outcome-mapping-building-learning-and-reflection-development-programs), Earl, Carden and Smutylo | Focusing on behaviour change among the people the work deals with directly. | The book's landing page was read; the book itself wasn't. No licence is stated on that page. |
+| [Hivos — Theory of Change Thinking in Practice](https://hivos.org/assets/2020/10/hivos_toc_guidelines.pdf), van Es, Guijt and Vogel, November 2015 | A stepwise approach for complex social change, with attention to power, gender and assumptions. | The guide's front matter and structure were read. It is under CC BY-NC-SA 3.0. Nothing is reproduced or adapted, so no share-alike terms apply to ItF's material. |
+
 ## Reference-library method sources
 
 [P003](references/library/patterns/rehearse-transfer-and-claim.md) is an original ItF pattern inspired by three public teaching exercises. It's a method proposal, not outcome evidence. The source review is in the [check record](docs/checks/network-method-library-2026-11-25.md).
