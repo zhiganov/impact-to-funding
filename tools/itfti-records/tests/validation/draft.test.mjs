@@ -1,0 +1,156 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { checkDraft } from '../../draft.mjs';
+
+const example = new URL('../../examples/maple-desk-draft.json', import.meta.url);
+const draft = JSON.parse(readFileSync(example, 'utf8'));
+const cli = fileURLToPath(new URL('../../draft.mjs', import.meta.url));
+const snapshot = readFileSync(new URL('../fixtures/maple-desk.mmd', import.meta.url), 'utf8');
+
+test('Maple Desk validates without changing the draft and prints the existing diagram', () => {
+  const before = structuredClone(draft);
+  const result = checkDraft(draft);
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.output.startsWith(`\`\`\`mermaid\n${snapshot}\`\`\`\n\n`));
+  assert.ok(result.output.includes('Weekly drop-in workshops → Residents get help with council forms. Supported.'));
+  assert.deepEqual(draft, before);
+  assert.ok(!result.output.includes('placeholder.invalid'));
+  assert.ok(!result.output.includes('1970-01-01'));
+});
+
+test('the guide inline JSON is accepted by the real checker', () => {
+  const guide = readFileSync(new URL('../../../../references/project-draft-handoff.md', import.meta.url), 'utf8');
+  const example = guide.match(/```json\n([\s\S]*?)```/);
+  assert.ok(example);
+  assert.deepEqual(checkDraft(JSON.parse(example[1])).errors, []);
+});
+
+test('either part can stand alone, including an existing project URI', () => {
+  for (const part of ['project', 'theoryOfChange']) {
+    const result = checkDraft({
+      format: draft.format,
+      [part]: draft[part],
+      projectUri: 'at://did:web:maple-desk.example/org.itfti.project/3mwcj3b6uak2f',
+    });
+    assert.deepEqual(result.errors, []);
+    assert.ok(result.output);
+    if (part === 'project') assert.equal(result.output, 'Project draft is valid. No theory of change was supplied.\n');
+    else assert.ok(result.output.startsWith('```mermaid\n'));
+  }
+});
+
+test('missing both parts and unsupported format fail', () => {
+  assert.match(checkDraft({ format: draft.format }).errors.join('\n'), /Include project/);
+  assert.match(checkDraft({ ...draft, format: 'itf.project-draft/2' }).errors.join('\n'), /format must be/);
+});
+
+test('non-object wrappers and parts fail plainly', () => {
+  for (const value of [null, [], 'draft']) {
+    assert.match(checkDraft(value).errors[0], /JSON object/);
+    assert.match(checkDraft({ format: draft.format, project: value }).errors.join('\n'), /project must be a JSON object/);
+  }
+});
+
+test('bad node references, duplicate IDs and self-links fail', () => {
+  for (const [change, expected] of [
+    [(record) => { record.links[0].to = 'absent'; }, /missing node absent/],
+    [(record) => { record.nodes.push(record.nodes[0]); }, /Duplicate node id/],
+    [(record) => { record.links[0].to = record.links[0].from; }, /Self-link/],
+  ]) {
+    const input = structuredClone(draft);
+    change(input.theoryOfChange);
+    assert.match(checkDraft(input).errors.join('\n'), expected);
+    assert.equal(checkDraft(input).output, '');
+  }
+});
+
+test('the lexicon rejects oversized labels, uncertainty and assumptions', () => {
+  for (const change of [
+    (record) => { record.nodes[0].label = 'é'.repeat(121); },
+    (record) => { record.uncertainty = 'é'.repeat(301); },
+    (record) => { record.links[0].assumptions = ['é'.repeat(201)]; },
+  ]) {
+    const input = structuredClone(draft);
+    change(input.theoryOfChange);
+    assert.match(checkDraft(input).errors.join('\n'), /must not be longer/);
+  }
+});
+
+test('only record-managed required fields are supplied by the checker', () => {
+  const input = structuredClone(draft);
+  delete input.project.name;
+  delete input.theoryOfChange.view;
+  const result = checkDraft(input);
+  assert.equal(result.errors.length, 2);
+  assert.match(result.errors[0], /project:.*name/);
+  assert.match(result.errors[1], /theoryOfChange:.*view/);
+  assert.equal(result.output, '');
+});
+
+test('wrapper, managed fields and deferred contributor fields are rejected', () => {
+  assert.match(checkDraft({ ...draft, credentials: 'not-a-secret' }).errors.join('\n'), /Unknown draft field/);
+  for (const [part, keys] of [
+    ['project', ['$type', 'createdAt', 'updatedAt', 'movedTo', 'contributors', 'readings']],
+    ['theoryOfChange', ['$type', 'project', 'createdAt', 'updatedAt']],
+  ]) {
+    for (const key of keys) {
+      const input = structuredClone(draft);
+      input[part][key] = 'not allowed';
+      assert.ok(checkDraft(input).errors.some((error) => error.includes(`field "${key}" is not allowed`)));
+    }
+  }
+});
+
+test('projectUri must name one project record', () => {
+  for (const projectUri of [null, 1, 'https://example.org', 'at://invalid/org.itfti.project/3mwcj3b6uak2f',
+    'at://did:web:maple-desk.example/org.itfti.profile/3mwcj3b6uak2f',
+    ...['self', '3jzfcijpj2z21', '3JZFCIJPJ2Z2A', '3jzfcijpj2z2aa', '3jzfcijpj2z2', 'kjzfcijpj2z2a']
+      .map((key) => `at://did:web:maple-desk.example/org.itfti.project/${key}`)]) {
+    assert.ok(checkDraft({ ...draft, projectUri }).errors.some((error) => error.startsWith('projectUri')));
+  }
+  for (const key of ['3jzfcijpj2z2a', '7777777777777', '3zzzzzzzzzzzz', '2222222222222']) {
+    assert.deepEqual(checkDraft({
+      ...draft, projectUri: `at://did:web:maple-desk.example/org.itfti.project/${key}`,
+    }).errors, []);
+  }
+});
+
+test('CLI accepts Maple Desk and leaves the file unchanged', () => {
+  const before = readFileSync(example, 'utf8');
+  const result = spawnSync(process.execPath, [cli, 'check', fileURLToPath(example)], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, '');
+  assert.equal(result.stdout, checkDraft(draft).output);
+  assert.equal(readFileSync(example, 'utf8'), before);
+});
+
+test('CLI reports bad drafts, JSON, missing files and usage with exit 1', () => {
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'itf-draft-test-'));
+  try {
+    const file = path.join(directory, 'draft.json');
+    for (const value of [
+      JSON.stringify({ format: draft.format }),
+      JSON.stringify({ ...draft, format: 'wrong' }),
+      '{"format":',
+    ]) {
+      writeFileSync(file, value);
+      const result = spawnSync(process.execPath, [cli, 'check', file], { encoding: 'utf8' });
+      assert.equal(result.status, 1);
+      assert.equal(result.stdout, '');
+      assert.ok(result.stderr.trim());
+    }
+    for (const args of [[], ['check', path.join(directory, 'missing.json')], ['publish', file]]) {
+      const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+      assert.equal(result.status, 1);
+      assert.equal(result.stdout, '');
+      assert.ok(result.stderr.trim());
+    }
+  } finally {
+    rmSync(directory, { recursive: true });
+  }
+});

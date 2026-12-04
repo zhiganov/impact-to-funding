@@ -121,6 +121,8 @@ tied to sources, the biggest contradiction or gap, and a useful interpretation o
 open question. A conversation may be enough. Keep saved working material outside
 the skill folder, and prepare versions for different audiences separately.
 
+If the person wants a public project page, the reconstruction can become a [local project draft](../references/project-draft-handoff.md).
+
 The [Maple Desk walkthrough](../examples/theory-reconstruction.md) shows this
 approach with an entirely fictional set of documents.
 

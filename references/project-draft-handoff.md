@@ -1,0 +1,175 @@
+# Prepare a project draft for app.itfti.org
+
+Use this guide when someone wants a project page on [app.itfti.org](https://app.itfti.org). The result is a local JSON draft. If it includes a theory of change, also show it as a Mermaid diagram and a text list.
+
+## 1. Establish the approved public content
+
+Read the project material the person supplies or has cleared for use. Agree what anyone may read before adding it to the draft. A published theory of change is public too. Leave out private notes, restricted evidence and private links. Keep report IDs, revisions, review basis and state faithful to the source.
+
+Use [understanding and learning](learning.md) to develop a theory, or the [reconstruction playbook](../playbooks/reconstruct-theory-of-change.md) to explain existing work. Say whether the theory is the project's stated account or an inferred reading. Keep activities and outputs separate from outcomes.
+
+Give each link its own `support` judgement using the [claim guidance](claims.md). Give the reason in `mechanism` or in the cited evidence. Say what the source covers and keep contrary evidence visible. Use `not-assessed` where support is unknown or hasn't been assessed. An assessment that found too little evidence is `insufficient`. Don't guess which links hold.
+
+## 2. Write the local draft
+
+Use a JSON object with only these top-level fields:
+
+| Field | Value |
+|---|---|
+| `format` | Required. Use exactly `"itf.project-draft/0.1-local"`. |
+| `project` | A project object with `name` and any of the optional fields below. |
+| `theoryOfChange` | A theory object with `view`, `title`, `nodes` and `links` and any of the optional fields below. |
+| `projectUri` | Optional. For an update, use the existing record's `at://` URI: `at://<DID or handle>/org.itfti.project/<TID>`. The key is the project record's 13-character TID. Leave this field out for a new project. |
+
+Include at least one of `project` and `theoryOfChange` as a non-null JSON object. Omit any unused part. Leave out `$type`, `contributors`, `readings`, `movedTo`, `createdAt` and `updatedAt`. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
+
+### Project fields
+
+Text limits use UTF-8 bytes. Some also count graphemes, or characters as a reader sees them. Apply both limits where listed.
+
+| Field | Value |
+|---|---|
+| `name` | Required string. Up to 120 graphemes and 1,200 bytes. |
+| `summary` | String. Up to 300 graphemes and 3,000 bytes. |
+| `areas` | Up to 8 strings. Each is up to 80 graphemes and 800 bytes. |
+| `links` | Up to 8 objects. Each needs `label` (string, up to 60 graphemes and 600 bytes) and `url` (a URI string). |
+| `status` | String up to 32 bytes. Use `active`, `paused` or `ended`. |
+| `reports` | Up to 10 report objects, as described below. |
+| `supportProfile` | URI string linking to the public support profile. |
+
+Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 bytes), `provenance` and `state`. All are strings. Use `self-report`, `ai-assisted`, `peer-review` or `independent-evaluation` for `provenance`. Use `current`, `corrected`, `out-of-date` or `withdrawn` for `state`. Both are limited to 32 bytes. Optional strings are `title` (up to 120 graphemes and 1,200 bytes), `period` (up to 64 bytes), `published` (a date and time with a time zone) and `statusUrl` (a URI).
+
+### Theory of change fields
+
+| Field | Value |
+|---|---|
+| `view` | Required string up to 32 bytes. Use `stated` for the project's account or `inferred` for an interpretation of the work. |
+| `title` | Required string. Up to 120 graphemes and 1,200 bytes. |
+| `period` | String describing the time covered. Up to 64 bytes. |
+| `nodes` | Required array of up to 40 node objects. |
+| `links` | Required array of up to 80 link objects. |
+| `uncertainty` | String. The main gap or open question, up to 300 graphemes and 3,000 bytes. |
+
+Each node needs:
+
+- `id`: a unique string of 1 to 32 lowercase ASCII letters, digits or hyphens.
+- `kind`: a string up to 32 bytes. Use `activity`, `output`, `outcome`, `impact` or `condition`.
+- `label`: a string up to 120 graphemes and 1,200 bytes.
+
+A node may also have a `note` string of up to 300 graphemes and 3,000 bytes.
+
+Each theory link needs:
+
+- `from` and `to`: IDs of two different nodes in `nodes`.
+- `support`: a string up to 32 bytes. Use `supported`, `partly-supported`, `insufficient`, `conflicting` or `not-assessed`.
+
+A theory link may also have:
+
+- `relation`: a string up to 32 bytes. Use `condition` for a dependency. `causes` is the default.
+- `mechanism`: a string up to 300 graphemes and 3,000 bytes.
+- `assumptions`: up to 5 strings, each up to 200 graphemes and 2,000 bytes.
+- `evidence`: up to 5 objects. Each needs `title` (string, up to 120 graphemes and 1,200 bytes) and `url` (a URI string).
+
+### Fictional example
+
+This example shows an update with both parts. The project, sources and record URI are fictional.
+
+```json
+{
+  "format": "itf.project-draft/0.1-local",
+  "projectUri": "at://lantern-desk.example.org/org.itfti.project/3lpfi6abcde23",
+  "project": {
+    "name": "Lantern Repair Desk",
+    "summary": "Volunteers help residents fix small household items at a drop-in repair desk.",
+    "areas": ["Repair", "Access to tools"],
+    "links": [
+      { "label": "Project website", "url": "https://example.org/lantern-desk" }
+    ],
+    "status": "active",
+    "reports": [
+      {
+        "id": "spring-2026",
+        "url": "https://example.org/lantern-desk/spring-report",
+        "title": "Spring repair desk report",
+        "period": "March to May 2026",
+        "published": "2026-06-15T00:00:00Z",
+        "revision": "2",
+        "provenance": "self-report",
+        "state": "corrected",
+        "statusUrl": "https://example.org/lantern-desk/spring-report/correction"
+      }
+    ],
+    "supportProfile": "https://example.org/lantern-desk/itf-manifest.json"
+  },
+  "theoryOfChange": {
+    "view": "stated",
+    "title": "How the repair desk could help residents",
+    "period": "March to May 2026",
+    "nodes": [
+      { "id": "drop-ins", "kind": "activity", "label": "Hold repair drop-ins" },
+      {
+        "id": "guided-repairs",
+        "kind": "output",
+        "label": "Residents get help with repairs",
+        "note": "Counts cover help at the desk."
+      },
+      { "id": "later-repairs", "kind": "outcome", "label": "Residents make later repairs on their own" }
+    ],
+    "links": [
+      {
+        "from": "drop-ins",
+        "to": "guided-repairs",
+        "support": "supported",
+        "relation": "causes",
+        "mechanism": "Volunteers help on the spot. The report logs help given at the sessions.",
+        "evidence": [
+          { "title": "Spring repair desk report, revision 2", "url": "https://example.org/lantern-desk/spring-report" }
+        ]
+      },
+      {
+        "from": "guided-repairs",
+        "to": "later-repairs",
+        "support": "not-assessed",
+        "mechanism": "Practising a repair might help residents repeat it. Nobody followed up.",
+        "assumptions": ["Residents can get the tools they need."]
+      }
+    ],
+    "uncertainty": "We don't know whether residents repair things on their own later."
+  }
+}
+```
+
+Save the JSON at a destination the person chooses, outside the skill folder. Give them the path. Keep Mermaid in Markdown, outside the JSON.
+
+## 3. Check and show the draft for approval
+
+If you have the tools, run this from the repository root. The checker is for repository checkouts with Node.js 22 or later and the record tool's dependencies. It isn't in the Claude Code plugin.
+
+```sh
+node tools/itfti-records/draft.mjs check FILE
+```
+
+Replace `FILE` with the draft path. The checker checks the JSON shape and the graph. On success it prints a fenced Mermaid block followed by the plain text list. A project-only draft prints a success message with no diagram.
+
+The checker reports wrapper and disallowed-field problems, plus the first record or graph error in each supplied part. Fix the reported problems and check again.
+
+Without the checker, check the fields, types and limits above by hand. Check that node IDs are unique and each link joins two existing, different nodes. For a theory, draw a fenced `mermaid` flowchart from those same nodes and links. Use simple diagram IDs, escape label text and keep HTML and click actions out. Label each arrow with its support in words. Mark condition links as conditions. Use a thick arrow for `supported` and an ordinary arrow for `partly-supported`. Use dotted lines for links with insufficient, conflicting or unassessed support.
+
+For example, the theory above can be shown like this:
+
+```mermaid
+flowchart LR
+  accTitle: How the repair desk could help residents
+  accDescr: The diagram shows where residents get help and what is still unknown. The list below explains each link.
+  n0["Hold repair drop-ins"] ==>|"supported"| n1["Residents get help with repairs"]
+  n1 -.->|"not assessed"| n2["Residents make later repairs on their own"]
+```
+
+- **Hold repair drop-ins → Residents get help with repairs. Supported.** Volunteers help on the spot. The spring report, revision 2, logs help given at the sessions.
+- **Residents get help with repairs → Residents make later repairs on their own. Not assessed.** Practising a repair might help residents repeat it. Nobody followed up. This assumes residents can get tools.
+
+Show the exact draft JSON for approval, including the update target if supplied. For a theory, show both the Mermaid diagram and the text list. In the list, name both ends of each link, its support and any condition, mechanism, assumptions or evidence. If the draft changes, show the revised version for approval.
+
+## Limits
+
+The checker leaves the file unchanged. It doesn't assess evidence or publish. The app can't import this file yet. Import comes in slice 4. Until then, hand off the JSON and, for a theory, the Mermaid diagram and text list.
