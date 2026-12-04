@@ -1,7 +1,7 @@
 {
-  "mappingRevision": "itf.library.mapping/3",
+  "mappingRevision": "itf.library.mapping/4",
   "indexPath": "references/library/README.md",
-  "indexRevision": 4,
+  "indexRevision": 5,
   "limitations": [
     "This is a small, deliberately selected seed collection, not comprehensive coverage, universal best practices or an independent impact assessment. Historical evaluations do not establish current programme operation; candidate patterns are ItF interpretations, not practitioner-validated findings.",
     "Food systems are not represented in this seed. The proposed WFP Purchase for Progress case was omitted because its programme/theory and evaluation texts could not be inspected within the bounded retrieval attempt; this is not a finding of ineffectiveness or absence of worthwhile food-system work.",
@@ -61,6 +61,17 @@
       "contentScope": "record_document",
       "anchor": null,
       "discoveryText": "Public health, sanitation, collective action. Reconstructed pathway; cluster-randomised trial with increased uptake, primary health null findings, qualified secondary gains and ethical concerns.",
+      "discoverySource": "references/library/README.md#seed-records"
+    },
+    {
+      "id": "C006",
+      "kind": "case",
+      "title": "OpenSSL after Heartbleed",
+      "recordRevision": 1,
+      "documentPath": "references/library/cases/openssl-after-heartbleed.md",
+      "contentScope": "record_document",
+      "anchor": null,
+      "discoveryText": "Open-source maintenance, digital infrastructure, security response and pooled sustainment funding. Funder-published support rationale; mixed-methods single-project study with activity/code/process changes, vulnerability-count caveats and no isolated funding effect. Historical 2014-2019 evidence window, not current status or proof of reduced user harm.",
       "discoverySource": "references/library/README.md#seed-records"
     },
     {
