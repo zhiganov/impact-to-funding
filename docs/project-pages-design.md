@@ -1,7 +1,7 @@
 # Project pages: design
 
-**Date:** 2026-12-04. **Status:** a design. Nothing is built or published. All
-examples are fictional.
+**Date:** 2026-12-04. **Status:** slice 1 is implemented. The records remain
+drafts. Later slices are designs. All examples are fictional.
 
 A project page is a public page for one project at app.itfti.org. It shows
 what the project is, who works on it, its reports and its theory of change, drawn as
@@ -182,7 +182,7 @@ signed in already will be asked to approve again. Say that on the consent page.
 
 ## Slices
 
-1. **Records:** lexicons, validator tests and fictional examples, plus the
+1. [x] **Records:** lexicons, validator tests and fictional examples, plus the
    Mermaid generator with tests for escaping, limits and missing nodes. In ItF.
 2. **Read-only page** in the app, with the text list and the diagram. Checked
    on desktop and phone with fictional records on a local PDS.
