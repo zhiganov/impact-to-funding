@@ -2,6 +2,13 @@
 
 Use this guide when someone wants a project page on [app.itfti.org](https://app.itfti.org). The result is a local JSON draft. If it includes a theory of change, also show it as a Mermaid diagram and a text list.
 
+## Choose the account and the kind of page
+
+- **A project the account runs:** Use `view: "stated"` for the project's own theory. Leave `project.unclaimed` out or set it to `false` for a new page.
+- **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for an outside reading. Check who will hold the record before preparing the draft. The public page names that account, says the project hasn't claimed the page or written the reading, and links to the holder on Bluesky for claim or removal requests.
+
+To add an inferred theory to an existing unclaimed page, use its `projectUri` in the signed-in account. A theory-only draft can leave out `project`. If an edit includes project fields, leaving out `unclaimed` keeps the current setting.
+
 ## 1. Establish the approved public content
 
 Read the project material the person supplies or has cleared for use. Agree what anyone may read before adding it to the draft. A published theory of change is public too. Leave out private notes, restricted evidence and private links. Keep report IDs, revisions, review basis and state faithful to the source.
@@ -19,7 +26,7 @@ Use a JSON object with only these top-level fields:
 | `format` | Required. Use exactly `"itf.project-draft/0.1-local"`. |
 | `project` | A project object with `name` and any of the optional fields below. |
 | `theoryOfChange` | A theory object with `view`, `title`, `nodes` and `links` and any of the optional fields below. |
-| `projectUri` | Optional. For an update, use the existing record's `at://` URI: `at://<DID or handle>/org.itfti.project/<TID>`. The key is the project record's 13-character TID. Leave this field out for a new project. |
+| `projectUri` | Optional. For an update, use the record's `at://<DID>/org.itfti.project/<TID>` URI in the signed-in account. The key is the project record's 13-character TID. The app also accepts a handle in place of the DID. Leave this field out for a new project. |
 
 Include at least one of `project` and `theoryOfChange` as a non-null JSON object. Omit any unused part. Leave out `$type`, `contributors`, `readings`, `movedTo`, `createdAt` and `updatedAt`. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
 
@@ -34,6 +41,7 @@ Text limits use UTF-8 bytes. Some also count graphemes, or characters as a reade
 | `areas` | Up to 8 strings. Each is up to 80 graphemes and 800 bytes. Areas of impact are tags that find similar profiles and projects: keep each short and reusable, such as `access to services`. The app stores them in lowercase. |
 | `links` | Up to 8 objects. Each needs `label` (string, up to 60 graphemes and 600 bytes) and `url` (a URI string). |
 | `status` | String up to 32 bytes. Use `active`, `paused` or `ended`. |
+| `unclaimed` | Boolean. Set to `true` if the account holding the record doesn't run the project. |
 | `reports` | Up to 10 report objects, as described below. |
 | `supportProfile` | Link to where the project says how people can support it: a page or an `itf-manifest.json` file. |
 
@@ -43,7 +51,7 @@ Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 by
 
 | Field | Value |
 |---|---|
-| `view` | Required string up to 32 bytes. Use `stated` for the project's account or `inferred` for an interpretation of the work. |
+| `view` | Required string up to 32 bytes. Use `stated` for the project's own theory. Use `inferred` for an outside reading on an unclaimed page. |
 | `title` | Required string. Up to 120 graphemes and 1,200 bytes. |
 | `period` | String describing the time covered. Up to 64 bytes. |
 | `nodes` | Required array of up to 40 node objects. |
@@ -70,14 +78,14 @@ A theory link may also have:
 - `assumptions`: up to 5 strings, each up to 200 graphemes and 2,000 bytes.
 - `evidence`: up to 5 objects. Each needs `title` (string, up to 120 graphemes and 1,200 bytes) and `url` (a URI string).
 
-### Fictional example
+### Fictional examples
 
-This example shows an update with both parts. The project, sources and record URI are fictional.
+The Lantern Repair Desk example shows an update to a project's own page. The project, sources and record URI are fictional. For a new unclaimed page, see the fictional [Alder Tool Library draft](https://github.com/zhiganov/impact-to-funding/blob/1c88db3202f09527b9d409387dd56bd79c4066e5/tools/itfti-records/examples/alder-tool-library-draft.json).
 
 ```json
 {
   "format": "itf.project-draft/0.1-local",
-  "projectUri": "at://lantern-desk.example.org/org.itfti.project/3lpfi6abcde23",
+  "projectUri": "at://did:web:lantern-desk.example.org/org.itfti.project/3lpfi6abcde23",
   "project": {
     "name": "Lantern Repair Desk",
     "summary": "Volunteers help residents fix small household items at a drop-in repair desk.",
@@ -170,21 +178,23 @@ flowchart LR
 
 Show the exact draft JSON for approval, including the update target if supplied. For a theory, show both the Mermaid diagram and the text list. In the list, name both ends of each link, its support and any condition, mechanism, assumptions or evidence. If the draft changes, show the revised version for approval.
 
-## Limits
-
-The checker leaves the file unchanged. It doesn't assess evidence or publish.
-
 ## Publish it
 
-Choose the first route that fits. The person approves every publish or removal themselves. Don't publish for them, and don't ask for their password.
+Choose the first route that fits. The person approves every publish or removal in their browser. Don't ask for their password.
 
 1. **Hosted MCP, if it's connected.** If your tools include `project_publish`, use it.
    - Call `project_list` first when updating, to find the project's `at://` URI for `projectUri`.
    - Call `project_publish` with the checked draft object. Show the person the returned account handle and preview: the project fields or the before-and-after changes, and the theory of change as a text list.
-   - Give them the `confirmUrl`. They open it, see the project and the diagram, and choose **Publish project**, **Cancel** or **Ask for changes**. The link expires after ten minutes.
-   - Call `project_publish_wait` with the `pendingId`. On `still_waiting`, call it again. On `changes_requested`, show their note, revise the draft, check it again and call `project_publish` again. On `approved`, give them the public link. On `partial`, the project saved but the theory of change didn't: the page offers a retry. On `cancelled` or `expired`, stop and ask what they want.
+   - Give them the `confirmUrl`. They open it, review the preview and any theory diagram, then approve, cancel or ask for changes. The link expires after ten minutes.
+   - Call `project_publish_wait` with the `pendingId`. On `still_waiting`, call it again. On `changes_requested`, show their note, revise the draft, check it again and call `project_publish` again. On `approved`, give them the public link. On `partial`, read the outcome and use the offered theory-only retry. On `cancelled` or `expired`, stop and ask what they want.
    - To remove a project or one theory-of-change version, use `project_unpublish` or `theory_unpublish` the same way.
    - If the confirmation page asks them to sign in again, that is the one-time approval for project records.
 2. **The app.** Hand the person the JSON file. They sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import it into a new project or the project it updates. The app shows a preview and publishes only after they approve it.
 
 Either way, each theory of change becomes a new version. Earlier versions stay listed on the project page.
+
+## Limits
+
+The checker leaves the file unchanged. A pass checks the draft's shape and graph. It doesn't check the account, assess evidence or approve publication.
+
+An older app or MCP may refuse an inferred draft even for an unclaimed project. If the route refuses it before creating a confirmation, check the account and the unclaimed flag. Use the other route if it supports unclaimed pages. Keep the draft if neither route accepts it.

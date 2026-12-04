@@ -121,7 +121,13 @@ tied to sources, the biggest contradiction or gap, and a useful interpretation o
 open question. A conversation may be enough. Keep saved working material outside
 the skill folder, and prepare versions for different audiences separately.
 
-If the person wants a public project page, the reconstruction can become a [local project draft](../references/project-draft-handoff.md).
+If the person wants a public project page, use the
+[project draft guide](../references/project-draft-handoff.md). Use `stated` on
+the project's own page only if the project adopts the reading as its own
+account. Record who adopted it and when. Keep it `inferred` on an unclaimed
+page held by an account outside the project. If the person doesn't want an
+unclaimed page, keep the reading private or share it with permission.
+A project-only draft can leave the theory out.
 
 The [Maple Desk walkthrough](../examples/theory-reconstruction.md) shows this
 approach with an entirely fictional set of documents.
