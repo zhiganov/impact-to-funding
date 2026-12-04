@@ -31,7 +31,7 @@ Text limits use UTF-8 bytes. Some also count graphemes, or characters as a reade
 |---|---|
 | `name` | Required string. Up to 120 graphemes and 1,200 bytes. |
 | `summary` | String. Up to 300 graphemes and 3,000 bytes. |
-| `areas` | Up to 8 strings. Each is up to 80 graphemes and 800 bytes. |
+| `areas` | Up to 8 strings. Each is up to 80 graphemes and 800 bytes. Areas of impact are tags that find similar profiles and projects: keep each short and reusable, such as `access to services`. The app stores them in lowercase. |
 | `links` | Up to 8 objects. Each needs `label` (string, up to 60 graphemes and 600 bytes) and `url` (a URI string). |
 | `status` | String up to 32 bytes. Use `active`, `paused` or `ended`. |
 | `reports` | Up to 10 report objects, as described below. |

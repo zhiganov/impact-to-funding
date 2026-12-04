@@ -62,7 +62,7 @@ Every field inside `changes` is optional, but at least one is required.
 | Field | Replacement value |
 |---|---|
 | `summary` | One string. |
-| `areas` | An array of strings. Use `[]` to clear all areas. |
+| `areas` | An array of strings. Use `[]` to clear all areas. Areas of impact are tags that find similar profiles and projects: keep each short and reusable, such as `access to services`. The app stores them in lowercase. |
 | `supportProfile` | An HTTPS URL string. Use `""` to clear it. |
 | `badge` | An HTTPS URL string. Use `""` to clear it. |
 | `reports` | An array of report objects. Use `[]` to clear all reports. |
