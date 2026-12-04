@@ -33,7 +33,8 @@ It isn't copied here, so the two can't drift.
 
 The repository's `npm test` runs structural and generator checks that need no
 packages. These cover references, record limits, Mermaid snapshots, escaping
-and graph integrity.
+and graph integrity. This folder's `npm test` also runs draft validation tests
+after `npm ci`.
 
 Full validation uses `@atproto/lexicon`:
 
@@ -89,6 +90,29 @@ When rendering, use a pinned Mermaid version with `securityLevel: 'strict'`.
 The checked Mermaid 12.4.1 configuration keeps the default label mode.
 Setting `htmlLabels: false` in that version displays escaped entity codes
 literally. Mermaid is not a dependency of this tool.
+
+## Check a local project draft
+
+The checker is for repository checkouts with this folder's dependencies
+installed. It checks a local draft without changing the file or publishing it:
+
+```sh
+node tools/itfti-records/draft.mjs check tools/itfti-records/examples/maple-desk-draft.json
+```
+
+Run that command from the repository root. A successful check prints a fenced
+Mermaid diagram followed by the text list. A project-only draft prints a
+success message. Problems go to standard error with exit code 1.
+It reports wrapper problems and the first record or graph error in each part.
+Fix those errors, then check again.
+
+The checker validates the wrapper and each supplied part. Temporary timestamps
+and a project reference fill record-managed fields in memory only. The graph
+checks reject missing endpoints, duplicate IDs and links to themselves.
+Validation does not approve the content for publication.
+
+The [project draft guide](../../references/project-draft-handoff.md) describes
+the full format and a route without the checker. App import comes in slice 4.
 
 ## Limits
 

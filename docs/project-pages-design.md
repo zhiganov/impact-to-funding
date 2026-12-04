@@ -1,7 +1,7 @@
 # Project pages: design
 
-**Date:** 2026-12-04. **Status:** slice 1 is implemented. The records remain
-drafts. Later slices are designs. All examples are fictional.
+**Date:** 2026-12-04. **Status:** slices 1 and 3 are implemented. The records
+remain drafts. All examples are fictional.
 
 A project page is a public page for one project at app.itfti.org. It shows
 what the project is, who works on it, its reports and its theory of change, drawn as
@@ -186,7 +186,7 @@ signed in already will be asked to approve again. Say that on the consent page.
    Mermaid generator with tests for escaping, limits and missing nodes. In ItF.
 2. **Read-only page** in the app, with the text list and the diagram. Checked
    on desktop and phone with fictional records on a local PDS.
-3. **ItF output:** the skill saves a theory of change as a record-shaped JSON
+3. [x] **ItF output:** the skill saves a theory of change as a record-shaped JSON
    file, checked against the lexicon, plus its Mermaid in Markdown.
 4. **Publishing** in the app: a form for the project record, and an import for
    the theory-of-change file (like the profile's JSON import), with preview,
