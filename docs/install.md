@@ -26,6 +26,7 @@ Each host's commands pin the newest source checked in that host: `22baeceae63d80
 
 - **2026-11-23, discovery only:** a one-line clone of v0.6.0 was found by Codex 0.171.0 and OpenCode 1.19.6, and `npx skills add` installed it correctly. No model ran. See the [record](checks/install-commands-2026-11-23.md).
 - **2026-11-26, v0.7.0, discovery only:** the same one-line clones and `npx skills add` were found by Codex 0.171.0 and OpenCode 1.19.6, each listing ItF once. The Claude Code plugin installed fresh and updated from 0.6.0 in Claude Code 2.1.331, with its library server connected. No model ran. See the [record](checks/install-commands-2026-11-23.md#v070-recheck-2026-11-26).
+- **2026-12-04, v0.8.0, discovery only:** one-line clones and `npx skills add …#v0.8.0` were found by Codex 0.174.0 and OpenCode 1.19.6, each listing ItF once. The Claude Code plugin installed fresh as 0.8.0 in Claude Code 2.1.336, with its library server connected. Updating from 0.7.0 wasn't tested. No model ran. See the [record](checks/install-commands-v0.8.0-2026-12-04.md).
 
 These checks cover those exact sources only. They didn't test a clean account, the interactive UI, IDEs or usefulness. Personal installs, manual copying, updates and removal below are documented but not checked. See the [check record](checks/installation-check-2026-11-04.md).
 

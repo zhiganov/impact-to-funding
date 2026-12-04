@@ -50,7 +50,7 @@ git clone --depth 1 --branch v0.8.0 https://github.com/zhiganov/impact-to-fundin
 
 For OpenCode use `.opencode/skills/impact-to-funding`. Then type `$impact-to-funding` in Codex or `@impact-to-funding` in OpenCode.
 
-**What's been checked:** v0.7.0 installed and updated as the Claude Code plugin with its library server connected. Codex 0.171.0 and OpenCode 1.19.6 discovered the same release. No model ran in those checks ([record](docs/checks/install-commands-2026-11-23.md)). See the [v0.8.0 notes](docs/releases/v0.8.0.md#evidence-and-limits) for the new tools' checks.
+**What's been checked:** v0.8.0 installed fresh as the Claude Code plugin with its library server connected. Codex 0.174.0 and OpenCode 1.19.6 discovered the same release. No model ran in those checks ([record](docs/checks/install-commands-v0.8.0-2026-12-04.md)). See the [v0.8.0 notes](docs/releases/v0.8.0.md#evidence-and-limits) for the new tools' checks.
 
 The [installation guide](docs/install.md) covers installing an exact checked commit, personal installs, updates, removal and troubleshooting. Conversation needs no signup or plugin. Your agent's model costs and privacy terms still apply.
 
