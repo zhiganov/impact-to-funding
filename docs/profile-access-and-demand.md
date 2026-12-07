@@ -48,15 +48,9 @@ This is a guided handoff, not an ItFtI-operated account service. The [ATProto ac
 
 ## Self-hosting without an ATProto account
 
-The existing route is a static page on the builder's own site. It uses files ItF already produces:
-
-- `itf-card.html` and `itf-card.css` from the [impact-card tool](../tools/impact-badge/README.md#add-it-to-a-website);
-- an approved public report and, when useful, `itf-manifest.json`;
-- optionally, files exported from a [portable-records packet](../tools/portable-records/README.md).
-
-The guide should show the plain-HTML route first and link the existing Astro instructions. It should explain how the owner corrects or removes the page and regenerates the card when the report changes.
-
-A portable packet retains its source restrictions. Publishing from it requires a deliberately curated public derivative. A self-hosted card also lacks the app profile's ATProto identity, shared record and compatible-app reads. State those limits once beside the choice.
+See [Publish an impact page on your own site](self-hosted-impact-page.md)
+for choosing what to share from an existing site and checking the link a
+reader gets. It includes an optional HTML card and a correction route.
 
 ## What to learn next
 
