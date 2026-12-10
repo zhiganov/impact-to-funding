@@ -23,7 +23,10 @@ or the numbered local-file steps.
 3. Without an eligible `updateId`, use `profile_publish` with the candidate and
    `expectedCid`. The person opens the returned link and confirms in their
    browser. First publication uses `profile_publish`; removal uses
-   `profile_unpublish` with the current CID. Both need browser confirmation.
+   `profile_unpublish` with the current CID. A connection that opted in to
+   publishing and removing text-only records gets an `approvalId` for removal
+   instead, confirmed in chat with `profile_confirm_removal`; otherwise both
+   need browser confirmation.
 4. Draft IDs and confirmation links expire after ten minutes. A stale or expired
    draft needs a fresh preparation, diff and approval. Read the public profile
    after a successful write; check an uncertain outcome before another attempt.

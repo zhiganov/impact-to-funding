@@ -197,8 +197,9 @@ the mode you agreed at sign-in.
 
 ### Browser confirmation — the default
 
-Choose **Allow with browser confirmation** at sign-in. Existing connections
-keep this mode unless you explicitly opt in to chat publishing.
+Leave **Allow this app to publish or remove text-only ItFtI records**
+unchecked at sign-in. Existing connections keep this mode unless you
+explicitly opt in to chat publishing.
 
 To publish through the browser:
 
@@ -213,8 +214,8 @@ To publish through the browser:
 5. Check the browser's result and ask the agent to read the public record back.
    A returned link alone is not a successful publication.
 
-Removal uses `profile_unpublish` with the current CID and the same browser
-confirmation boundary. Once the server verifies absence at the source, it
+Removal uses `profile_unpublish` with the current CID and, in this mode, the
+same browser confirmation. Once the server verifies absence at the source, it
 removes the index entry too. Deletions made through the browser app or another
 client reach the index through network updates and may take longer.
 Independent copies can remain.
@@ -223,11 +224,16 @@ uncertain write.
 
 The agent must never click the browser's confirmation on your behalf.
 
-### Chat approval — opt-in existing-profile updates
+### Chat approval — opt-in
 
-At sign-in, **Allow updates in this connection** gives that client authority
-to update your existing profile. Choose it only if you trust the client to show
-the account and exact changes and wait for your approval. The server checks the
+At sign-in, **Allow this app to publish or remove text-only ItFtI records**
+gives that client authority to publish, edit and remove your text-only records
+after you approve each exact change in chat: your profile, including its first
+publication, your projects and the text of their theories of change. New
+theory-of-change diagrams still need the browser. Choose it only if you trust
+the client to show the account and exact change and wait for your approval.
+Some clients run tools without asking unless you change their settings; keep
+this connection's write tools on "ask every time". The server checks the
 grant, prepared draft and record revision; it relies on the client for chat
 approval.
 
@@ -241,7 +247,11 @@ The ID belongs to the connection that prepared it and expires after ten
 minutes. If it expires or the source changes, prepare again and approve the
 fresh diff. A grant alone is not approval to publish a draft.
 
-First publication and removal still use browser confirmation. To stop chat
+Removal works the same way: `profile_unpublish` returns an `approvalId`, and
+after you approve the exact removal in chat the client calls
+`profile_confirm_removal`. Connections that opted in before 4 December 2026,
+with the earlier "updates only" grant, can only edit an existing profile; first
+publication and removal still go through the browser for them. To stop chat
 publishing without signing out, call `profile_revoke_publishing`. Reads, drafts
 and browser-confirmed updates remain available.
 
