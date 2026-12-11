@@ -32,18 +32,71 @@ const parts = {
   },
 };
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const MAX_FUNDING = 20;
+const fundingOmitted = ['project', 'createdAt', 'updatedAt'];
+const isHttps = (value) => {
+  try { return new URL(value).protocol === 'https:'; } catch { return false; }
+};
+
+// Each funding entry becomes its own org.itfti.funding record once the project
+// exists. The app and the MCP fill in the project and the dates.
+function checkFunding(entries, project, errors) {
+  if (!Array.isArray(entries) || !entries.length) {
+    errors.push('funding must be a list with at least one entry.');
+    return [];
+  }
+  if (entries.length > MAX_FUNDING) errors.push(`funding: include at most ${MAX_FUNDING} entries.`);
+  const allowed = new Set(Object.keys(schemas['org.itfti.funding'].defs.main.record.properties)
+    .filter((key) => !fundingOmitted.includes(key)));
+  const valid = [];
+  entries.slice(0, MAX_FUNDING).forEach((entry, index) => {
+    const label = `funding ${index + 1}`;
+    if (!isObject(entry)) {
+      errors.push(`${label} must be a JSON object.`);
+      return;
+    }
+    const before = errors.length;
+    for (const key of Object.keys(entry)) {
+      if (!allowed.has(key)) errors.push(`${label}: field ${JSON.stringify(key)} is not allowed in a draft.`);
+    }
+    try {
+      lexicons.assertValidRecord('org.itfti.funding', {
+        ...entry, $type: 'org.itfti.funding', project: placeholderProject.uri, createdAt: placeholderDate,
+      });
+    } catch (error) {
+      errors.push(`${label}: ${error.message}`);
+      return;
+    }
+    for (const [name, value] of [['funder.website', entry.funder.website], ['funder.funderFile', entry.funder.funderFile], ['evidence', entry.evidence]]) {
+      if (value !== undefined && !isHttps(value)) errors.push(`${label}: ${name} must be an https link.`);
+    }
+    if (entry.amount && !/^[A-Z]{3}$/.test(entry.amount.currency)) errors.push(`${label}: write the currency as a three-letter code, such as GBP.`);
+    if (project?.unclaimed === true && !entry.evidence) {
+      errors.push(`${label}: the project is unclaimed, so this entry needs an evidence link.`);
+    }
+    if (errors.length === before) valid.push(entry);
+  });
+  return valid;
+}
+
+function fundingLine(entry) {
+  const details = [entry.programme, entry.year, entry.kind?.replaceAll('-', ' '),
+    entry.amount && `${entry.amount.value.toLocaleString('en')} ${entry.amount.currency}`].filter((part) => part !== undefined && part !== '');
+  return `- ${[entry.funder.name, ...details].join(' · ')} (${entry.outcome})${entry.evidence ? `. Evidence: ${entry.evidence}` : ''}`;
+}
 
 export function checkDraft(draft) {
   const errors = [];
   if (!isObject(draft)) return { errors: ['The draft must be a JSON object.'], output: '' };
-  const wrapperFields = new Set(['format', 'project', 'theoryOfChange', 'projectUri']);
+  const wrapperFields = new Set(['format', 'project', 'theoryOfChange', 'funding', 'projectUri']);
   for (const key of Object.keys(draft)) {
     if (!wrapperFields.has(key)) errors.push(`Unknown draft field ${JSON.stringify(key)}.`);
   }
   if (draft.format !== format) errors.push(`format must be "${format}".`);
-  if (!Object.hasOwn(draft, 'project') && !Object.hasOwn(draft, 'theoryOfChange')) {
-    errors.push('Include project, theoryOfChange, or both.');
+  if (!['project', 'theoryOfChange', 'funding'].some((name) => Object.hasOwn(draft, name))) {
+    errors.push('Include project, theoryOfChange, funding, or more than one of them.');
   }
+  const funding = Object.hasOwn(draft, 'funding') ? checkFunding(draft.funding, isObject(draft.project) ? draft.project : null, errors) : [];
   if (Object.hasOwn(draft, 'projectUri')) {
     if (typeof draft.projectUri !== 'string'
       // Project keys use the reference TID syntax: https://atproto.com/specs/tid.
@@ -85,7 +138,9 @@ export function checkDraft(draft) {
   const output = theory
     ? `\`\`\`mermaid\n${tocToMermaid(theory)}\`\`\`\n\n${tocToText(theory)}\n`
     : 'Project draft is valid. No theory of change was supplied.\n';
-  return { errors, output };
+  const fundingOutput = funding.length
+    ? `\nFunding, each published as its own record after the project:\n${funding.map(fundingLine).join('\n')}\n` : '';
+  return { errors, output: output + fundingOutput };
 }
 
 function main(args) {

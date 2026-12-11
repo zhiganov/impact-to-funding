@@ -28,9 +28,10 @@ Use a JSON object with only these top-level fields:
 | `format` | Required. Use exactly `"itf.project-draft/0.1-local"`. |
 | `project` | A project object with `name` and any of the optional fields below. |
 | `theoryOfChange` | A theory object with `view`, `title`, `nodes` and `links` and any of the optional fields below. |
+| `funding` | Optional list of up to 20 funding entries, as described below. Each becomes its own public record after the project is published. |
 | `projectUri` | Optional. For an update, use the record's `at://<DID>/org.itfti.project/<TID>` URI in the signed-in account. The key is the project record's 13-character TID. The app also accepts a handle in place of the DID. Leave this field out for a new project. |
 
-Include at least one of `project` and `theoryOfChange` as a non-null JSON object. Omit any unused part. Leave out `$type`, `contributors`, `readings`, `movedTo`, `createdAt` and `updatedAt`. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
+Include at least one of `project`, `theoryOfChange` and `funding`. Omit any unused part. Leave out `$type`, `contributors`, `readings`, `movedTo`, `createdAt` and `updatedAt`. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
 
 ### Project fields
 
@@ -151,6 +152,22 @@ The Lantern Repair Desk example shows an update to a project's own page. The pro
 
 Save the JSON at a destination the person chooses, outside the skill folder. Give them the path. Keep Mermaid in Markdown, outside the JSON.
 
+### Funding entries
+
+Use `funding` for money or support the project received or applied for, as the project states it. It is the project's own statement: the funder hasn't confirmed it. Each entry is published as its own public record, so leave out anything the person wants to keep private, such as a rejected application.
+
+| Field | Value |
+|---|---|
+| `funder` | Required object with `name` (up to 120 graphemes and 1,200 bytes) and `website` (an https link to the funder's own site). Optional: `orgId` (an organisation ID from published grants data, such as 360Giving, up to 64 bytes) and `funderFile` (an https link to the funder's published funder file). |
+| `outcome` | Required string. Use `awarded`, `pending`, `rejected` or `withdrawn`. Only awarded entries appear on funder pages. |
+| `programme` | String. The programme or call, up to 120 graphemes and 1,200 bytes. |
+| `year` | Integer. The year of the decision, or of the application if there is no decision yet. |
+| `kind` | String. Use `grant`, `in-kind`, `prize` or `contract`. |
+| `amount` | Object with `value` (a whole number) and `currency` (a three-letter code, such as `GBP`). Leave it out if the person would rather not say. |
+| `evidence` | An https link to public evidence: the funder's announcement or a grants database entry. Required when the project is unclaimed. |
+
+Leave out `project`, `createdAt` and `updatedAt`: the app or MCP fills them in. Entries with the same funder website belong to the same funder page.
+
 ## 3. Check and show the draft for approval
 
 If you have the tools, run this from the repository root. The checker is for repository checkouts with Node.js 22 or later and the record tool's dependencies. It isn't in the Claude Code plugin.
@@ -159,7 +176,7 @@ If you have the tools, run this from the repository root. The checker is for rep
 node tools/itfti-records/draft.mjs check FILE
 ```
 
-Replace `FILE` with the draft path. The checker checks the JSON shape and the graph. On success it prints a fenced Mermaid block followed by the plain text list. A project-only draft prints a success message with no diagram.
+Replace `FILE` with the draft path. The checker checks the JSON shape and the graph. On success it prints a fenced Mermaid block followed by the plain text list. A project-only draft prints a success message with no diagram. Funding entries are listed after that, one line each.
 
 The checker reports wrapper and disallowed-field problems, plus the first record or graph error in each supplied part. Fix the reported problems and check again.
 
@@ -182,16 +199,18 @@ Show the exact draft JSON for approval, including the update target if supplied.
 
 ## Publish it
 
-Choose the first route that fits. The person approves every publish or removal in their browser. Don't ask for their password.
+Choose the first route that fits. The person approves every publish or removal, in their browser or, where they allowed it at sign-in, in chat. Don't ask for their password.
 
 1. **Hosted MCP, if it's connected.** If your tools include `project_publish`, use it.
    - Call `project_list` first when updating, to find the project's `at://` URI for `projectUri`.
    - Call `project_publish` with the checked draft object. Show the person the returned account handle and preview: the project fields or the before-and-after changes, and the theory of change as a text list.
    - Give them the `confirmUrl`. They open it, review the preview and any theory diagram, then approve, cancel or ask for changes. The link expires after ten minutes.
+   - If the tool returns an `approvalId` instead, the change is text only and the person allowed chat approval at sign-in. Show them the account and the exact preview, wait for their explicit approval in chat, then call `project_confirm` with the `approvalId`.
    - Call `project_publish_wait` with the `pendingId`. On `still_waiting`, call it again. On `changes_requested`, show their note, revise the draft, check it again and call `project_publish` again. On `approved`, give them the public link. On `partial`, read the outcome and use the offered theory-only retry. On `cancelled` or `expired`, stop and ask what they want.
    - To remove a project or one theory-of-change version, use `project_unpublish` or `theory_unpublish` the same way.
-   - If the confirmation page asks them to sign in again, that is the one-time approval for project records.
-2. **The app.** Hand the person the JSON file. They sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import it into a new project or the project it updates. The app shows a preview and publishes only after they approve it.
+   - A draft's `funding` entries are shown in the preview and written after the project. To add, edit or remove funding on a published project, use `funding_list`, `funding_publish` and `funding_unpublish` the same way. Each preview shows the entry as the project page will show it.
+   - If the confirmation page asks them to sign in again, that is the one-time approval for project records, or for funding records the first time they publish funding.
+2. **The app.** Hand the person the JSON file. They sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import it into a new project or the project it updates. The app shows a preview and publishes only after they approve it. Imported funding entries wait until the project is published, then each is reviewed and published on its own under **Funding**.
 
 Either way, each theory of change becomes a new version. Earlier versions stay listed on the project page.
 
