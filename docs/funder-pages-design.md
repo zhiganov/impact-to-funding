@@ -1,6 +1,6 @@
 # Funder pages and funding records: design
 
-**Date:** 2026-12-11. **Status:** design only. Covers #211 (funder pages
+**Date:** 2026-12-11. **Status:** slice 1 (the record) is drafted in `tools/itfti-records`; the rest is design only. Covers #211 (funder pages
 linked to the projects they supported) and the record shape for #199 (a
 project's history of grant applications). All examples are fictional.
 

@@ -264,5 +264,7 @@
       "status": "ongoing",
       "createdAt": "2026-12-03T10:00:00Z"
     }
-  }
+  },
+  {"note": "Tidepool Notes' fictional grant from the Riverside Trust, with every optional field", "record": {"$type": "org.itfti.funding", "project": "at://did:plc:example/org.itfti.project/3kexample", "funder": {"name": "Riverside Trust", "website": "https://riverside-trust.example", "orgId": "GB-CHC-0000000", "funderFile": "https://riverside-trust.example/itf-manifest.json"}, "outcome": "awarded", "createdAt": "2026-01-15T10:00:00.000Z", "programme": "Open Tools Fund", "year": 2025, "kind": "grant", "amount": {"value": 12000, "currency": "GBP"}, "evidence": "https://riverside-trust.example/grants/tidepool-notes"}},
+  {"note": "A rejected application with only the required fields", "record": {"$type": "org.itfti.funding", "project": "at://did:plc:example/org.itfti.project/3kexample", "funder": {"name": "Riverside Trust", "website": "https://riverside-trust.example"}, "outcome": "rejected", "createdAt": "2026-01-15T10:00:00.000Z"}}
 ]

@@ -2,7 +2,8 @@
 
 Draft lexicons for projects and guilds with several contributors, from the
 [record design](../../docs/projects-and-guilds-records.md),
-[project-page design](../../docs/project-pages-design.md) and strategy issue
+[project-page design](../../docs/project-pages-design.md),
+[funder-pages design](../../docs/funder-pages-design.md) and strategy issue
 [#177](https://github.com/zhiganov/impact-to-funding/issues/177). These drafts
 use the chosen `org.itfti` namespace. Nothing here is published.
 
@@ -17,6 +18,7 @@ use the chosen `org.itfti` namespace. Nothing here is published.
 | `org.itfti.decision` | record | A decision on an exact version, under the group's own rule. |
 | `org.itfti.concern` | record | An objection to a decision, kept when withdrawn. |
 | `org.itfti.supports` | record | A guild's statement that it supports a project. |
+| `org.itfti.funding` | record | One funding application or award for a project, written by the account that holds the project. |
 | `org.itfti.defs` | definitions | Shared shapes: exact-version references, project references, scopes and report links. |
 
 The local copy of
@@ -58,7 +60,13 @@ required, 41 nodes, a long node label, an invalid node ID, and a missing
 `kind`, `role`, `text` or
 `validUntil`; nine areas; the provenance "verified"; the state "stale"; a
 handle where a DID is required; "next week" as a date; a decision reference
-without a CID; and text over its limit in accented characters. The
+without a CID; and text over its limit in accented characters.
+
+Funding examples: a fictional grant with every optional field, and a
+rejected application with only the required ones. Rejected funding records
+include a missing outcome, a funder without a website, a web link where the
+project's `at://` URI belongs, an amount or year written as text, and a
+currency written as a word. The
 `at:space/` record addresses in the examples pass the standard `at-uri` format.
 
 ## Generate a diagram
