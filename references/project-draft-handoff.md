@@ -210,9 +210,10 @@ Choose the first route that fits. The person approves every publish or removal, 
    - To remove a project or one theory-of-change version, use `project_unpublish` or `theory_unpublish` the same way.
    - A draft's `funding` entries are shown in the preview and written after the project. To add, edit or remove funding on a published project, use `funding_list`, `funding_publish` and `funding_unpublish` the same way. Each preview shows the entry as the project page will show it.
    - If the confirmation page asks them to sign in again, that is the one-time approval for project records, or for funding records the first time they publish funding.
-2. **The app.** Hand the person the JSON file. They sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import it into a new project or the project it updates. The app shows a preview and publishes only after they approve it. Imported funding entries wait until the project is published, then each is reviewed and published on its own under **Funding**.
+2. **Offer to connect the hosted MCP, if it isn't connected.** Explain it and add it only if they agree, as in step 2 of the [profile update guide](profile-draft-handoff.md#choose-the-route). In Claude Code, that's the optional `itf-profile` plugin.
+3. **The app.** Hand the person the JSON file. They sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import it into a new project or the project it updates. The app shows a preview and publishes only after they approve it. Imported funding entries wait until the project is published, then each is reviewed and published on its own under **Funding**.
 
-Either way, each theory of change becomes a new version. Earlier versions stay listed on the project page.
+Whichever route publishes it, each theory of change becomes a new version. Earlier versions stay listed on the project page.
 
 ## Limits
 
