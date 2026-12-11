@@ -12,7 +12,7 @@ questions, findings, exact sources, search limits and remaining uncertainty.
 Changing the audience should change permitted presentation, not strengthen the
 underlying claim or create a second editable evidence base.
 
-REA's [small evidence trial](lessons-from-rea.md#bounded-synthetic-evidence-trial)
+REA's [small evidence trial](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/2026-11-15-lessons-from-rea.md#bounded-synthetic-evidence-trial)
 showed source/view identity and a lossless saved-record round trip. It did not
 establish that ItF needs the same registry or that a later agent will use a
 worksheet correctly.

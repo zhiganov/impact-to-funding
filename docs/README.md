@@ -5,7 +5,7 @@ Guides, design notes and check records for Impact to Funding (ItF). Most of thes
 ## Reports and check records
 
 - [Reports](reports/README.md): shareable analyses of real projects, starting with the [OpenHaven reconstruction](reports/openhaven-theory-of-change-review-2026-11-16.md).
-- **Research:** dated research notes moved to ItFtI's private repository on 2026-12-11. Links to them from these docs need access to it.
+- **Research and strategy:** dated research notes, the audience and positioning note and the profile access and demand note moved to ItFtI's private repository on 2026-12-11. Links to them from these docs need access to it.
 - [Check records](checks/README.md): source reviews, local tests and host observations, with their original dates, revisions and limits.
 
 Guides, contracts and design notes stay in this folder. Fictional cases stay in
@@ -18,12 +18,12 @@ Guides, contracts and design notes stay in this folder. Fictional cases stay in
 - [Version and provenance](skill-version-provenance.md): how released versions, channels and pins are recorded. The [local inspector](../tools/skill-package/README.md) reads them.
 - [Managed updates](managed-skill-updates.md): a command-line tool to install, check, update, adopt, roll back and recover copies of the skill.
 - [Update notices](update-notices.md): optional notices inside the skill. Each copy needs its own consent.
-- [Lessons from REA](lessons-from-rea.md): what ItF could learn from another skill-and-MCP project about setup, plugins, evidence reporting, maintenance and releases. The Claude Code plugin and `itf setup` came from it.
-- [Lessons from impeccable](lessons-from-impeccable.md): how a design skill that ships to about 20 agents releases, and what ItF could adopt.
+- [Lessons from REA](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/2026-11-15-lessons-from-rea.md): what ItF could learn from another skill-and-MCP project about setup, plugins, evidence reporting, maintenance and releases. The Claude Code plugin and `itf setup` came from it.
+- [Lessons from impeccable](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/2026-11-26-lessons-from-impeccable.md): how a design skill that ships to about 20 agents releases, and what ItF could adopt.
 
 ## Who ItF is for and how it behaves
 
-- [Audience and positioning](audience-and-positioning.md): six value propositions, led by honest claims. Builders who work with AI agents are the first audience. Others are welcome. Losing a job or struggling to get hired is one reason people come, not a requirement.
+- [Audience and positioning](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/strategy/2026-11-06-audience-and-positioning.md): six value propositions, led by honest claims. Builders who work with AI agents are the first audience. Others are welcome. Losing a job or struggling to get hired is one reason people come, not a requirement.
 - [Responsible assistance](../references/responsible-assistance.md): the skill's conduct rules. It doesn't blacklist sectors, screen people or rank causes. See the [nine fictional cases](../examples/responsible-assistance.md).
 - [Task playbooks](task-playbooks-design.md): maps common jobs to guidance. The first playbook is [ask for support](../playbooks/ask-for-support.md), originally called the support brief.
 - [Theory reconstruction playbook](../playbooks/reconstruct-theory-of-change.md): infer pathways from existing work and compare intention with practice. The [fictional walkthrough](../examples/theory-reconstruction.md) shows expected treatment; host/model behaviour remains unverified.
@@ -32,14 +32,13 @@ Guides, contracts and design notes stay in this folder. Fictional cases stay in
 - [Individual theories and shared projects](individual-project-contributions.md): how a person's own theory of change connects to shared projects through bounded contributions. The [contribution reference](../references/contributions.md) is the working guidance. Tracked in [#22](https://github.com/zhiganov/impact-to-funding/issues/22) and [#16](https://github.com/zhiganov/impact-to-funding/issues/16).
 - [Organisation contribution playbook](../playbooks/organisation-contributions.md): source guidance for builders without projects, supplied organisation needs and compatible read-only discovery, with [fictional cases](../examples/organisation-contributions.md). The [design](organisation-contributions-design.md) records the broader path. No live catalogue or placement is supplied.
 - [Mentor pool scoping](mentor-pool-scoping.md): whether ItF should keep a pool of willing mentors. It recommends no pool yet: help people find mentors and communities themselves, including people they don't know.
-- [Profile access and demand](profile-access-and-demand.md): current public-profile evidence, a guided account-creation slice and the existing self-hosting route. Directory/search and an ItFtI-hosted static fallback stay deferred.
+- [Profile access and demand](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/strategy/2026-11-26-profile-access-and-demand.md): current public-profile evidence, a guided account-creation slice and the existing self-hosting route. Directory/search and an ItFtI-hosted static fallback stay deferred.
 - [Publish an impact page on your own site](self-hosted-impact-page.md): get one useful public link from an existing page, report or short update. Includes an optional HTML card.
 - [Profile update guide](../references/profile-draft-handoff.md): prepare an approved change through the hosted MCP or a local JSON file. Covers browser confirmation, opt-in chat approval and public read-back.
 - [ItF records for community dashboards](itf-records-sketch.md): a validated sketch of profile, contribution and need records for #102. The profile is live as `org.itfti.profile`; contribution and need records remain sketches.
 - [Projects and guilds on ATProto](projects-and-guilds-records.md): one set of record types for projects and guilds with several contributors, working in public repos, a member space on an ordinary PDS, or an Atmosphere group. Design only.
 - [Project pages](project-pages-design.md): a public page per project at app.itfti.org, held in a person's account first, with its theory of change stored as data and drawn with Mermaid. Design only.
 - [Platform handoff](platform-handoff.md): how ItF and a community platform hand off reports, records and funding links, collected from [#29](https://github.com/zhiganov/impact-to-funding/issues/29)'s answers. Design only.
-- [Community Admin issue draft](community-admin-consent-issue.md): asks Community Admin to keep withdrawn objections on record and to say who may propose, for #102. Filed as Citizen-Infra/community-admin#175 (private).
 - [Builder check-ins](builder-check-in-assessment.md): a short, private six-question check-in with an optional request for one peer's feedback. Recommended as documentation only.
 - [User feedback guide](user-feedback.md) and [initial-user learning plan](user-learning-plan.md): earlier plans for manual-use feedback. No feedback is being collected through them now.
 
@@ -66,7 +65,7 @@ Guides, contracts and design notes stay in this folder. Fictional cases stay in
 - [Sponsorship export reporting](github-sponsors-export-reporting.md): private offline period review of supplied CSV transactions, with overlap, source and missing-fact notes. See the [check record](checks/github-sponsors-export-checks.md).
 - [Impact badge contract](impact-badge-contract.md) and [tool](../tools/impact-badge/README.md): a repo badge and card that link to an approved public report and state its evidence basis.
 - [Optional writing tools](optional-writing-tools.md): the readability check and Pangram, an online AI-text detector you can use from your agent through MCP.
-- [Hey Nabu assessment](hey-nabu-assessment.md): whether to use Hey Nabu, an invitation-only research connector, for funder research. Recommended as an optional secondary source.
+- [Hey Nabu assessment](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/2026-11-21-hey-nabu-assessment.md): whether to use Hey Nabu, an invitation-only research connector, for funder research. Recommended as an optional secondary source.
 - [Standard.site publishing](standard-site-publishing.md): how approved public reports could use existing Standard.site metadata and tools.
 - [AI Registry and Skills CLI](ai-registry-distribution.md): compares registry listings with direct Git distribution.
 

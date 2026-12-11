@@ -20,7 +20,7 @@ to the systems/complexity method proposed as a separate scope.
 
 Help people recognise possibilities for contributing, examine their local fit
 and learn from others without copying projects or treating persuasive stories as
-proof of impact. Serve the [agreed purpose](audience-and-positioning.md), not a
+proof of impact. Serve the [agreed purpose](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/strategy/2026-11-06-audience-and-positioning.md), not a
 mandatory method or assessment funnel.
 
 Combine **experience-grounded patterns** with **framework-informed questions**.

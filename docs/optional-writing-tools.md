@@ -32,7 +32,7 @@ There's also a [REST API and Python SDK](https://docs.pangram.com/) that use an 
 
 ## Hey Nabu (online, invitation only)
 
-[Hey Nabu](https://heynabu.ai/) serves researched experts on making change, including how funders decide and move money. Your agent can ask it which funders pay for a kind of work, and how. It's an early alpha, open by invitation, with a waitlist. Our [assessment](hey-nabu-assessment.md) covers what it held for one funding question, and what it lacked.
+[Hey Nabu](https://heynabu.ai/) serves researched experts on making change, including how funders decide and move money. Your agent can ask it which funders pay for a kind of work, and how. It's an early alpha, open by invitation, with a waitlist. Our [assessment](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/2026-11-21-hey-nabu-assessment.md) covers what it held for one funding question, and what it lacked.
 
 **Use it from your agent.** Hey Nabu runs an MCP server at `https://heynabu.ai/api/mcp`. Add that URL to your host's MCP settings, then sign in with the emailed link when asked. In Claude Code:
 

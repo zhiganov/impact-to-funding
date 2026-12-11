@@ -17,7 +17,7 @@ Both serve files from the same source revision as the library snapshot.
 - **One connector.** People in chat apps add one URL, not two. That matters most for people who don't use a terminal (#143).
 - **One version.** Guidance and library come from the same snapshot, so they can't drift apart.
 - **A precedent.** FtI added a second tool family to its own server for organisation needs, and kept its funding tools unchanged.
-- **Tools work widest.** Chat apps support MCP tools more widely than prompts or resources. Hey Nabu serves its guidance the same way, with a `read_guide` tool ([assessment](hey-nabu-assessment.md)).
+- **Tools work widest.** Chat apps support MCP tools more widely than prompts or resources. Hey Nabu serves its guidance the same way, with a `read_guide` tool ([assessment](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/2026-11-21-hey-nabu-assessment.md)).
 
 ## Options not chosen
 

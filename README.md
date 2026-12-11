@@ -136,7 +136,7 @@ This table describes the current source. Older installed versions may not have e
 
 ItF is meant for working with others, not only alone. Belonging, mutual help and shared learning matter in their own right, not only as steps towards funding.
 
-- **Profiles (live):** publish an impact profile at [app.itfti.org](https://app.itfti.org). It's stored in your own ATProto account. Real-account publishing, editing, unpublishing and republishing are verified ([itfti-website#22](https://github.com/zhiganov/itfti-website/issues/22)). See [profile access and demand](docs/profile-access-and-demand.md) for the early adoption evidence and account options. The skill can [prepare a JSON draft](references/profile-draft-handoff.md) for review in the app. With the [hosted profile MCP](docs/hosted-profile-mcp.md), you review each exact change in your browser or, for updates through an opted-in connection, in chat.
+- **Profiles (live):** publish an impact profile at [app.itfti.org](https://app.itfti.org). It's stored in your own ATProto account. Real-account publishing, editing, unpublishing and republishing are verified ([itfti-website#22](https://github.com/zhiganov/itfti-website/issues/22)). See [profile access and demand](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/strategy/2026-11-26-profile-access-and-demand.md) for the early adoption evidence and account options. The skill can [prepare a JSON draft](references/profile-draft-handoff.md) for review in the app. With the [hosted profile MCP](docs/hosted-profile-mcp.md), you review each exact change in your browser or, for updates through an opted-in connection, in chat.
 - **Mentors (live, in conversation):** ItF helps you find people, communities and mentoring programmes that could help, including people you don't know yet, and draft a short first message you send yourself. There's no shared mentor pool.
 - **Guilds (planned):** voluntary groups that see each other's work and needs in their community's dashboard. See the [guild concept](docs/guilds-itfti-atproto.md) and the [workflow](docs/guild-workflow-assessment.md) and [curation](docs/guild-curation-assessment.md) assessments.
 - **Matchmaking (planned):** organisations can publish needs in FtI's [needs format](https://itfti.org/fti/needs). Matching builders to them isn't built.
@@ -157,7 +157,7 @@ Original written content is [CC BY-SA 4.0](LICENSE-CONTENT.md): you can reuse it
 
 ## More documentation
 
-- [Install, update and remove](docs/install.md), [usage](docs/usage.md) and [audience](docs/audience-and-positioning.md): how to install, how to start and who ItF is for.
+- [Install, update and remove](docs/install.md), [usage](docs/usage.md) and [audience](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/strategy/2026-11-06-audience-and-positioning.md): how to install, how to start and who ItF is for.
 - [Skill instructions](SKILL.md), [claims](references/claims.md) and [contributions](references/contributions.md): the core workflow.
 - [Docs index](docs/README.md): practice guides, contracts, examples and designs, each with its own status.
 - [Reports](docs/reports/README.md): shareable project analyses, including the OpenHaven theory-of-change reconstruction.
