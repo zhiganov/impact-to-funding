@@ -59,7 +59,7 @@ test('hosted profile guidance distinguishes publishing permission from draft app
   assert.match(reference, /First publication uses `profile_publish`; removal uses `profile_unpublish` with the current CID/);
   assert.match(reference, /It relies on the client to show the diff/);
   assert.match(privacy, /With chat approval enabled, the client is responsible/);
-  assert.match(guide, /First publication and removal still use browser confirmation/);
+  assert.match(guide, /Browser confirmation is the default; chat publishing needs an explicit opt-in/);
   assert.match(guide, /held in server memory and are lost on restart/);
   assert.doesNotMatch(guide, /The server has six tools/);
 });
