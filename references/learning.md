@@ -47,7 +47,7 @@ Infrastructure, maintenance, tools for others, coordination and research often m
 - **Say plainly what can't be measured, and why.** Don't fill the gap with an invented figure, or one borrowed from another project.
 - **In a funding case, ask for upkeep in its own right,** rather than presenting it as a new project.
 
-Hard to measure doesn't mean unimportant, and it doesn't excuse a claim from evidence. The [maintenance and coordination research](https://github.com/zhiganov/impact-to-funding/blob/main/docs/research/2026-11-21-maintenance-and-coordination-funding.md) lists funders that pay for upkeep.
+Hard to measure doesn't mean unimportant, and it doesn't excuse a claim from evidence. The [maintenance and coordination research](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/2026-11-21-maintenance-and-coordination-funding.md) lists funders that pay for upkeep.
 
 ## Take stock with a short check-in
 

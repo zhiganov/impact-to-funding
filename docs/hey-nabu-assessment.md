@@ -35,7 +35,7 @@ One question, asked through the connector on 2026-11-21 (server version 0.17.0):
 - **Some summaries:** many story results had no summary, only a title and link.
 - **Reliability:** two of the first five searches failed with a server error. Simpler wording worked. No later search failed.
 
-The full findings are in [Who pays for maintenance and coordination](research/2026-11-21-maintenance-and-coordination-funding.md). Two later questions are in the [research notes](research/README.md).
+The full findings are in [Who pays for maintenance and coordination](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/2026-11-21-maintenance-and-coordination-funding.md). Two later questions are in the [research notes](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/research/itf-research-index.md).
 
 ## Each tool, tried on 2026-11-21
 
