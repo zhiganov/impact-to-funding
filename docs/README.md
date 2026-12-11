@@ -4,8 +4,7 @@ Guides, design notes and check records for Impact to Funding (ItF). Most of thes
 
 ## Reports and check records
 
-- [Reports](reports/README.md): shareable analyses of real projects, starting with the [OpenHaven reconstruction](reports/openhaven-theory-of-change-review-2026-11-16.md).
-- **Research and strategy:** dated research notes, the audience and positioning note and the profile access and demand note moved to ItFtI's private repository on 2026-12-11. Links to them from these docs need access to it.
+- **Research and strategy:** dated research notes, the OpenHaven theory-of-change report, the audience and positioning note and the profile access and demand note moved to ItFtI's private repository on 2026-12-11. Links to them from these docs need access to it.
 - [Check records](checks/README.md): source reviews, local tests and host observations, with their original dates, revisions and limits.
 
 Guides, contracts and design notes stay in this folder. Fictional cases stay in
