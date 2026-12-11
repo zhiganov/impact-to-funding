@@ -72,6 +72,10 @@ project in the editor, prefilled:
     the new project lists it under `readings` (an exact version, by URI and
     CID).
   - **Leave it out.**
+
+  Only an outside reading (`inferred`) can be listed as a reading, because
+  readings are other people's views of the project. A theory the old page
+  stated as the project's own can be adopted or left out.
 - **Funding entries** as staged drafts under Funding, each reviewed and
   published on its own, as in the editor today.
 
