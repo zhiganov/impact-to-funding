@@ -1,9 +1,9 @@
 # ItF project and guild record lexicons
 
 Draft lexicons for projects and guilds with several contributors, from the
-[record design](../../docs/projects-and-guilds-records.md),
-[project-page design](../../docs/project-pages-design.md),
-[funder-pages design](../../docs/funder-pages-design.md) and strategy issue
+[record design](https://github.com/zhiganov/itfti-website/blob/main/docs/design/projects-and-guilds-records.md),
+[project-page design](https://github.com/zhiganov/itfti-website/blob/main/docs/design/project-pages-design.md),
+[funder-pages design](https://github.com/zhiganov/itfti-website/blob/main/docs/design/funder-pages-design.md) and strategy issue
 [#177](https://github.com/zhiganov/impact-to-funding/issues/177). These drafts
 use the chosen `org.itfti` namespace. Nothing here is published.
 
@@ -140,7 +140,7 @@ holder doesn't run the project either. The
 checker doesn't check the offer itself: the app and the MCP check that the
 offered record names the signed-in account. `offeredTo` and `movedTo` are never
 in a draft: the holder writes them with their own approval. See the
-[handover design](../../docs/project-handover-design.md).
+[handover design](https://github.com/zhiganov/itfti-website/blob/main/docs/design/project-handover-design.md).
 
 The [project draft guide](../../references/project-draft-handoff.md) describes
 the full format and a route without the checker. App import comes in slice 4.

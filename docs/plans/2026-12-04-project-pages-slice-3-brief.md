@@ -1,7 +1,7 @@
 # Brief: project pages, slice 3 (ItF writes a project draft)
 
 **For:** an agent working in this repository. **Design:**
-[Project pages](../project-pages-design.md). Slice 1 merged as #193
+[Project pages](https://github.com/zhiganov/itfti-website/blob/main/docs/design/project-pages-design.md). Slice 1 merged as #193
 (`c8cee8f`): the record lexicons and `tools/itfti-records/toc-mermaid.mjs`.
 
 ## Goal

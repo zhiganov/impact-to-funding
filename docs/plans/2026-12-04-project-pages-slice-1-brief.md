@@ -1,7 +1,7 @@
 # Brief: project pages, slice 1 (records and Mermaid generator)
 
 **For:** an agent working in this repository. **Design:**
-[Project pages](../project-pages-design.md). Read it first; this brief
+[Project pages](https://github.com/zhiganov/itfti-website/blob/main/docs/design/project-pages-design.md). Read it first; this brief
 doesn't repeat its reasons.
 
 ## Goal

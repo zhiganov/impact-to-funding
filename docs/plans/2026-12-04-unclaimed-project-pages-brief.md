@@ -1,6 +1,6 @@
 # Brief: unclaimed project pages with outside readings
 
-**For:** an agent working across `zhiganov/impact-to-funding`, `zhiganov/itfti-website` and `zhiganov/itfti-server`. **Strategy issue:** [#198](https://github.com/zhiganov/impact-to-funding/issues/198). **Design:** [Project pages](../project-pages-design.md).
+**For:** an agent working across `zhiganov/impact-to-funding`, `zhiganov/itfti-website` and `zhiganov/itfti-server`. **Strategy issue:** [#198](https://github.com/zhiganov/impact-to-funding/issues/198). **Design:** [Project pages](https://github.com/zhiganov/itfti-website/blob/main/docs/design/project-pages-design.md).
 
 ## Goal
 

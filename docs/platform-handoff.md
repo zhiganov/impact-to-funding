@@ -15,7 +15,7 @@ ItF stays a skill people use on its own. A platform manages participation and ac
 |---|---|---|
 | An approved public report at a stable URL, with a revision and period | Exists | Links to it |
 | A support profile (`itf-manifest.json`), plus `funding.json` for financial facts | Exists | Links to funding destinations |
-| Profile, contribution and need records in the person's own ATProto account | [Sketched](itf-records-sketch.md) | A dashboard reads them directly ([#102](https://github.com/zhiganov/impact-to-funding/issues/102)) |
+| Profile, contribution and need records in the person's own ATProto account | [Sketched](https://github.com/zhiganov/itfti-website/blob/main/docs/design/itf-records-sketch.md) | A dashboard reads them directly ([#102](https://github.com/zhiganov/impact-to-funding/issues/102)) |
 
 The first two work today. The records are the only new part, and they're optional.
 
