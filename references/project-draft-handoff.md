@@ -49,7 +49,7 @@ Text limits use UTF-8 bytes. Some also count graphemes, or characters as a reade
 | `unclaimed` | Boolean. Set to `true` if the account holding the record doesn't run the project. |
 | `reports` | Up to 10 report objects, as described below. |
 | `supportProfile` | Link to where the project says how people can support it: a page or an `itf-manifest.json` file. |
-| `movedFrom` | For a page started from one offered to this account: that page's `at://` URI. Leave out `projectUri`, and don't set `unclaimed` to `true`. |
+| `movedFrom` | For a page started from one offered to this account: that page's `at://` URI. Leave out `projectUri`. Set `unclaimed` to `true` only if this account doesn't run the project either. |
 | `readings` | Up to 10 exact versions of outside readings to show on the page, each `{ "uri", "cid" }` for an `org.itfti.theoryOfChange` record. Mostly for a page started from an offered one. |
 
 Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 bytes), `provenance` and `state`. All are strings. Use `self-report`, `ai-assisted`, `peer-review` or `independent-evaluation` for `provenance`. Use `current`, `corrected`, `out-of-date` or `withdrawn` for `state`. Both are limited to 32 bytes. Optional strings are `title` (up to 120 graphemes and 1,200 bytes), `period` (up to 64 bytes), `published` (a date and time with a time zone) and `statusUrl` (a URI).
@@ -223,7 +223,7 @@ Whichever route publishes it, each theory of change becomes a new version. Earli
 
 ## Hand a page over
 
-A project page can move from the account that holds it to another one, such as the project's own account. Old links keep working: the old page then says it moved and links to the new one. It takes three steps, each approved by the account that writes it:
+A project page can move from the account that holds it to another one, usually the project's own account. It can also move between two accounts that don't run the project; then the new page stays unclaimed. Old links keep working: the old page then says it moved and links to the new one. It takes three steps, each approved by the account that writes it:
 
 1. **The holder offers the page.** In the app: **Hand this page over**, at the end of the project's editor. With the MCP: `project_offer` with the project's `key`, its current `expectedCid` from `project_list`, and the other account's Bluesky handle. The offer is public. Nobody is notified: give the other person the start link the app or the tool returns.
 2. **The other account starts its own page from it.** In the app: open the start link while signed in, choose what to keep, then publish. With the MCP: `project_publish` with a draft whose `project` has `movedFrom` set to the offered page's `at://` URI, and no `projectUri`.
@@ -232,6 +232,8 @@ A project page can move from the account that holds it to another one, such as t
 ### Prepare the new owner's draft
 
 Use `project_list` (holder) or the offered page's address to find the `at://` URI for `movedFrom`. Copy the project fields the new owner wants to keep, and check them with the person: the new page is their own statement. Contributors and the old page's readings come across without being listed. List `readings` only to choose different ones.
+
+First ask whether the new account runs the project. If it doesn't, set `project.unclaimed: true`, keep the theory `inferred`, and publish it as the new holder's assessment: the "keep as a reading" choice below isn't available, because unclaimed pages don't show readings.
 
 For the old page's theory of change, ask the person which they want:
 

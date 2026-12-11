@@ -93,16 +93,13 @@ function fundingLine(entry) {
 // A page started from an offered one is a new project that its new owner runs.
 // The app and the MCP check the offer itself against the signed-in account.
 function checkHandover(draft, errors) {
-  const { movedFrom, readings, unclaimed } = draft.project;
+  const { movedFrom, readings } = draft.project;
   if (movedFrom !== undefined) {
     if (typeof movedFrom !== 'string' || !projectUriPattern.test(movedFrom)) {
       errors.push('project: movedFrom must be an at:// URI for one org.itfti.project record with a TID key.');
     }
     if (Object.hasOwn(draft, 'projectUri')) {
       errors.push('project: movedFrom starts a new page, so leave out projectUri.');
-    }
-    if (unclaimed === true) {
-      errors.push('project: a page started from an offered one belongs to the project, so unclaimed can\'t be true.');
     }
   }
   if (Array.isArray(readings)) {

@@ -215,7 +215,7 @@ test('a page started from an offered one carries movedFrom and can list the old 
   assert.deepEqual(checkDraft({ format: draft.format, project: { ...draft.project, movedFrom: offeredUri } }).errors, []);
 });
 
-test('movedFrom names one project record, starts a new page and is never unclaimed', () => {
+test('movedFrom names one project record and starts a new page, claimed or not', () => {
   const errors = (project, extra = {}) => checkDraft({ format: draft.format, project: { ...draft.project, ...project }, ...extra }).errors.join('\n');
   for (const movedFrom of ['https://app.itfti.org/project/x', 'at://did:plc:fictionalneighbours00000000/org.itfti.theoryOfChange/3mwcj3b6uak2f',
     'at://did:plc:fictionalneighbours00000000/org.itfti.project/self', 7]) {
@@ -223,7 +223,8 @@ test('movedFrom names one project record, starts a new page and is never unclaim
   }
   assert.match(errors({ movedFrom: offeredUri }, { projectUri: 'at://did:web:maple-desk.example/org.itfti.project/3mwcj3b6uak2f' }),
     /movedFrom starts a new page, so leave out projectUri/);
-  assert.match(errors({ movedFrom: offeredUri, unclaimed: true }), /unclaimed can't be true/);
+  // A page can also move between two accounts that don't run the project.
+  assert.deepEqual(checkDraft({ format: draft.format, project: { ...draft.project, movedFrom: offeredUri, unclaimed: true } }).errors, []);
   assert.deepEqual(checkDraft({ format: draft.format, project: { ...draft.project, movedFrom: offeredUri, unclaimed: false } }).errors, []);
 });
 

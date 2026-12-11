@@ -128,7 +128,8 @@ to `false`.
 A page started from one offered to the account sets `project.movedFrom` to the
 offered record's `at://` URI, and can list that page's theory under
 `project.readings` as an exact version (URI and CID). Such a draft starts a new
-page, so it leaves out `projectUri`, and it can't set `unclaimed: true`. The
+page, so it leaves out `projectUri`. It sets `unclaimed: true` when the new
+holder doesn't run the project either. The
 checker doesn't check the offer itself: the app and the MCP check that the
 offered record names the signed-in account. `offeredTo` and `movedTo` are never
 in a draft: the holder writes them with their own approval. See the

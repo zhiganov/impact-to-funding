@@ -63,8 +63,11 @@ The new owner sees the offer (itfti-website#99's viewer-aware pattern: "This
 page is offered to you. Start your own page from it.") and opens a new
 project in the editor, prefilled:
 
-- **Project fields and contributors** copied. `unclaimed` is dropped:
-  the new owner runs the project. `movedFrom` is set to the old URI.
+- **Project fields and contributors** copied. `movedFrom` is set to the
+  old URI. The new holder says whether it runs the project: a page usually
+  moves to the project's own account and stops being unclaimed, but it can
+  also move between two accounts that don't run it (added 2026-12-11, after
+  OdvaŽ moved from zhgnv.com to citizen-infra.org). Then it stays unclaimed.
 - **Each theory of change** on the old page, with three choices:
   - **Adopt as ours:** a new `stated` theory record pointing at the new
     project. Its text is the same; its author is now the project.
@@ -75,7 +78,10 @@ project in the editor, prefilled:
 
   Only an outside reading (`inferred`) can be listed as a reading, because
   readings are other people's views of the project. A theory the old page
-  stated as the project's own can be adopted or left out.
+  stated as the project's own can be adopted or left out. If the new page
+  stays unclaimed, "adopt" carries the theory over as the new holder's
+  assessment (`inferred`), and listing it as a reading isn't offered,
+  because unclaimed pages don't show readings.
 - **Funding entries** as staged drafts under Funding, each reviewed and
   published on its own, as in the editor today.
 
