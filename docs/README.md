@@ -38,6 +38,7 @@ Guides, contracts and design notes stay in this folder. Fictional cases stay in
 - [ItF records for community dashboards](itf-records-sketch.md): a validated sketch of profile, contribution and need records for #102. The profile is live as `org.itfti.profile`; contribution and need records remain sketches.
 - [Projects and guilds on ATProto](projects-and-guilds-records.md): one set of record types for projects and guilds with several contributors, working in public repos, a member space on an ordinary PDS, or an Atmosphere group. Design only.
 - [Project pages](project-pages-design.md): a public page per project at app.itfti.org, held in a person's account first, with its theory of change stored as data and drawn with Mermaid. Design only.
+- [Funder pages and funding records](funder-pages-design.md): a project says who funded it in its own record; a funder page lists the projects that name it. Design only.
 - [Platform handoff](platform-handoff.md): how ItF and a community platform hand off reports, records and funding links, collected from [#29](https://github.com/zhiganov/impact-to-funding/issues/29)'s answers. Design only.
 - [Builder check-ins](builder-check-in-assessment.md): a short, private six-question check-in with an optional request for one peer's feedback. Recommended as documentation only.
 - [User feedback guide](user-feedback.md) and [initial-user learning plan](user-learning-plan.md): earlier plans for manual-use feedback. No feedback is being collected through them now.
