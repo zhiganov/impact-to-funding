@@ -5,3 +5,6 @@
 /outputs/
 /evidence/
 node_modules/
+
+# Process notes are private; they live in itfti-brain/docs/process-notes/
+docs/process-notes.md
