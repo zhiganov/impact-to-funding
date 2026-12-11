@@ -139,3 +139,16 @@ Don't send private evidence or other people's details in a question.
 The [optional writing tools](optional-writing-tools.md) guide now has a Hey Nabu section, with connection steps and the privacy note above.
 
 Once it's open to more builders, consider one line in the support-brief playbook: treat Hey Nabu leads like aggregator leads.
+
+## Update, 11 December 2026
+
+A map of Hey Nabu's experts on 11 December is in ItFtI's private repository (`docs/research/2026-12-11-hey-nabu-map.md` in itfti-brain). It now serves 13 experts, up from ten, holding about 70,800 scored stories. Every expert is marked open to everyone among its readers; this doesn't say whether sign-up is still by invitation, so the access limit above still stands until checked.
+
+The experts that bear most on ItF's work:
+
+- **The Future of Philanthropy:** how funders give and decide.
+- **System Change:** whether work changes a system, and what to fund.
+- **Reaching People:** how a new practice or tool gets taken up.
+- **Regenerative Wealth:** family offices as funders.
+
+None covers open-source or digital-commons funding, community infrastructure, facilitation or funders' published grant data. That's a gap in Hey Nabu's research, not evidence that nobody funds this work, and it limits how much it can add to ItF's funder research in those fields. The recommendation above is unchanged.
