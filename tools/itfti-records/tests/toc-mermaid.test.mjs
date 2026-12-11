@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { tocToMermaid, tocToText } from '../toc-mermaid.mjs';
+import { shortNodeLabel, supportCounts, tocLinks, tocToMermaid, tocToText } from '../toc-mermaid.mjs';
 
 const examples = JSON.parse(readFileSync(new URL('../examples/valid.json', import.meta.url), 'utf8'));
 const mapleDesk = examples.find(({ record }) => record.$type === 'org.itfti.theoryOfChange').record;
@@ -23,7 +23,7 @@ test('directions other than LR or TD are rejected', () => {
 
 test('quotes, brackets, ampersands, hashes, HTML and newlines stay inside the node label', () => {
   const record = structuredClone(mapleDesk);
-  record.nodes[0].label = 'Forms ["A & B"] #quot;\n<img src=x onerror=alert(1)>';
+  record.nodes[0].shortLabel = 'Forms ["A & B"] #quot;\n<img src=x onerror=alert(1)>';
   const diagram = tocToMermaid(record);
   assert.equal(
     diagram.split('\n')[3],
@@ -74,14 +74,14 @@ test('both formats reject links from a node to itself', () => {
   assert.throws(() => tocToText(record), /Self-link at node: workshops/);
 });
 
-test('unknown support is dotted and labelled not assessed, including for a condition', () => {
+test('unknown support is dotted like not assessed, with words only for a condition', () => {
   const record = structuredClone(mapleDesk);
   record.links[0].support = 'constructor';
   record.links[4].support = 'future-value';
   const diagram = tocToMermaid(record);
-  assert.ok(diagram.includes('  n0 -.->|"not assessed"| n2\n'));
-  assert.ok(diagram.includes('  n3 -.->|"condition, not assessed"| n4\n'));
-  assert.ok(tocToText(record).includes('council forms. Not assessed.'));
+  assert.ok(diagram.includes('  n0 -.-> n2\n'));
+  assert.ok(diagram.includes('  n3 -.->|"condition"| n4\n'));
+  assert.ok(tocToText(record).includes('council forms. Not checked yet.'));
 });
 
 test('unknown node kinds use the plain activity style', () => {
@@ -102,7 +102,7 @@ test('text gives one line per link, with optional details and evidence titles', 
   );
   assert.equal(
     lines[4],
-    'Council keeps the same application process → Residents complete applications on their own. Condition, not assessed.',
+    'Council keeps the same application process → Residents complete applications on their own. Condition, not checked yet.',
   );
 });
 
@@ -115,5 +115,39 @@ test('text skips missing and blank details and keeps author text on one line', (
   const lines = tocToText(record).split('\n');
   assert.equal(lines.length, mapleDesk.links.length);
   assert.equal(lines[0], 'Weekly drop-in workshops → Residents get help with council forms. Supported.');
-  assert.equal(lines[2], 'Residents get help with council forms → Residents complete applications on their own. Insufficient.');
+  assert.equal(lines[2], 'Residents get help with council forms → Residents complete applications on their own. Not enough evidence.');
 });
+
+test('the diagram uses a node’s shortLabel, or its first clause kept whole up to 60 characters', () => {
+  assert.equal(shortNodeLabel({ label: 'Full label, with details', shortLabel: 'Short' }), 'Short');
+  assert.equal(shortNodeLabel({ label: 'Residency projects, such as a game jam about hope' }), 'Residency projects');
+  assert.equal(shortNodeLabel({ label: 'Solarpunk ideas get tried in a real place: repairable tools' }), 'Solarpunk ideas get tried in a real place');
+  assert.equal(shortNodeLabel({ label: 'Residents get the support they are entitled to' }), 'Residents get the support they are entitled to');
+  assert.equal(shortNodeLabel({ label: 'The Lab covers its running costs while charging very little for every room in the house' }), 'The Lab covers its running costs while charging very little');
+  const long = shortNodeLabel({ label: 'Neighbourhood-wide participatory budgeting assemblies happen monthly everywhere' });
+  assert.ok([...long].length <= 60 && long.endsWith('…') && !long.endsWith(' …'));
+  const record = structuredClone(mapleDesk);
+  record.nodes[2].shortLabel = 'Help with forms';
+  assert.match(tocToMermaid(record), /n2\["Help with forms"\]:::output/);
+});
+
+test('impact nodes get their own shape, and only assessed links and conditions carry words', () => {
+  const diagram = tocToMermaid(mapleDesk);
+  assert.match(diagram, /n6\[\["Residents get the support they are entitled to"\]\]:::impact/);
+  assert.match(diagram, /n3 -\.->\|"condition"\| n4/);
+  assert.match(diagram, /n4 -\.-> n6\n/);
+  assert.doesNotMatch(diagram, /not checked yet/);
+  assert.match(diagram, /n1 -->\|"partly supported"\| n2/);
+});
+
+test('tocLinks gives every link with full labels and its details, and supportCounts counts them in scale order', () => {
+  const links = tocLinks(mapleDesk);
+  assert.equal(links.length, mapleDesk.links.length);
+  assert.deepEqual(Object.keys(links[0]), ['from', 'to', 'fromShort', 'toShort', 'support', 'condition', 'mechanism', 'assumptions', 'evidence']);
+  assert.equal(links[0].from, mapleDesk.nodes[0].label);
+  assert.equal(links[0].support, 'Supported');
+  assert.equal(links.find(({ condition }) => condition).support, 'Not checked yet');
+  assert.deepEqual(supportCounts(mapleDesk).map(({ label, count }) => `${count} ${label}`),
+    ['1 supported', '1 partly supported', '1 not enough evidence', '1 evidence conflicts', '3 not checked yet']);
+});
+

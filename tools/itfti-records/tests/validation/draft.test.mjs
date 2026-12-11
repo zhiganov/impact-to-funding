@@ -29,7 +29,7 @@ test('the fictional unclaimed project draft accepts an inferred theory', () => {
   assert.equal(input.theoryOfChange.view, 'inferred');
   const result = checkDraft(input);
   assert.deepEqual(result.errors, []);
-  assert.ok(result.output.includes('Lend household tools → Neighbours complete household repairs. Not assessed.'));
+  assert.ok(result.output.includes('Lend household tools → Neighbours complete household repairs. Not checked yet.'));
 });
 
 test('unclaimed is optional and must be a boolean when supplied', () => {
@@ -233,4 +233,10 @@ test('readings in a draft are exact versions of theory records', () => {
   assert.match(errors([{ ...readingRef, uri: offeredUri }]), /reading 1 must point to one org.itfti.theoryOfChange record/);
   assert.match(errors(Array(11).fill(readingRef)), /project:/);
   assert.equal(errors([readingRef]), '');
+});
+
+test('a theory can say how it was made', () => {
+  const method = 'Read the project website on 4 December 2026. Drafted by an AI agent with ItF’s reconstruction playbook; checked by a person.';
+  assert.deepEqual(checkDraft({ ...draft, theoryOfChange: { ...draft.theoryOfChange, method } }).errors, []);
+  assert.match(checkDraft({ ...draft, theoryOfChange: { ...draft.theoryOfChange, method: 'x'.repeat(301) } }).errors.join('\n'), /method/);
 });
