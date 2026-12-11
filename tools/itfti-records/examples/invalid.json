@@ -65,6 +65,24 @@
     }
   },
   {
+    "note": "a project offered to a handle, not a DID",
+    "record": {
+      "$type": "org.itfti.project",
+      "name": "Alder Tool Library",
+      "offeredTo": "alder-tools.example",
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "note": "a project started from a web link, not an at:// URI",
+    "record": {
+      "$type": "org.itfti.project",
+      "name": "Alder Tool Library",
+      "movedFrom": "https://app.itfti.org/project/did:plc:fictionalneighbours00000000/3mwcj3b6uak2f",
+      "createdAt": "2026-12-05T10:00:00Z"
+    }
+  },
+  {
     "note": "projects use their own record, not group kind project",
     "record": {
       "$type": "org.itfti.group",

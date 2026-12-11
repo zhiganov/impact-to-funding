@@ -24,13 +24,18 @@ const placeholderProject = {
 const parts = {
   project: {
     id: 'org.itfti.project',
-    omitted: ['createdAt', 'updatedAt', 'movedTo', 'contributors', 'readings'],
+    // The holder writes offeredTo and movedTo through their own approved actions,
+    // and contributors are named by the app or the MCP, never by a draft.
+    omitted: ['createdAt', 'updatedAt', 'movedTo', 'offeredTo', 'contributors'],
   },
   theoryOfChange: {
     id: 'org.itfti.theoryOfChange',
     omitted: ['project', 'createdAt', 'updatedAt'],
   },
 };
+// Project keys use the reference TID syntax: https://atproto.com/specs/tid.
+const projectUriPattern = /^at:\/\/[^/]+\/org\.itfti\.project\/[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz]{12}$/;
+const theoryUriPattern = /^at:\/\/[^/]+\/org\.itfti\.theoryOfChange\/[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz]{12}$/;
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const MAX_FUNDING = 20;
 const fundingOmitted = ['project', 'createdAt', 'updatedAt'];
@@ -85,6 +90,30 @@ function fundingLine(entry) {
   return `- ${[entry.funder.name, ...details].join(' · ')} (${entry.outcome})${entry.evidence ? `. Evidence: ${entry.evidence}` : ''}`;
 }
 
+// A page started from an offered one is a new project that its new owner runs.
+// The app and the MCP check the offer itself against the signed-in account.
+function checkHandover(draft, errors) {
+  const { movedFrom, readings, unclaimed } = draft.project;
+  if (movedFrom !== undefined) {
+    if (typeof movedFrom !== 'string' || !projectUriPattern.test(movedFrom)) {
+      errors.push('project: movedFrom must be an at:// URI for one org.itfti.project record with a TID key.');
+    }
+    if (Object.hasOwn(draft, 'projectUri')) {
+      errors.push('project: movedFrom starts a new page, so leave out projectUri.');
+    }
+    if (unclaimed === true) {
+      errors.push('project: a page started from an offered one belongs to the project, so unclaimed can\'t be true.');
+    }
+  }
+  if (Array.isArray(readings)) {
+    readings.forEach((reading, index) => {
+      if (isObject(reading) && typeof reading.uri === 'string' && !theoryUriPattern.test(reading.uri)) {
+        errors.push(`project: reading ${index + 1} must point to one org.itfti.theoryOfChange record.`);
+      }
+    });
+  }
+}
+
 export function checkDraft(draft) {
   const errors = [];
   if (!isObject(draft)) return { errors: ['The draft must be a JSON object.'], output: '' };
@@ -98,9 +127,7 @@ export function checkDraft(draft) {
   }
   const funding = Object.hasOwn(draft, 'funding') ? checkFunding(draft.funding, isObject(draft.project) ? draft.project : null, errors) : [];
   if (Object.hasOwn(draft, 'projectUri')) {
-    if (typeof draft.projectUri !== 'string'
-      // Project keys use the reference TID syntax: https://atproto.com/specs/tid.
-      || !/^at:\/\/[^/]+\/org\.itfti\.project\/[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz]{12}$/.test(draft.projectUri)) {
+    if (typeof draft.projectUri !== 'string' || !projectUriPattern.test(draft.projectUri)) {
       errors.push('projectUri must be an at:// URI for one org.itfti.project record with a TID key.');
     } else {
       const result = lexicons.validate('com.atproto.repo.strongRef', {
@@ -109,6 +136,7 @@ export function checkDraft(draft) {
       if (!result.success) errors.push(`projectUri: ${result.error.message}`);
     }
   }
+  if (isObject(draft.project)) checkHandover(draft, errors);
   let theory;
   for (const [name, { id, omitted }] of Object.entries(parts)) {
     if (!Object.hasOwn(draft, name)) continue;

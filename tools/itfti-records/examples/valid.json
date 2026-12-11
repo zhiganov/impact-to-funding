@@ -151,6 +151,25 @@
     }
   },
   {
+    "note": "Alder Tool Library offered to the project's own account",
+    "record": {
+      "$type": "org.itfti.project",
+      "name": "Alder Tool Library",
+      "unclaimed": true,
+      "offeredTo": "did:plc:fictionalaldertools000000",
+      "createdAt": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "note": "Alder Tool Library's own page, started from the offered one",
+    "record": {
+      "$type": "org.itfti.project",
+      "name": "Alder Tool Library",
+      "movedFrom": "at://did:plc:fictionalneighbours00000000/org.itfti.project/3mwcj3b6uak2f",
+      "createdAt": "2026-12-05T10:00:00Z"
+    }
+  },
+  {
     "note": "Maple Desk's fictional stated theory of change",
     "record": {
       "$type": "org.itfti.theoryOfChange",
