@@ -1,0 +1,38 @@
+# Checks that tools/itfti-records/lexicons match the platform's copies in
+# itfti-website/app/lexicons, their source since 2026-12-11. Runs when the local
+# copies or the check change, and daily, because the source can change without
+# anything changing here.
+
+name: Lexicon drift
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/itfti-records/lexicons/**"
+      - "tools/itfti-records/check-lexicon-drift.mjs"
+      - ".github/workflows/lexicon-drift.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/itfti-records/lexicons/**"
+      - "tools/itfti-records/check-lexicon-drift.mjs"
+      - ".github/workflows/lexicon-drift.yml"
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Compare with itfti-website
+        run: node tools/itfti-records/check-lexicon-drift.mjs

@@ -7,6 +7,13 @@ Draft lexicons for projects and guilds with several contributors, from the
 [#177](https://github.com/zhiganov/impact-to-funding/issues/177). These drafts
 use the chosen `org.itfti` namespace. Nothing here is published.
 
+**The source is now itfti-website.** Since 2026-12-11 the platform's
+[`app/lexicons/`](https://github.com/zhiganov/itfti-website/tree/main/app/lexicons)
+holds the canonical copies (draft-only ones in `draft/`). Change a lexicon there
+first, then copy it here. `node check-lexicon-drift.mjs` compares every file in
+`lexicons/` with itfti-website's `main`, and the Lexicon drift workflow runs it
+in CI and daily.
+
 | Lexicon | Kind | What it is |
 |---|---|---|
 | `org.itfti.work` | space | Shared work: the space holding a project's or guild's contributions, needs, decisions and concerns. |
