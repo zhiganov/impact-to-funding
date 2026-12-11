@@ -143,7 +143,7 @@ test('impact nodes get their own shape, and only assessed links and conditions c
 test('tocLinks gives every link with full labels and its details, and supportCounts counts them in scale order', () => {
   const links = tocLinks(mapleDesk);
   assert.equal(links.length, mapleDesk.links.length);
-  assert.deepEqual(Object.keys(links[0]), ['from', 'to', 'fromShort', 'toShort', 'support', 'condition', 'mechanism', 'assumptions', 'evidence']);
+  assert.deepEqual(Object.keys(links[0]), ['notes', 'from', 'to', 'fromShort', 'toShort', 'support', 'condition', 'mechanism', 'assumptions', 'evidence']);
   assert.equal(links[0].from, mapleDesk.nodes[0].label);
   assert.equal(links[0].support, 'Supported');
   assert.equal(links.find(({ condition }) => condition).support, 'Not checked yet');
@@ -151,3 +151,12 @@ test('tocLinks gives every link with full labels and its details, and supportCou
     ['1 supported', '1 partly supported', '1 not enough evidence', '1 evidence conflicts', '3 not checked yet']);
 });
 
+
+test('tocLinks carries each node’s note once, on the first link that mentions it', () => {
+  const record = structuredClone(mapleDesk);
+  record.nodes[2].note = 'Counts cover help at the desk.';
+  const links = tocLinks(record);
+  const withNote = links.filter(({ notes }) => notes.some(({ note }) => note === 'Counts cover help at the desk.'));
+  assert.equal(withNote.length, 1);
+  assert.equal(withNote[0], links.find(({ from, to }) => [from, to].includes(record.nodes[2].label)));
+});
