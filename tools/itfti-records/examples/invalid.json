@@ -336,5 +336,11 @@
       "summary": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
       "createdAt": "2026-12-03T10:00:00Z"
     }
-  }
+  },
+  {"note": "funding without an outcome", "record": {"$type": "org.itfti.funding", "project": "at://did:plc:example/org.itfti.project/3kexample", "funder": {"name": "Riverside Trust", "website": "https://riverside-trust.example"}, "createdAt": "2026-01-15T10:00:00.000Z"}},
+  {"note": "funder without a website", "record": {"$type": "org.itfti.funding", "project": "at://did:plc:example/org.itfti.project/3kexample", "funder": {"name": "Riverside Trust"}, "outcome": "awarded", "createdAt": "2026-01-15T10:00:00.000Z"}},
+  {"note": "funding project given as a web link, not an at:// URI", "record": {"$type": "org.itfti.funding", "project": "https://app.itfti.org/project/example", "funder": {"name": "Riverside Trust", "website": "https://riverside-trust.example"}, "outcome": "awarded", "createdAt": "2026-01-15T10:00:00.000Z"}},
+  {"note": "amount written as text", "record": {"$type": "org.itfti.funding", "project": "at://did:plc:example/org.itfti.project/3kexample", "funder": {"name": "Riverside Trust", "website": "https://riverside-trust.example"}, "outcome": "awarded", "createdAt": "2026-01-15T10:00:00.000Z", "amount": {"value": "12,000", "currency": "GBP"}}},
+  {"note": "currency written as a word", "record": {"$type": "org.itfti.funding", "project": "at://did:plc:example/org.itfti.project/3kexample", "funder": {"name": "Riverside Trust", "website": "https://riverside-trust.example"}, "outcome": "awarded", "createdAt": "2026-01-15T10:00:00.000Z", "amount": {"value": 12000, "currency": "pounds"}}},
+  {"note": "year written as text", "record": {"$type": "org.itfti.funding", "project": "at://did:plc:example/org.itfti.project/3kexample", "funder": {"name": "Riverside Trust", "website": "https://riverside-trust.example"}, "outcome": "awarded", "createdAt": "2026-01-15T10:00:00.000Z", "year": "2025"}}
 ]

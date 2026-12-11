@@ -117,3 +117,17 @@ test('no em dashes in the lexicons or examples', () => {
   ];
   for (const text of texts) assert.ok(!text.includes('—'));
 });
+
+test('funding records point at a project and a funder, with open outcomes and optional details', () => {
+  const { main, funder, amount } = docs['org.itfti.funding'].doc.defs;
+  assert.equal(main.key, 'tid');
+  assert.deepEqual(main.record.required, ['project', 'funder', 'outcome', 'createdAt']);
+  assert.equal(main.record.properties.project.format, 'at-uri');
+  assert.deepEqual(main.record.properties.outcome.knownValues, ['awarded', 'rejected', 'pending', 'withdrawn']);
+  assert.equal(main.record.properties.outcome.enum, undefined, 'outcomes stay an open vocabulary');
+  assert.deepEqual(main.record.properties.kind.knownValues, ['grant', 'in-kind', 'prize', 'contract']);
+  assert.deepEqual(funder.required, ['name', 'website']);
+  assert.equal(funder.properties.website.format, 'uri');
+  assert.deepEqual(amount.required, ['value', 'currency']);
+  assert.equal(amount.properties.value.type, 'integer');
+});
