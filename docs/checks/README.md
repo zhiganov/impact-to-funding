@@ -30,5 +30,5 @@ A move into this folder does not refresh the evidence.
 - [Sponsors account overview checks](github-sponsors-account-checks.md): source and fictional account fixtures.
 - [Sponsorship export-reporting checks](github-sponsors-export-checks.md): offline interpretation of fictional CSV exports.
 
-Project analyses prepared for sharing belong in [reports](../reports/README.md).
+Analyses of real projects are published as seeded project pages at [app.itfti.org](https://app.itfti.org), not kept here.
 Return to the [docs index](../README.md).

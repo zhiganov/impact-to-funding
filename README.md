@@ -160,7 +160,6 @@ Original written content is [CC BY-SA 4.0](LICENSE-CONTENT.md): you can reuse it
 - [Install, update and remove](docs/install.md), [usage](docs/usage.md) and [audience](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/strategy/2026-11-06-audience-and-positioning.md): how to install, how to start and who ItF is for.
 - [Skill instructions](SKILL.md), [claims](references/claims.md) and [contributions](references/contributions.md): the core workflow.
 - [Docs index](docs/README.md): practice guides, contracts, examples and designs, each with its own status.
-- [Reports](docs/reports/README.md): shareable project analyses, including the OpenHaven theory-of-change reconstruction.
 - [Check records](docs/checks/README.md): ItF source reviews, tests and agent observations.
 - [Installation evidence](docs/checks/installation-check-2026-11-04.md): the exact-version checks, earlier attempts and their limits.
 - [Development validation](docs/checks/validation-2026-11-04.md) and [earlier release review](docs/checks/release-readiness-2026-11-04.md): small observations and an earlier rights review. They don't prove the current release.
