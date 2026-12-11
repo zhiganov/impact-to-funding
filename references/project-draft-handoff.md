@@ -5,7 +5,7 @@ Use this guide when someone wants a project page on [app.itfti.org](https://app.
 ## Choose the account and the kind of page
 
 - **A project the account runs:** Use `view: "stated"` for the project's own theory. Leave `project.unclaimed` out or set it to `false` for a new page.
-- **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for an outside reading. Check who will hold the record before preparing the draft. The public page names that account, says the project hasn't claimed the page or written the reading, and tells the project to email hello@citizeninfra.org to have the page claimed, changed or removed.
+- **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for an outside reading. Check who will hold the record before preparing the draft. The public page names that account, shows the theory as an assessment by that account, says the project hasn't claimed the page or written the reading, and tells the project to email hello@citizeninfra.org to have the page claimed, changed or removed.
 
 - **A page another account offered to this one:** Start a new page from it with `project.movedFrom`. See [Hand a page over](#hand-a-page-over).
 
@@ -71,7 +71,7 @@ Each node needs:
 - `kind`: a string up to 32 bytes. Use `activity`, `output`, `outcome`, `impact` or `condition`.
 - `label`: a string up to 120 graphemes and 1,200 bytes.
 
-A node may also have a `note` string of up to 300 graphemes and 3,000 bytes.
+A node may also have a `note` string of up to 300 graphemes and 3,000 bytes, and a `shortLabel` of a few words for the diagram, up to 40 graphemes and 400 bytes. Pages show the short label in the diagram and the full label on demand. Without one, the diagram uses the label's first clause, so put the key words first.
 
 Each theory link needs:
 
@@ -184,7 +184,7 @@ Replace `FILE` with the draft path. The checker checks the JSON shape and the gr
 
 The checker reports wrapper and disallowed-field problems, plus the first record or graph error in each supplied part. Fix the reported problems and check again.
 
-Without the checker, check the fields, types and limits above by hand. Check that node IDs are unique and each link joins two existing, different nodes. For a theory, draw a fenced `mermaid` flowchart from those same nodes and links. Use simple diagram IDs, escape label text and keep HTML and click actions out. Label each arrow with its support in words. Mark condition links as conditions. Use a thick arrow for `supported` and an ordinary arrow for `partly-supported`. Use dotted lines for links with insufficient, conflicting or unassessed support.
+Without the checker, check the fields, types and limits above by hand. Check that node IDs are unique and each link joins two existing, different nodes. For a theory, draw a fenced `mermaid` flowchart from those same nodes and links. Use simple diagram IDs, escape label text and keep HTML and click actions out. Use each node's short label, or the first clause of its label. Draw impact nodes with double side bars (`[[...]]`). Use a thick arrow for `supported` and an ordinary arrow for `partly-supported`. Use dotted lines for links with insufficient, conflicting or unassessed support. Label assessed arrows with their support in words, and condition links with "condition". Leave unassessed arrows unlabelled: the text list names the support of every link.
 
 For example, the theory above can be shown like this:
 
@@ -193,7 +193,7 @@ flowchart LR
   accTitle: How the repair desk could help residents
   accDescr: The diagram shows where residents get help and what is still unknown. The list below explains each link.
   n0["Hold repair drop-ins"] ==>|"supported"| n1["Residents get help with repairs"]
-  n1 -.->|"not assessed"| n2["Residents make later repairs on their own"]
+  n1 -.-> n2["Residents make later repairs on their own"]
 ```
 
 - **Hold repair drop-ins → Residents get help with repairs. Supported.** Volunteers help on the spot. The spring report, revision 2, logs help given at the sessions.
