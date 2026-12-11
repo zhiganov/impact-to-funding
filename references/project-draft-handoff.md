@@ -64,6 +64,7 @@ Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 by
 | `nodes` | Required array of up to 40 node objects. |
 | `links` | Required array of up to 80 link objects. |
 | `uncertainty` | String. The main gap or open question, up to 300 graphemes and 3,000 bytes. |
+| `method` | String. How it was made: what you read and when, the playbook or tools used, whether an AI agent drafted it, and who checked it. Up to 300 graphemes and 3,000 bytes. Pages show it under "How this assessment was made". Fill it in for an outside reading. |
 
 Each node needs:
 
@@ -184,7 +185,7 @@ Replace `FILE` with the draft path. The checker checks the JSON shape and the gr
 
 The checker reports wrapper and disallowed-field problems, plus the first record or graph error in each supplied part. Fix the reported problems and check again.
 
-Without the checker, check the fields, types and limits above by hand. Check that node IDs are unique and each link joins two existing, different nodes. For a theory, draw a fenced `mermaid` flowchart from those same nodes and links. Use simple diagram IDs, escape label text and keep HTML and click actions out. Use each node's short label, or the first clause of its label. Draw impact nodes with double side bars (`[[...]]`). Use a thick arrow for `supported` and an ordinary arrow for `partly-supported`. Use dotted lines for links with insufficient, conflicting or unassessed support. Label assessed arrows with their support in words, and condition links with "condition". Leave unassessed arrows unlabelled: the text list names the support of every link.
+Without the checker, check the fields, types and limits above by hand. Check that node IDs are unique and each link joins two existing, different nodes. For a theory, draw a fenced `mermaid` flowchart from those same nodes and links. Use simple diagram IDs, escape label text and keep HTML and click actions out. Use each node's short label, or the first clause of its label. Draw impact nodes with double side bars (`[[...]]`). Use a thick arrow for `supported` and an ordinary arrow for `partly-supported`. Use dotted lines for links with insufficient, conflicting or unassessed support. Label assessed arrows with their support in words (supported, partly supported, not enough evidence, evidence conflicts), and condition links with "condition". Leave unassessed arrows unlabelled: the text list names the support of every link.
 
 For example, the theory above can be shown like this:
 
@@ -197,7 +198,7 @@ flowchart LR
 ```
 
 - **Hold repair drop-ins → Residents get help with repairs. Supported.** Volunteers help on the spot. The spring report, revision 2, logs help given at the sessions.
-- **Residents get help with repairs → Residents make later repairs on their own. Not assessed.** Practising a repair might help residents repeat it. Nobody followed up. This assumes residents can get tools.
+- **Residents get help with repairs → Residents make later repairs on their own. Not checked yet.** Practising a repair might help residents repeat it. Nobody followed up. This assumes residents can get tools.
 
 Show the exact draft JSON for approval, including the update target if supplied. For a theory, show both the Mermaid diagram and the text list. In the list, name both ends of each link, its support and any condition, mechanism, assumptions or evidence. If the draft changes, show the revised version for approval.
 

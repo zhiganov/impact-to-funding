@@ -81,7 +81,7 @@ test('unknown support is dotted like not assessed, with words only for a conditi
   const diagram = tocToMermaid(record);
   assert.ok(diagram.includes('  n0 -.-> n2\n'));
   assert.ok(diagram.includes('  n3 -.->|"condition"| n4\n'));
-  assert.ok(tocToText(record).includes('council forms. Not assessed.'));
+  assert.ok(tocToText(record).includes('council forms. Not checked yet.'));
 });
 
 test('unknown node kinds use the plain activity style', () => {
@@ -102,7 +102,7 @@ test('text gives one line per link, with optional details and evidence titles', 
   );
   assert.equal(
     lines[4],
-    'Council keeps the same application process → Residents complete applications on their own. Condition, not assessed.',
+    'Council keeps the same application process → Residents complete applications on their own. Condition, not checked yet.',
   );
 });
 
@@ -115,7 +115,7 @@ test('text skips missing and blank details and keeps author text on one line', (
   const lines = tocToText(record).split('\n');
   assert.equal(lines.length, mapleDesk.links.length);
   assert.equal(lines[0], 'Weekly drop-in workshops → Residents get help with council forms. Supported.');
-  assert.equal(lines[2], 'Residents get help with council forms → Residents complete applications on their own. Insufficient.');
+  assert.equal(lines[2], 'Residents get help with council forms → Residents complete applications on their own. Not enough evidence.');
 });
 
 test('the diagram uses a node’s shortLabel, or its first clause kept whole up to 60 characters', () => {
@@ -123,7 +123,8 @@ test('the diagram uses a node’s shortLabel, or its first clause kept whole up 
   assert.equal(shortNodeLabel({ label: 'Residency projects, such as a game jam about hope' }), 'Residency projects');
   assert.equal(shortNodeLabel({ label: 'Solarpunk ideas get tried in a real place: repairable tools' }), 'Solarpunk ideas get tried in a real place');
   assert.equal(shortNodeLabel({ label: 'Residents get the support they are entitled to' }), 'Residents get the support they are entitled to');
-  const long = shortNodeLabel({ label: 'The Lab covers its running costs while charging very little for every room in the house' });
+  assert.equal(shortNodeLabel({ label: 'The Lab covers its running costs while charging very little for every room in the house' }), 'The Lab covers its running costs while charging very little');
+  const long = shortNodeLabel({ label: 'Neighbourhood-wide participatory budgeting assemblies happen monthly everywhere' });
   assert.ok([...long].length <= 60 && long.endsWith('…') && !long.endsWith(' …'));
   const record = structuredClone(mapleDesk);
   record.nodes[2].shortLabel = 'Help with forms';
@@ -135,18 +136,18 @@ test('impact nodes get their own shape, and only assessed links and conditions c
   assert.match(diagram, /n6\[\["Residents get the support they are entitled to"\]\]:::impact/);
   assert.match(diagram, /n3 -\.->\|"condition"\| n4/);
   assert.match(diagram, /n4 -\.-> n6\n/);
-  assert.doesNotMatch(diagram, /not assessed/);
+  assert.doesNotMatch(diagram, /not checked yet/);
   assert.match(diagram, /n1 -->\|"partly supported"\| n2/);
 });
 
 test('tocLinks gives every link with full labels and its details, and supportCounts counts them in scale order', () => {
   const links = tocLinks(mapleDesk);
   assert.equal(links.length, mapleDesk.links.length);
-  assert.deepEqual(Object.keys(links[0]), ['from', 'to', 'support', 'condition', 'mechanism', 'assumptions', 'evidence']);
+  assert.deepEqual(Object.keys(links[0]), ['from', 'to', 'fromShort', 'toShort', 'support', 'condition', 'mechanism', 'assumptions', 'evidence']);
   assert.equal(links[0].from, mapleDesk.nodes[0].label);
   assert.equal(links[0].support, 'Supported');
-  assert.equal(links.find(({ condition }) => condition).support, 'Not assessed');
+  assert.equal(links.find(({ condition }) => condition).support, 'Not checked yet');
   assert.deepEqual(supportCounts(mapleDesk).map(({ label, count }) => `${count} ${label}`),
-    ['1 supported', '1 partly supported', '1 insufficient', '1 conflicting', '3 not assessed']);
+    ['1 supported', '1 partly supported', '1 not enough evidence', '1 evidence conflicts', '3 not checked yet']);
 });
 
