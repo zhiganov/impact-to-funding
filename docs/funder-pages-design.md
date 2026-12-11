@@ -103,7 +103,7 @@ Read-only. No ranking, no totals, no scores.
 ### What it needs from itfti-server
 
 A funder page has to find funding records across all accounts, so it needs
-an index, like the project index planned in itfti-server#28:
+an index (itfti-server#43), like the project index planned in itfti-server#28:
 
 - Index `org.itfti.funding` records with `outcome: awarded`, keyed by the
   funder's host.
