@@ -7,6 +7,8 @@ Use this guide when someone wants a project page on [app.itfti.org](https://app.
 - **A project the account runs:** Use `view: "stated"` for the project's own theory. Leave `project.unclaimed` out or set it to `false` for a new page.
 - **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for an outside reading. Check who will hold the record before preparing the draft. The public page names that account, says the project hasn't claimed the page or written the reading, and tells the project to email hello@citizeninfra.org to have the page claimed, changed or removed.
 
+- **A page another account offered to this one:** Start a new page from it with `project.movedFrom`. See [Hand a page over](#hand-a-page-over).
+
 To add an inferred theory to an existing unclaimed page, use its `projectUri` in the signed-in account. A theory-only draft can leave out `project`. If an edit includes project fields, leaving out `unclaimed` keeps the current setting.
 
 ## 1. Establish the approved public content
@@ -31,7 +33,7 @@ Use a JSON object with only these top-level fields:
 | `funding` | Optional list of up to 20 funding entries, as described below. Each becomes its own public record after the project is published. |
 | `projectUri` | Optional. For an update, use the record's `at://<DID>/org.itfti.project/<TID>` URI in the signed-in account. The key is the project record's 13-character TID. The app also accepts a handle in place of the DID. Leave this field out for a new project. |
 
-Include at least one of `project`, `theoryOfChange` and `funding`. Omit any unused part. Leave out `$type`, `contributors`, `readings`, `movedFrom`, `offeredTo`, `movedTo`, `createdAt` and `updatedAt`. The app and the MCP don't accept a handover draft yet. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
+Include at least one of `project`, `theoryOfChange` and `funding`. Omit any unused part. Leave out `$type`, `contributors`, `offeredTo`, `movedTo`, `createdAt` and `updatedAt`: the app names contributors, and the holder sets `offeredTo` and `movedTo` with their own approval. Use `movedFrom` and `readings` only as [Hand a page over](#hand-a-page-over) describes. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
 
 ### Project fields
 
@@ -47,6 +49,8 @@ Text limits use UTF-8 bytes. Some also count graphemes, or characters as a reade
 | `unclaimed` | Boolean. Set to `true` if the account holding the record doesn't run the project. |
 | `reports` | Up to 10 report objects, as described below. |
 | `supportProfile` | Link to where the project says how people can support it: a page or an `itf-manifest.json` file. |
+| `movedFrom` | For a page started from one offered to this account: that page's `at://` URI. Leave out `projectUri`, and don't set `unclaimed` to `true`. |
+| `readings` | Up to 10 exact versions of outside readings to show on the page, each `{ "uri", "cid" }` for an `org.itfti.theoryOfChange` record. Mostly for a page started from an offered one. |
 
 Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 bytes), `provenance` and `state`. All are strings. Use `self-report`, `ai-assisted`, `peer-review` or `independent-evaluation` for `provenance`. Use `current`, `corrected`, `out-of-date` or `withdrawn` for `state`. Both are limited to 32 bytes. Optional strings are `title` (up to 120 graphemes and 1,200 bytes), `period` (up to 64 bytes), `published` (a date and time with a time zone) and `statusUrl` (a URI).
 
@@ -208,6 +212,7 @@ Choose the first route that fits. The person approves every publish or removal, 
    - If the tool returns an `approvalId` instead, the change is text only and the person allowed chat approval at sign-in. Show them the account and the exact preview, wait for their explicit approval in chat, then call `project_confirm` with the `approvalId`.
    - Call `project_publish_wait` with the `pendingId`. On `still_waiting`, call it again. On `changes_requested`, show their note, revise the draft, check it again and call `project_publish` again. On `approved`, give them the public link. On `partial`, read the outcome and use the offered theory-only retry. On `cancelled` or `expired`, stop and ask what they want.
    - To remove a project or one theory-of-change version, use `project_unpublish` or `theory_unpublish` the same way.
+   - To hand a page to another account, use `project_offer` and `project_move` the same way. See [Hand a page over](#hand-a-page-over).
    - A draft's `funding` entries are shown in the preview and written after the project. To add, edit or remove funding on a published project, use `funding_list`, `funding_publish` and `funding_unpublish` the same way. Each preview shows the entry as the project page will show it.
    - If the confirmation page asks them to sign in again, that is the one-time approval for project records, or for funding records the first time they publish funding.
 2. **Offer to connect the hosted MCP, if it isn't connected.** Explain it and add it only if they agree, as in step 2 of the [profile update guide](profile-draft-handoff.md#choose-the-route). In Claude Code, that's the optional `itf-profile` plugin.
@@ -215,8 +220,43 @@ Choose the first route that fits. The person approves every publish or removal, 
 
 Whichever route publishes it, each theory of change becomes a new version. Earlier versions stay listed on the project page.
 
+## Hand a page over
+
+A project page can move from the account that holds it to another one, such as the project's own account. Old links keep working: the old page then says it moved and links to the new one. It takes three steps, each approved by the account that writes it:
+
+1. **The holder offers the page.** In the app: **Hand this page over**, at the end of the project's editor. With the MCP: `project_offer` with the project's `key`, its current `expectedCid` from `project_list`, and the other account's Bluesky handle. The offer is public. Nobody is notified: give the other person the start link the app or the tool returns.
+2. **The other account starts its own page from it.** In the app: open the start link while signed in, choose what to keep, then publish. With the MCP: `project_publish` with a draft whose `project` has `movedFrom` set to the offered page's `at://` URI, and no `projectUri`.
+3. **The holder marks the old page moved.** In the app: **Mark this page moved** in the same editor section. With the MCP: `project_move` with the new page's `at://` URI. This can't be undone. The holder can also remove the old page's theory versions and funding entries.
+
+### Prepare the new owner's draft
+
+Use `project_list` (holder) or the offered page's address to find the `at://` URI for `movedFrom`. Copy the project fields the new owner wants to keep, and check them with the person: the new page is their own statement. Contributors and the old page's readings come across without being listed. List `readings` only to choose different ones.
+
+For the old page's theory of change, ask the person which they want:
+
+- **Publish it as the project's own:** copy it into `theoryOfChange` with `view: "stated"`. If it was an outside reading, record who in the project decided to adopt it, as in [step 1](#1-establish-the-approved-public-content).
+- **Keep it as the holder's view:** only for an outside reading (`inferred`). List its exact version under `project.readings`. It shows on the new page once the move is complete.
+- **Leave it out.** They can add a theory later.
+
+The app copies the old page's funding entries as drafts to review. In an MCP draft they don't come across by themselves: list the ones the new owner wants in `funding`. Either way they are published again as the new owner's statements.
+
+A fictional example, with the offered page's URI:
+
+```json
+{
+  "format": "itf.project-draft/0.1-local",
+  "project": {
+    "name": "Alder Tool Library",
+    "summary": "Neighbours lend and borrow household tools.",
+    "movedFrom": "at://did:plc:fictionalneighbours00000000/org.itfti.project/3mwcj3b6uak2f"
+  }
+}
+```
+
+The app and the MCP check that the page is offered to the signed-in account, and check again just before publishing.
+
 ## Limits
 
 The checker leaves the file unchanged. A pass means the draft's shape and graph are valid. Checking the account and the evidence is still up to you.
 
-An older app or MCP may refuse an inferred draft even for an unclaimed project. If the route refuses it before creating a confirmation, check the account and the unclaimed flag. Use the other route if it supports unclaimed pages. Keep the draft if neither route accepts it.
+An older app or MCP may refuse an inferred draft even for an unclaimed project. If the route refuses it before creating a confirmation, check the account and the unclaimed flag. Use the other route if it supports unclaimed pages. Keep the draft if neither route accepts it. The same goes for a draft with `movedFrom`: an older app or MCP refuses it.
