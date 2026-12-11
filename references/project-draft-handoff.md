@@ -5,7 +5,7 @@ Use this guide when someone wants a project page on [app.itfti.org](https://app.
 ## Choose the account and the kind of page
 
 - **A project the account runs:** Use `view: "stated"` for the project's own theory. Leave `project.unclaimed` out or set it to `false` for a new page.
-- **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for an outside reading. Check who will hold the record before preparing the draft. The public page names that account, says the project hasn't claimed the page or written the reading, and links to the holder on Bluesky for claim or removal requests.
+- **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for an outside reading. Check who will hold the record before preparing the draft. The public page names that account, says the project hasn't claimed the page or written the reading, and tells the project to email hello@citizeninfra.org to have the page claimed, changed or removed.
 
 To add an inferred theory to an existing unclaimed page, use its `projectUri` in the signed-in account. A theory-only draft can leave out `project`. If an edit includes project fields, leaving out `unclaimed` keeps the current setting.
 
