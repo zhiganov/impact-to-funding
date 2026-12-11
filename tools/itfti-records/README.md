@@ -125,6 +125,15 @@ shows an outside reading with `project.unclaimed: true` and
 doesn't run the project. For a project the account runs, omit the flag or set it
 to `false`.
 
+A page started from one offered to the account sets `project.movedFrom` to the
+offered record's `at://` URI, and can list that page's theory under
+`project.readings` as an exact version (URI and CID). Such a draft starts a new
+page, so it leaves out `projectUri`, and it can't set `unclaimed: true`. The
+checker doesn't check the offer itself: the app and the MCP check that the
+offered record names the signed-in account. `offeredTo` and `movedTo` are never
+in a draft: the holder writes them with their own approval. See the
+[handover design](../../docs/project-handover-design.md).
+
 The [project draft guide](../../references/project-draft-handoff.md) describes
 the full format and a route without the checker. App import comes in slice 4.
 

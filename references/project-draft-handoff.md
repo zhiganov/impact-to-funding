@@ -31,7 +31,7 @@ Use a JSON object with only these top-level fields:
 | `funding` | Optional list of up to 20 funding entries, as described below. Each becomes its own public record after the project is published. |
 | `projectUri` | Optional. For an update, use the record's `at://<DID>/org.itfti.project/<TID>` URI in the signed-in account. The key is the project record's 13-character TID. The app also accepts a handle in place of the DID. Leave this field out for a new project. |
 
-Include at least one of `project`, `theoryOfChange` and `funding`. Omit any unused part. Leave out `$type`, `contributors`, `readings`, `movedTo`, `createdAt` and `updatedAt`. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
+Include at least one of `project`, `theoryOfChange` and `funding`. Omit any unused part. Leave out `$type`, `contributors`, `readings`, `movedFrom`, `offeredTo`, `movedTo`, `createdAt` and `updatedAt`. The app and the MCP don't accept a handover draft yet. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
 
 ### Project fields
 

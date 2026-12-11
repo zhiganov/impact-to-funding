@@ -57,6 +57,8 @@ owner removes them.
 | `reports` | no | Up to 10, the profile's `reportLink`. |
 | `supportProfile` | no | A link, as in the profile. |
 | `readings` | no | Up to 10 strong references to `inferred` theories of change by other people that the owner chooses to show. |
+| `offeredTo` | no | The DID of the account the holder offers the page to ([handover](project-handover-design.md)). |
+| `movedFrom` | no | The `at://` URI of the project record this page was started from. |
 | `movedTo` | no | The `at://` URI of the record that replaces this one. |
 | `createdAt`, `updatedAt` | `createdAt` | Datetimes. |
 

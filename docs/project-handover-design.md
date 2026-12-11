@@ -78,9 +78,9 @@ project in the editor, prefilled:
 The page is published like any new project, after the usual preview and
 approval. It reads as the new owner's page from the start.
 
-MCP: `project_publish` with a draft that carries `movedFrom` (a new optional
-wrapper field, checked against an offer to the signed-in account) and
-`readings` for theories listed as readings. Adopted theories go in as
+MCP: `project_publish` with a draft whose `project` carries `movedFrom`
+(checked against an offer to the signed-in account) and `readings` for
+theories listed as readings. Adopted theories go in as
 `theoryOfChange`; funding as the draft's `funding` list.
 
 ### 3. The holder confirms

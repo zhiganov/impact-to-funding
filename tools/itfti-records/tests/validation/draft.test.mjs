@@ -113,7 +113,7 @@ test('only record-managed required fields are supplied by the checker', () => {
 test('wrapper, managed fields and deferred contributor fields are rejected', () => {
   assert.match(checkDraft({ ...draft, credentials: 'not-a-secret' }).errors.join('\n'), /Unknown draft field/);
   for (const [part, keys] of [
-    ['project', ['$type', 'createdAt', 'updatedAt', 'movedTo', 'contributors', 'readings']],
+    ['project', ['$type', 'createdAt', 'updatedAt', 'movedTo', 'offeredTo', 'contributors']],
     ['theoryOfChange', ['$type', 'project', 'createdAt', 'updatedAt']],
   ]) {
     for (const key of keys) {
@@ -198,4 +198,39 @@ test('funding entries follow the record rules and the draft rules', () => {
   assert.match(errors([grant], { ...draft.project, unclaimed: true }), /needs an evidence link/);
   assert.deepEqual(checkDraft({ format: draft.format, project: { ...draft.project, unclaimed: true },
     funding: [{ ...grant, evidence: 'https://riverside-trust.example/grants' }] }).errors, []);
+});
+
+// Fictional accounts and records.
+const offeredUri = 'at://did:plc:fictionalneighbours00000000/org.itfti.project/3mwcj3b6uak2f';
+const readingRef = {
+  uri: 'at://did:plc:fictionalneighbours00000000/org.itfti.theoryOfChange/3mwcj3b6uak3z',
+  cid: 'bafkreifoetmfh2grx6ewkt4yojsikrgywjy3ruhph3hxf5w3bozatxwg3q',
+};
+
+test('a page started from an offered one carries movedFrom and can list the old theory as a reading', () => {
+  const project = { ...draft.project, movedFrom: offeredUri, readings: [readingRef] };
+  const result = checkDraft({ format: draft.format, project, theoryOfChange: draft.theoryOfChange });
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.output.startsWith('```mermaid\n'));
+  assert.deepEqual(checkDraft({ format: draft.format, project: { ...draft.project, movedFrom: offeredUri } }).errors, []);
+});
+
+test('movedFrom names one project record, starts a new page and is never unclaimed', () => {
+  const errors = (project, extra = {}) => checkDraft({ format: draft.format, project: { ...draft.project, ...project }, ...extra }).errors.join('\n');
+  for (const movedFrom of ['https://app.itfti.org/project/x', 'at://did:plc:fictionalneighbours00000000/org.itfti.theoryOfChange/3mwcj3b6uak2f',
+    'at://did:plc:fictionalneighbours00000000/org.itfti.project/self', 7]) {
+    assert.match(errors({ movedFrom }), /movedFrom/);
+  }
+  assert.match(errors({ movedFrom: offeredUri }, { projectUri: 'at://did:web:maple-desk.example/org.itfti.project/3mwcj3b6uak2f' }),
+    /movedFrom starts a new page, so leave out projectUri/);
+  assert.match(errors({ movedFrom: offeredUri, unclaimed: true }), /unclaimed can't be true/);
+  assert.deepEqual(checkDraft({ format: draft.format, project: { ...draft.project, movedFrom: offeredUri, unclaimed: false } }).errors, []);
+});
+
+test('readings in a draft are exact versions of theory records', () => {
+  const errors = (readings) => checkDraft({ format: draft.format, project: { ...draft.project, readings } }).errors.join('\n');
+  assert.match(errors([{ uri: readingRef.uri }]), /project:/);
+  assert.match(errors([{ ...readingRef, uri: offeredUri }]), /reading 1 must point to one org.itfti.theoryOfChange record/);
+  assert.match(errors(Array(11).fill(readingRef)), /project:/);
+  assert.equal(errors([readingRef]), '');
 });
