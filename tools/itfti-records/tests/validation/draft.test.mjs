@@ -172,3 +172,30 @@ test('CLI reports bad drafts, JSON, missing files and usage with exit 1', () => 
     rmSync(directory, { recursive: true });
   }
 });
+
+// Fictional funder and amounts.
+const grant = {
+  funder: { name: 'Riverside Trust', website: 'https://riverside-trust.example' }, outcome: 'awarded',
+  programme: 'Open Tools Fund', year: 2025, kind: 'grant', amount: { value: 12000, currency: 'GBP' },
+};
+
+test('a draft can carry funding entries, which the checker lists after the project', () => {
+  const result = checkDraft({ format: draft.format, project: draft.project, funding: [grant] });
+  assert.deepEqual(result.errors, []);
+  assert.match(result.output, /Funding, each published as its own record after the project:\n- Riverside Trust · Open Tools Fund · 2025 · grant · 12,000 GBP \(awarded\)\n$/);
+  const alone = checkDraft({ format: draft.format, funding: [grant], projectUri: 'at://did:web:maple-desk.example/org.itfti.project/3mwcj3b6uak2f' });
+  assert.deepEqual(alone.errors, []);
+});
+
+test('funding entries follow the record rules and the draft rules', () => {
+  const errors = (funding, project = draft.project) => checkDraft({ format: draft.format, project, funding }).errors.join('\n');
+  assert.match(errors([]), /at least one entry/);
+  assert.match(errors(Array(21).fill(grant)), /at most 20/);
+  assert.match(errors([{ ...grant, project: 'at://x/org.itfti.project/3mwcj3b6uak2f' }]), /funding 1: field "project" is not allowed/);
+  assert.match(errors([{ ...grant, outcome: undefined }]), /funding 1:/);
+  assert.match(errors([{ ...grant, funder: { name: 'R', website: 'http://riverside-trust.example' } }]), /funder.website must be an https link/);
+  assert.match(errors([{ ...grant, amount: { value: 1, currency: 'pounds' } }]), /funding 1:/);
+  assert.match(errors([grant], { ...draft.project, unclaimed: true }), /needs an evidence link/);
+  assert.deepEqual(checkDraft({ format: draft.format, project: { ...draft.project, unclaimed: true },
+    funding: [{ ...grant, evidence: 'https://riverside-trust.example/grants' }] }).errors, []);
+});
