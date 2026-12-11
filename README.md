@@ -36,6 +36,8 @@ claude plugin install itf@impact-to-funding
 
 Then type `/itf:impact-to-funding`.
 
+To publish your impact profile or project pages from Claude Code, also install the optional `itf-profile` plugin with `claude plugin install itf-profile@impact-to-funding`. It connects to the hosted ItFtI service; `itf` itself stays offline. See the [install guide](docs/install.md#hosted-profile-mcp-for-profile-updates).
+
 **Codex, OpenCode and other agents:** from your project, run
 
 ```sh
