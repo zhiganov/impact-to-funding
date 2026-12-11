@@ -41,11 +41,11 @@ test('unclaimed is optional and must be a boolean when supplied', () => {
   }
 });
 
-test('the guide inline JSON is accepted by the real checker', () => {
+test('every inline JSON example in the guide is accepted by the real checker', () => {
   const guide = readFileSync(new URL('../../../../references/project-draft-handoff.md', import.meta.url), 'utf8');
-  const example = guide.match(/```json\n([\s\S]*?)```/);
-  assert.ok(example);
-  assert.deepEqual(checkDraft(JSON.parse(example[1])).errors, []);
+  const examples = [...guide.matchAll(/```json\n([\s\S]*?)```/g)];
+  assert.ok(examples.length >= 2);
+  for (const [, example] of examples) assert.deepEqual(checkDraft(JSON.parse(example)).errors, []);
 });
 
 test('either part can stand alone, including an existing project URI', () => {
