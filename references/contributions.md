@@ -159,3 +159,31 @@ A public candidate needs its own exact content/audience approval under the
 need not include personal theories, and a curated personal report may omit
 restricted projects without misleadingly implying the remainder is exhaustive.
 No account, group, database, hosted service or protocol integration is required.
+
+## Publish your part in a project
+
+When a builder wants their part in a public project page on record, help them
+write one line about what they did, not its impact: for example, "one editing
+pass on the meeting guide". Add the kind of work (code, docs, maintenance,
+coordination, facilitation, care, research, design or other), whether they are
+still doing it, are done, or did it some time ago, and, if they like, more detail
+and the months it ran.
+
+The part is a public `org.itfti.contribution` record in their own account,
+pointing at the project page. It shows as confirmed only when the project names
+them as a contributor. Otherwise it shows under Other contributions on their
+profile. Say which before they approve, and don't call a part confirmed when the
+project doesn't name them.
+
+- **Hosted MCP, if it's connected.** Use `contribution_publish` with the project
+  page's `at://` URI and the part. Show them the returned account and how the part
+  will read, then follow the approval as in
+  [publish a project](project-draft-handoff.md#publish-it): an `approvalId` for
+  chat approval through `project_confirm`, or a `confirmUrl` for their browser.
+  There is one part per project: to change or remove it, use `contribution_list`
+  for its `key` and `expectedCid`, then `contribution_publish` or
+  `contribution_unpublish`. The first time, the confirmation page may ask them to
+  sign in again to approve contribution records.
+- **The app.** Signed in at [app.itfti.org](https://app.itfti.org), they find
+  each project that names them on their own profile and on **Notifications**.
+  They choose **Confirm your part**, fill in the form and approve it.
