@@ -5,7 +5,7 @@ Use this guide when someone wants a project page on [app.itfti.org](https://app.
 ## Choose the account and the kind of page
 
 - **A project the account runs:** Use `view: "stated"` for the project's own theory. Leave `project.unclaimed` out or set it to `false` for a new page.
-- **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for an outside reading. Check who will hold the record before preparing the draft. The public page names that account, shows the theory as an assessment by that account, says the project hasn't claimed the page or written the reading, and tells the project to email hello@citizeninfra.org to have the page claimed, changed or removed.
+- **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for a theory of change you reconstructed from outside the project; the app shows it as "reconstructed by" you. Check who will hold the record before preparing the draft. The public page names that account, shows the theory as an assessment by that account, says the project hasn't claimed the page or written the reading, and tells the project to email hello@citizeninfra.org to have the page claimed, changed or removed.
 
 - **A page another account offered to this one:** Start a new page from it with `project.movedFrom`. See [Hand a page over](#hand-a-page-over).
 
@@ -17,7 +17,7 @@ Read the project material the person supplies or has cleared for use. Agree what
 
 Use [understanding and learning](learning.md) to develop a theory, or the [reconstruction playbook](../playbooks/reconstruct-theory-of-change.md) to explain existing work. Say whether the theory is the project's stated account or an inferred reading. Keep activities and outputs separate from outcomes.
 
-When a project adopts an outside reading as its own, record who made the decision, when, and which version they adopted. Use a separate source, such as meeting notes or a dated confirmation from someone authorised to speak for the project. The publication record identifies the publishing account and publication time. If adoption is unconfirmed, keep the reading `inferred` and leave it off the project's own page.
+When a project adopts a reconstruction as its own, record who made the decision, when, and which version they adopted. Use a separate source, such as meeting notes or a dated confirmation from someone authorised to speak for the project. The publication record identifies the publishing account and publication time. If adoption is unconfirmed, keep the reading `inferred` and leave it off the project's own page.
 
 Give each link its own `support` judgement using the [claim guidance](claims.md). Give the reason in `mechanism` or in the cited evidence. Say what the source covers and keep contrary evidence visible. Use `not-assessed` where support is unknown or hasn't been assessed. An assessment that found too little evidence is `insufficient`. Don't guess which links hold.
 
@@ -50,7 +50,7 @@ Text limits use UTF-8 bytes. Some also count graphemes, or characters as a reade
 | `reports` | Up to 10 report objects, as described below. |
 | `supportProfile` | Link to where the project says how people can support it: a page or an `itf-manifest.json` file. |
 | `movedFrom` | For a page started from one offered to this account: that page's `at://` URI. Leave out `projectUri`. Set `unclaimed` to `true` only if this account doesn't run the project either. |
-| `readings` | Up to 10 exact versions of outside readings to show on the page, each `{ "uri", "cid" }` for an `org.itfti.theoryOfChange` record. Mostly for a page started from an offered one. |
+| `readings` | Up to 10 exact versions of theories of change other accounts reconstructed, to show on the page under "Reconstructed by others", each `{ "uri", "cid" }` for an `org.itfti.theoryOfChange` record. Mostly for a page started from an offered one. |
 
 Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 bytes), `provenance` and `state`. All are strings. Use `self-report`, `ai-assisted`, `peer-review` or `independent-evaluation` for `provenance`. Use `current`, `corrected`, `out-of-date` or `withdrawn` for `state`. Both are limited to 32 bytes. Optional strings are `title` (up to 120 graphemes and 1,200 bytes), `period` (up to 64 bytes), `published` (a date and time with a time zone) and `statusUrl` (a URI).
 
@@ -58,13 +58,13 @@ Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 by
 
 | Field | Value |
 |---|---|
-| `view` | Required string up to 32 bytes. Use `stated` for the project's own theory. Use `inferred` for an outside reading on an unclaimed page. |
+| `view` | Required string up to 32 bytes. Use `stated` for the project's own theory. Use `inferred` for a reconstruction on an unclaimed page. |
 | `title` | Required string. Up to 120 graphemes and 1,200 bytes. |
 | `period` | String describing the time covered. Up to 64 bytes. |
 | `nodes` | Required array of up to 40 node objects. |
 | `links` | Required array of up to 80 link objects. |
 | `uncertainty` | String. The main gap or open question, up to 300 graphemes and 3,000 bytes. |
-| `method` | String. How it was made: what you read and when, the playbook or tools used, whether an AI agent drafted it, and who checked it. Up to 300 graphemes and 3,000 bytes. Pages show it under "How this assessment was made". Fill it in for an outside reading. |
+| `method` | String. How it was made: what you read and when, the playbook or tools used, whether an AI agent drafted it, and who checked it. Up to 300 graphemes and 3,000 bytes. Pages show it under "How it was reconstructed". Fill it in for an outside reading. |
 
 Each node needs:
 
@@ -233,12 +233,12 @@ A project page can move from the account that holds it to another one, usually t
 
 Use `project_list` (holder) or the offered page's address to find the `at://` URI for `movedFrom`. Copy the project fields the new owner wants to keep, and check them with the person: the new page is their own statement. Contributors and the old page's readings come across without being listed. List `readings` only to choose different ones.
 
-First ask whether the new account runs the project. If it doesn't, set `project.unclaimed: true`, keep the theory `inferred`, and publish it as the new holder's assessment: the "keep as a reading" choice below isn't available, because unclaimed pages don't show readings.
+First ask whether the new account runs the project. If it doesn't, set `project.unclaimed: true`, keep the theory `inferred`, and publish it as the new holder's reconstruction: the "keep it as the holder's reconstruction" choice below isn't available, because unclaimed pages don't show other accounts' reconstructions.
 
 For the old page's theory of change, ask the person which they want:
 
-- **Publish it as the project's own:** copy it into `theoryOfChange` with `view: "stated"`. If it was an outside reading, record who in the project decided to adopt it, as in [step 1](#1-establish-the-approved-public-content).
-- **Keep it as the holder's view:** only for an outside reading (`inferred`). List its exact version under `project.readings`. It shows on the new page once the move is complete.
+- **Publish it as the project's own:** copy it into `theoryOfChange` with `view: "stated"`. If it was a reconstruction, record who in the project decided to adopt it, as in [step 1](#1-establish-the-approved-public-content).
+- **Keep it as the holder's reconstruction:** only for a reconstruction (`inferred`). List its exact version under `project.readings`. It shows on the new page once the move is complete.
 - **Leave it out.** They can add a theory later.
 
 The app copies the old page's funding entries as drafts to review. In an MCP draft they don't come across by themselves: list the ones the new owner wants in `funding`. Either way they are published again as the new owner's statements.

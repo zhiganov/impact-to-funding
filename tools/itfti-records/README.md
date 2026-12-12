@@ -31,7 +31,7 @@ in CI and daily.
 The local copy of
 [`com.atproto.repo.strongRef`](https://github.com/bluesky-social/atproto/blob/main/lexicons/com/atproto/repo/strongRef.json)
 supplies the standard URI-and-CID shape used by a theory's project reference
-and the project's optional readings.
+and the project's optional readings (other accounts' reconstructions).
 `org.itfti.group` accepts only `kind: "guild"`. Projects use their own record.
 
 The person's own profile stays `org.itfti.profile`, which is live and defined
@@ -127,7 +127,7 @@ checks reject missing endpoints, duplicate IDs and links to themselves.
 Validation does not approve the content for publication.
 
 The fictional [Alder Tool Library draft](examples/alder-tool-library-draft.json)
-shows an outside reading with `project.unclaimed: true` and
+shows a reconstructed theory of change with `project.unclaimed: true` and
 `theoryOfChange.view: "inferred"`. The flag means the account holding the record
 doesn't run the project. For a project the account runs, omit the flag or set it
 to `false`.
