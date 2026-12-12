@@ -9,7 +9,7 @@ Use this guide when someone wants a project page on [app.itfti.org](https://app.
 
 - **A page another account offered to this one:** Start a new page from it with `project.movedFrom`. See [Hand a page over](#hand-a-page-over).
 
-To add an inferred theory to an existing unclaimed page, use its `projectUri` in the signed-in account. A theory-only draft can leave out `project`. If an edit includes project fields, leaving out `unclaimed` keeps the current setting.
+To add an inferred theory to an existing unclaimed page, use its `projectUri` in the signed-in account. A theory-only draft can leave out `project`. If an edit includes project fields, it changes only the fields it names: anything left out, `unclaimed` included, keeps its current value. To clear an optional field, send `""` for text or a link, or `[]` for a list. The project's `name` is always required.
 
 ## 1. Establish the approved public content
 
