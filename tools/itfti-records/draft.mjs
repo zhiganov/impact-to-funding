@@ -159,6 +159,18 @@ export function checkDraft(draft) {
       errors.push(`${name}: ${error.message}`);
     }
   }
+  // A theory must fit its page: the project's own on a page the account runs,
+  // a reconstruction on an unclaimed one. An edit that leaves the flag out
+  // keeps the page's current value, which only the app or the MCP can check.
+  if (theory) {
+    const flag = isObject(draft.project) && Object.hasOwn(draft.project, 'unclaimed') ? draft.project.unclaimed === true
+      : draft.projectUri ? undefined : false;
+    if (flag === true && theory.view === 'stated') {
+      errors.push('theoryOfChange: this page says you don’t run the project, so its theory of change must be your reconstruction (view "inferred"). This draft says it’s the project’s own.');
+    } else if (flag === false && theory.view === 'inferred') {
+      errors.push('theoryOfChange: use a stated theory of change on your project page. This draft has a reconstructed theory of change (view "inferred") and the project isn’t marked unclaimed.');
+    }
+  }
   if (errors.length) return { errors, output: '' };
   const output = theory
     ? `\`\`\`mermaid\n${tocToMermaid(theory)}\`\`\`\n\n${tocToText(theory)}\n`
