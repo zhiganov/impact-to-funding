@@ -241,3 +241,16 @@ test('a theory can say how it was made', () => {
   assert.deepEqual(checkDraft({ ...draft, theoryOfChange: { ...draft.theoryOfChange, method } }).errors, []);
   assert.match(checkDraft({ ...draft, theoryOfChange: { ...draft.theoryOfChange, method: 'x'.repeat(301) } }).errors.join('\n'), /method/);
 });
+
+test('a theory must fit its page: stated only on a claimed page, inferred only on an unclaimed one', () => {
+  const alder = JSON.parse(readFileSync(new URL('../../examples/alder-tool-library-draft.json', import.meta.url), 'utf8'));
+  // The example is an unclaimed page with a reconstruction: it passes.
+  assert.deepEqual(checkDraft(alder).errors, []);
+  const stated = { ...alder, theoryOfChange: { ...alder.theoryOfChange, view: 'stated' } };
+  assert.match(checkDraft(stated).errors.join('\n'), /must be your reconstruction/);
+  const { unclaimed, ...claimedProject } = alder.project;
+  assert.match(checkDraft({ ...alder, project: claimedProject }).errors.join('\n'), /use a stated theory of change/);
+  // An edit that leaves the flag out keeps the page's value, which the checker can't see.
+  const edit = { format: alder.format, projectUri: 'at://did:plc:abcdefghijklmnopqrstuvwx/org.itfti.project/3mwcj3b6uak2f', theoryOfChange: alder.theoryOfChange };
+  assert.deepEqual(checkDraft(edit).errors, []);
+});
