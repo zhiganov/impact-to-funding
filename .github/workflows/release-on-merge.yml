@@ -83,6 +83,12 @@ jobs:
         with:
           node-version: 22
 
+      # The records tools' tests are part of npm test and need their own
+      # dependency (@atproto/lexicon), which the root package doesn't install.
+      - name: Install the records tools' dependencies
+        if: env.EXISTS == 'false'
+        run: npm ci --prefix tools/itfti-records --ignore-scripts --no-audit --no-fund
+
       - name: Run the package tests
         if: env.EXISTS == 'false'
         run: npm test
