@@ -47,8 +47,13 @@ Write in the plain style from `AGENTS.md`. Never claim a check you didn't see pa
 - Check coverage: every PR number in the range's commit messages should
   appear in the notes, or be left out on purpose (for example a docs-only change).
   Issue numbers that sit beside a PR number don't need their own mention.
-- Run the package tests (`node --test tests/*.test.mjs`, from a checkout folder
-  named `impact-to-funding`) and each changed tool's tests.
+- Run the same commands the release workflow runs, in a clean checkout in a
+  folder named `impact-to-funding`: `npm ci --prefix tools/itfti-records
+  --ignore-scripts`, then `npm test` from the root. Also run each changed
+  tool's own tests. Running only `tests/*.test.mjs`, or testing in a checkout
+  that already has `tools/itfti-records/node_modules`, can pass while the
+  workflow fails, as the first v0.10.0 run did. On Windows the setup, undo and
+  update-notice tests need a POSIX host; the workflow runs them on Ubuntu.
 - Open the pull request. List anything you described from sources rather than
   your own work.
 
