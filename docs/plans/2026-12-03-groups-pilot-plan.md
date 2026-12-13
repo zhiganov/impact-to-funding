@@ -94,6 +94,18 @@ so this stage tests shared writing and roles, not private records.
 | 5. Bob tries to edit Alice's contribution; the outsider tries to write. | Roles decide who may write and edit. | The exact errors. |
 | 6. Remove Bob; Bob tries to write. Read the audit log. | Removal stops writes; the log records what happened. | The error and the log entries. |
 
+## Stage B3: a project account becomes a group
+
+Added and approved on 2026-12-13 (itfti-website#117: "the project account becomes the group"). Local only, on group-host 0.15.0 and `@atproto/dev-env` 0.7.29, with invented accounts: `opendoor.test` (the project), `mira.test` and `ren.test` (contributors), `alice.test` (who brings it to the host), `outsider.test`.
+
+| Step | What it shows | Evidence kept |
+|---|---|---|
+| 1. As `opendoor.test`, publish an `org.itfti.project` and create an `org.itfti.work` member space with Mira and Ren as members. Mira writes a contribution into it; the project writes a decision on it by URI and CID. | The starting point: a project with a member space on an ordinary PDS. | DIDs, addresses, CIDs. |
+| 2. Alice brings `opendoor.test` to group-host (`atgrp account import`, with the PDS's emailed code). | An account becomes a group, keeping its DID. | `checkImport`'s plan, and the DID before and after. |
+| 3. Read everything back from the host. | Addresses survive: the project record, the space, Mira's contribution, the decision's reference. | The same URIs and CIDs, read from the new place. |
+| 4. Read the shared work with the app's own `src/spaces.js`. | app.itfti.org sees the group's shared work after the move. | What it reads. |
+| 5. An outsider tries to read. | Access still holds after the move. | The error. |
+
 ## Stage C: an independent reader (optional)
 
 Try reading the stage A space with software that didn't write it: PDSls, which
