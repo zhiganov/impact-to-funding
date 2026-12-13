@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-03. **For:** [#21](https://github.com/zhiganov/impact-to-funding/issues/21)'s
 first acceptance item. **Status:** stage A ran on 2026-12-03 and all nine steps
-passed ([results](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7372257812)). Stages B and C haven't run and need their own approval.
+passed ([results](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7372257812)). Stages B and C haven't run and need their own approval. Stage B (with B2) was approved on 2026-12-13 to run in a Claude Code session.
 
 The pilot checks whether ItF's project and guild records
 ([`tools/itfti-records`](../../tools/itfti-records/README.md), from #177) work
@@ -20,6 +20,7 @@ this useful, or about impact.
 |---|---|
 | A. Member space on a PDS | Can a project account hold an `org.itfti.work` space with a member list, and can two contributors write ItF records into it from their own accounts? |
 | B. Space in a group | Can the same records live in a group's space on group-host, with roles deciding who reads and writes? |
+| B2. Group account through certified-group-service | Can several members write ItF records to one group account on a PDS, with roles deciding who may write? (Public records only: no spaces.) |
 | C. Independent reader (optional) | Can software other than the one that wrote the records read them? |
 
 Stage A doesn't depend on B. If B fails, A's results still stand.
@@ -35,6 +36,7 @@ and pin what was used.
 | Atmosphere Groups spec | [`6bb0f3a`](https://tangled.org/atmospheregroups.org/spec/blob/6bb0f3a81381722e627432a0d3473cc12e31f0a1/spec.md) (beta, 2026-12-01) | |
 | Local PDS and PLC (stage A) | `@atproto/dev-env` 0.7.29, which runs `@atproto/pds` ^0.6.1 | Starts a PDS and a PLC directory locally, so no domain is needed. |
 | Group host (stage B) | [group-host](https://knotless.dev/chadtmiller.com/group-host) at `d14e439` (after 0.10.0) | Its `just dev` starts its own reference PDS, PLC, host and console. |
+| certified-group-service (stage B2) | [hypercerts-org/certified-group-service](https://github.com/hypercerts-org/certified-group-service) at `9e0e974` (0.7.0) | Runs in front of a local PDS from `@atproto/dev-env`. |
 | ItF records | `tools/itfti-records` at `64488a7` (#178 merged) | |
 | Node | 22 or later (group-host asks for its `.node-version`) | |
 
@@ -74,6 +76,23 @@ with it; add `outsider.test` if it allows.
 | 4. Alice and Bob each write an `org.itfti.contribution` into the space. | Members write ItF records into a group space. | Addresses and CIDs. |
 | 5. Write `org.itfti.group` (kind `guild`) as the group. | An app can write as the group through the host's sign-in. | The record, and which member authorised it. |
 | 6. An outsider, then Bob after removal, try to read the space. | Roles, not the roster, decide access; removal stops it. | The exact errors. |
+
+## Stage B2: a group account through certified-group-service
+
+Added on 2026-12-13. Runs after stage B, on a local PDS and PLC from
+`@atproto/dev-env`, with certified-group-service in front of it. Accounts:
+`alice.test` (owner), `bob.test` (member), `outsider.test`. All invented.
+certified-group-service writes to the group's public repo; it has no spaces,
+so this stage tests shared writing and roles, not private records.
+
+| Step | What it shows | Evidence kept |
+|---|---|---|
+| 1. Start the PDS and PLC, then certified-group-service pointed at them. | The service runs locally. | Its commit and the versions. |
+| 2. As Alice, register a group. Add Bob as a member. | A group account with an owner and a member exists. | The group's DID and the member list. |
+| 3. Alice and Bob each write an `org.itfti.contribution` to the group's repo through the service. | Members write ItF records as the group. | Addresses, CIDs, and the service's record of who wrote each. |
+| 4. As the group, write `org.itfti.group` (kind `guild`). | The group can describe itself in ItF's terms. | The record and who wrote it. |
+| 5. Bob tries to edit Alice's contribution; the outsider tries to write. | Roles decide who may write and edit. | The exact errors. |
+| 6. Remove Bob; Bob tries to write. Read the audit log. | Removal stops writes; the log records what happened. | The error and the log entries. |
 
 ## Stage C: an independent reader (optional)
 
