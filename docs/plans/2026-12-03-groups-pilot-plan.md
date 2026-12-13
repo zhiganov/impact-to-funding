@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-03. **For:** [#21](https://github.com/zhiganov/impact-to-funding/issues/21)'s
 first acceptance item. **Status:** stage A ran on 2026-12-03 and all nine steps
-passed ([results](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7372257812)). Stages B and C haven't run and need their own approval. Stage B (with B2) was approved on 2026-12-13 to run in a Claude Code session.
+passed ([results](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7372257812)). Stages B and C haven't run and need their own approval. Stage B (with B2) was approved on 2026-12-13 and ran that day: B passed, B2 stopped at step 2 ([results](https://github.com/zhiganov/impact-to-funding/issues/21#issuecomment-7669435166)).
 
 The pilot checks whether ItF's project and guild records
 ([`tools/itfti-records`](../../tools/itfti-records/README.md), from #177) work
