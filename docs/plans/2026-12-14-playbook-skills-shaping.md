@@ -43,7 +43,7 @@ Revised after the [spike](2026-12-14-playbook-skills-spike.md).
 |------|-----------|:----:|
 | A1 | One plugin per playbook at `./plugins/<name>/`, holding one short `SKILL.md` with a task-specific description and no playbook text | |
 | A2 | Its `plugin.json` lists `"dependencies": ["itf"]`, so installing it installs and enables the core, and the core can't be disabled while it is enabled | |
-| A3 | The entry skill tells Claude to invoke `itf:impact-to-funding` and follow its named playbook, so either route ends in the core's one copy | |
+| A3 | The entry skill tells Claude to invoke `itf:impact-to-funding`, then read `playbooks/<task>.md` in the base directory that skill reports, so either route ends in the core's one copy | |
 | A4 | Marketplace entry per playbook with a relative-path source, beside `itf-profile` | |
 | A5 | The package check confirms each entry plugin names a playbook file that exists in the core | |
 
@@ -94,8 +94,57 @@ Revised after the [spike](2026-12-14-playbook-skills-spike.md).
 
 Open before building:
 
-- Routing tested on 2026-12-14 (three Sonnet runs, see the spike): every route ended in the core and one read of the playbook. One refinement: the entry skill should point at the playbook precisely, so Claude doesn't search for it.
-- Detail A into concrete affordances, then slice.
+- Routing tested on 2026-12-14 (three Sonnet runs, see the spike): every route ended in the core and one read of the playbook. A3 now points at the playbook through the core skill's reported base directory, so Claude doesn't search for it.
+- Detailed below; sliced in the [slices doc](2026-12-14-playbook-skills-slices.md).
+
+## Detail A: Concrete affordances
+
+### Places
+
+| # | Place | Description |
+|---|-------|-------------|
+| P1 | Plugin marketplace (Claude Code) | `/plugin` or `claude plugin install`: where a person finds and installs a plugin |
+| P2 | Claude Code session | The conversation where the person asks for help |
+| P3 | Core plugin `itf` (installed) | The core skill, its boundaries and its playbook files |
+| P4 | Repository (maintainer) | Source files and the package test |
+
+### UI affordances
+
+| # | Place | Component | Affordance | Control | Wires Out | Returns To |
+|---|-------|-----------|------------|---------|-----------|------------|
+| U1 | P1 | marketplace | Listing for `itf-<task>`: name and task description | render | — | — |
+| U2 | P1 | marketplace | Install `itf-<task>@impact-to-funding` | click | → N3 | — |
+| U3 | P1 | marketplace | Install message naming `itf` as installed with it | render | — | — |
+| U4 | P2 | session | Person's request, such as "help me ask a foundation for support" | type | → N4 | — |
+| U5 | P2 | session | Guided draft, following the core playbook and boundaries | render | — | — |
+| U6 | P4 | terminal | `npm test` result for entry plugins, naming what is wrong | render | — | — |
+| U7 | P4 | docs | "Install one task" section in `docs/install.md` and the README | render | → U2 | — |
+
+### Code affordances
+
+| # | Place | Component | Affordance | Control | Wires Out | Returns To |
+|---|-------|-----------|------------|---------|-----------|------------|
+| N1 | P4 | entry plugin | `plugins/itf-<task>/.claude-plugin/plugin.json`: name, version, description, `"dependencies": ["itf"]` | config | — | → N3, → N7 |
+| N2 | P2 | entry plugin | `plugins/itf-<task>/skills/<task>/SKILL.md`: task description; body invokes `itf:impact-to-funding`, then reads `playbooks/<task>.md` in the base directory it reports | invoke | → N5, → N6 | — |
+| N3 | P1 | Claude Code | Installer: installs and enables `itf` at the same scope | call | → S2, → U3 | — |
+| N4 | P2 | Claude Code | Skill selection: matches the request against the descriptions of N2 and N5 | call | → N2 or → N5 | — |
+| N5 | P3 | core skill | `itf:impact-to-funding`: routing, boundaries, privacy | invoke | → N6 | — |
+| N6 | P3 | core skill | `playbooks/<task>.md`, the one copy | read | — | → U5 |
+| N7 | P4 | package test | Entry-plugin test in `tests/package.test.mjs`: versions match S1; dependency is `itf`; the playbook N2 names exists; N2 holds no playbook text | call | → U6 | — |
+
+### Data stores
+
+| # | Place | Store | Description |
+|---|-------|-------|-------------|
+| S1 | P4 | `.claude-plugin/marketplace.json` | One entry per entry plugin, relative-path source `./plugins/itf-<task>` | 
+| S2 | P1 | Installed plugins (user settings) | Records `itf-<task>` and `itf` as installed and enabled |
+
+Reads: S1 → U1 (listing) and → N7 (version check). S2 → N4 (which skills are available).
+
+### Notes
+
+- A relative-path plugin is served from the repo's default branch, like `itf-profile`. The core comes from a release archive. With a bare-name dependency, an entry plugin can meet any `itf` version, so N7 checks the playbook names against the core on `main`. Renaming a playbook means updating its entry plugin in the same change.
+- `github-sponsorship` keeps the core's narrow trigger: its entry description names only GitHub Sponsors material and `FUNDING.yml`.
 
 ## Spike
 
