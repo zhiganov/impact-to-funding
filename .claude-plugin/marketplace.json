@@ -45,13 +45,13 @@
     },
     {
       "name": "itf-organisation-contributions",
-      "description": "Optional add-on: explore how to contribute your skills to an existing organisation. Installs itf and hands over to its organisation contribution playbook.",
-      "version": "0.1.0",
+      "description": "Optional add-on: help an organisation you care about with your skills. Installs itf and hands over to its organisation contribution playbook.",
+      "version": "0.1.1",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-organisation-contributions",
-        "sha": "e41dc82c46bb027df638bd28cad3b21825ae9ad8"
+        "sha": "115ddc33511b2ef869a7822c926a60e24613db4d"
       }
     },
     {
