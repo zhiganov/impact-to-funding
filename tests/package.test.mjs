@@ -327,7 +327,7 @@ test('playbook marketplace entries pin plugins and name existing playbooks', () 
     const playbook = `playbooks/${match[1]}.md`;
     assert.ok(statSync(path.join(root, playbook), { throwIfNoEntry: false })?.isFile(), `${name}: missing ${playbook}`);
     assert.equal(source?.source, 'git-subdir', `${name}: expected a git-subdir source`);
-    assert.equal(source.url, 'https://github.com/ItFtI-org/itf-playbooks.git', `${name}: wrong plugin repository`);
+    assert.equal(source.url, 'https://github.com/ItFtI-org/itf-plugins.git', `${name}: wrong plugin repository`);
     assert.equal(source.path, `plugins/${name}`, `${name}: wrong plugin path`);
     assert.match(source.sha ?? '', /^[a-f0-9]{40}$/i, `${name}: expected a full commit SHA`);
     assert.ok(typeof version === 'string' && version.trim(), `${name}: expected a version`);
