@@ -4,7 +4,7 @@ shaping: true
 
 # Playbooks as installable skills — Slices
 
-Slices of shape A in the [shaping doc](2026-12-14-playbook-skills-shaping.md). Affordance IDs refer to its "Detail A" section. Build brief for V1 and V2: [brief](2026-12-14-playbook-skills-v1-v2-brief.md).
+Slices of shape A in the [shaping doc](2026-12-14-playbook-skills-shaping.md). Affordance IDs refer to its "Detail A" section. Build briefs: [V1 and V2](2026-12-14-playbook-skills-v1-v2-brief.md) (shipped in #241), [V3](2026-12-14-playbook-skills-v3-brief.md).
 
 The entry plugins live in a separate public repo, `ItFtI-org/itf-plugins`, so a clone of ItF keeps exactly one `SKILL.md` (R9). ItF's marketplace lists them.
 
