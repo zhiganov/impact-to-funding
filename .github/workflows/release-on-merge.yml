@@ -114,4 +114,5 @@ jobs:
     uses: ./.github/workflows/release-plugin.yml
     with:
       tag: ${{ needs.tag.outputs.tag }}
-    secrets: inherit
+    secrets:
+      ITFTI_PLUGINS_DEPLOY_KEY: ${{ secrets.ITFTI_PLUGINS_DEPLOY_KEY }}
