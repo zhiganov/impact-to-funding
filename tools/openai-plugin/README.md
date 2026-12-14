@@ -44,7 +44,7 @@ openai-plugin/
   mcp.json           one server, itfti: streamable HTTP at https://mcp.itfti.org/mcp,
                      OAuth with dynamic client registration
   assets/logo.svg    the ItFtI seal, square, used as logo and composerIcon
-  skills/itf/        SKILL.md, playbooks/, references/, assets/, the linked
+  skills/impact-to-funding/        SKILL.md, playbooks/, references/, assets/, the linked
                      examples/ and tool READMEs, mcp/README.md,
                      LICENSE, LICENSE-CODE, PRIVACY.md, SOURCES.md
   provenance.json    source commit, tag, skill version, server URL,

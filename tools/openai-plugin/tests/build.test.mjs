@@ -84,22 +84,22 @@ test('the default source root is the repository containing the build tool', () =
   assert.equal(defaultSourceRoot(), repositoryRoot);
 });
 
-test('the package has the portable layout: plugin.json, mcp.json, skills/itf, assets', async (t) => {
+test('the package has the portable layout: plugin.json, mcp.json, skills/impact-to-funding, assets', async (t) => {
   const f = fixture(t);
   const result = await run(f.build, f);
   assert.equal(result.status, 'built');
   assert.deepEqual(readdirSync(f.output).sort(), ['assets', 'mcp.json', 'plugin.json', 'provenance.json', 'skills']);
-  assert.deepEqual(readdirSync(path.join(f.output, 'skills')), ['itf']);
+  assert.deepEqual(readdirSync(path.join(f.output, 'skills')), ['impact-to-funding']);
   assert.deepEqual(readdirSync(path.join(f.output, 'assets')), ['logo.svg']);
   for (const file of ['SKILL.md', 'playbooks/guide.md', 'references/claims.md', 'assets/report.md',
     'examples/bar.md', 'tools/widget/README.md', 'mcp/README.md', 'PRIVACY.md', 'SOURCES.md', 'LICENSE', 'LICENSE-CODE']) {
-    assert.ok(existsSync(path.join(f.output, 'skills/itf', file)), file);
+    assert.ok(existsSync(path.join(f.output, 'skills/impact-to-funding', file)), file);
   }
   // The skill keeps its own frontmatter, unchanged.
-  assert.equal(readFileSync(path.join(f.output, 'skills/itf/SKILL.md'), 'utf8'), skill);
+  assert.equal(readFileSync(path.join(f.output, 'skills/impact-to-funding/SKILL.md'), 'utf8'), skill);
   // No local runtime, docs, manager, hooks, apps or Codex-only manifest.
-  for (const absent of ['library-runtime', 'skills/itf/library-runtime', 'skills/itf/docs', 'skills/itf/tools/skill-package',
-    'skills/itf/tools/other', 'hooks', 'hooks.json', '.app.json', '.codex-plugin', '.claude-plugin']) {
+  for (const absent of ['library-runtime', 'skills/impact-to-funding/library-runtime', 'skills/impact-to-funding/docs', 'skills/impact-to-funding/tools/skill-package',
+    'skills/impact-to-funding/tools/other', 'hooks', 'hooks.json', '.app.json', '.codex-plugin', '.claude-plugin']) {
     assert.ok(!existsSync(path.join(f.output, absent)), absent);
   }
   assert.ok(!listFiles(f.output).some((file) => /(^|\/)(\.app\.json|hooks\.json)$/.test(file)));
@@ -110,17 +110,17 @@ test('every relative link in the shipped Markdown resolves inside the package', 
   const f = fixture(t);
   await run(f.build, f);
   assert.deepEqual(unresolvedLinks(f.output, listFiles(f.output)), []);
-  const example = readFileSync(path.join(f.output, 'skills/itf/examples/bar.md'), 'utf8');
+  const example = readFileSync(path.join(f.output, 'skills/impact-to-funding/examples/bar.md'), 'utf8');
   assert.match(example, new RegExp(`\\]\\(https://github\\.com/zhiganov/impact-to-funding/blob/${f.source.commit}/docs/design\\.md#why\\)`));
   assert.match(example, /\]\(\.\.\/tools\/widget\/README\.md\)/);
   assert.match(example, /\]\(#top\)/);
-  const privacy = readFileSync(path.join(f.output, 'skills/itf/PRIVACY.md'), 'utf8');
+  const privacy = readFileSync(path.join(f.output, 'skills/impact-to-funding/PRIVACY.md'), 'utf8');
   assert.match(privacy, new RegExp(`blob/${f.source.commit}/docs/hosted\\.md#data`));
-  const widget = readFileSync(path.join(f.output, 'skills/itf/tools/widget/README.md'), 'utf8');
+  const widget = readFileSync(path.join(f.output, 'skills/impact-to-funding/tools/widget/README.md'), 'utf8');
   assert.match(widget, new RegExp(`blob/${f.source.commit}/tools/other/README\\.md`));
 });
 
-test('the real skill content copies with every link resolving inside skills/itf', (t) => {
+test('the real skill content copies with every link resolving inside skills/impact-to-funding', (t) => {
   const target = realpathSync(mkdtempSync(path.join(tmpdir(), 'itf-openai-real-')));
   t.after(() => rmSync(target, { recursive: true, force: true }));
   copySkill({ clone: repositoryRoot, target, commit: '0'.repeat(40),
@@ -318,5 +318,5 @@ test('deterministic verification matches two builds and reports drift', async (t
     },
   });
   await assert.rejects(run(drifting.build, drifting, { verifyDeterministic: true }),
-    /Two plugin builds from the same commit differ: provenance\.json, skills\/itf\/assets\/report\.md/);
+    /Two plugin builds from the same commit differ: provenance\.json, skills\/impact-to-funding\/assets\/report\.md/);
 });

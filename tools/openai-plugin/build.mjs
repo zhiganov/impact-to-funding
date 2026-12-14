@@ -1,5 +1,5 @@
 // Build the ItF plugin for ChatGPT and Codex in the portable Agent Plugins
-// layout: the skill under skills/itf/, the hosted mcp.itfti.org server as the
+// layout: the skill under skills/impact-to-funding/, the hosted mcp.itfti.org server as the
 // one MCP server, and the ItFtI seal as the icon. No local runtime, no hooks,
 // no apps.
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,8 @@ import {
   listFiles, parseBuildArguments, REPOSITORY, unresolvedLinks,
 } from '../plugin-build/shared.mjs';
 
-export const SKILL_ROOT = 'skills/itf';
+// The folder matches the skill's frontmatter name, as the Agent Skills spec expects.
+export const SKILL_ROOT = 'skills/impact-to-funding';
 export const ICON_SOURCE = 'tools/openai-plugin/assets/itf-seal.svg';
 export const ICON_PATH = './assets/logo.svg';
 export const MCP_ORIGIN = 'https://mcp.itfti.org';

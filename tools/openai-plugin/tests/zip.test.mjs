@@ -9,12 +9,12 @@ import { zipPlugin } from '../zip.mjs';
 function fixture(t) {
   const plugin = mkdtempSync(path.join(tmpdir(), 'itf-openai-zip-'));
   t.after(() => rmSync(plugin, { recursive: true, force: true }));
-  mkdirSync(path.join(plugin, 'skills', 'itf'), { recursive: true });
+  mkdirSync(path.join(plugin, 'skills', 'impact-to-funding'), { recursive: true });
   mkdirSync(path.join(plugin, 'assets'));
   writeFileSync(path.join(plugin, 'plugin.json'), '{"name":"itf"}\n');
   writeFileSync(path.join(plugin, 'mcp.json'), '{"mcpServers":{}}\n');
   writeFileSync(path.join(plugin, 'assets', 'logo.svg'), '<svg/>\n');
-  writeFileSync(path.join(plugin, 'skills', 'itf', 'SKILL.md'), 'Fictional skill\n');
+  writeFileSync(path.join(plugin, 'skills', 'impact-to-funding', 'SKILL.md'), 'Fictional skill\n');
   return plugin;
 }
 
@@ -37,7 +37,7 @@ function readZip(bytes) {
 
 test('the package root is the zip root', (t) => {
   const entries = readZip(zipPlugin(fixture(t), '2026-12-14'));
-  assert.deepEqual(entries.map((e) => e.name), ['assets/logo.svg', 'mcp.json', 'plugin.json', 'skills/itf/SKILL.md']);
+  assert.deepEqual(entries.map((e) => e.name), ['assets/logo.svg', 'mcp.json', 'plugin.json', 'skills/impact-to-funding/SKILL.md']);
   assert.equal(entries[2].data, '{"name":"itf"}\n');
 });
 
