@@ -15,7 +15,10 @@ either. The plugin and `itf setup` do not register this hosted server.
 
 ## Status
 
-The current server has eight tools. A public preflight on 3 December 2026
+The server has 31 tools for profiles, projects, theories of change, funding,
+parts in projects and guilds (itfti-server#84 added the guild tools on 14
+December 2026). Each has a title and read-only and destructive hints. A public
+preflight on 3 December 2026
 verified HTTPS health, OAuth discovery, MCP initialization and tool discovery.
 It registered no client and made no account write.
 
@@ -88,7 +91,9 @@ Use your existing connection's name in every command below if it differs.
 Every call needs sign-in, reads included (itfti-server#85). You need an
 ATProto account and collection-scoped OAuth: `atproto repo:org.itfti.profile
 repo:org.itfti.project repo:org.itfti.theoryOfChange repo:org.itfti.funding
-repo:org.itfti.contribution`. Public profiles stay readable without signing in
+repo:org.itfti.contribution repo:org.itfti.group repo:org.itfti.supports`.
+A connection that signed in before the guild tools must sign in again before
+its first guild change. Public profiles stay readable without signing in
 in the [app](https://app.itfti.org) and through `/api/profiles`. Sign in yourself in
 the browser. Never give the agent an app password, token or callback URL.
 Sign in as the account whose profile you intend to change; a public handle
@@ -178,7 +183,7 @@ No Claude Code connection was exercised for this verification record.
 ## Read, prepare, then approve
 
 Every tool needs sign-in. The profile tools are below; the project, theory,
-funding and contribution tools are listed in the
+funding, contribution, guild and support tools are listed in the
 [itfti-server README](https://github.com/zhiganov/itfti-server#readme).
 
 | Tool | Sign-in | Effect |

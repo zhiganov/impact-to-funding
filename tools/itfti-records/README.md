@@ -17,14 +17,14 @@ in CI and daily.
 | Lexicon | Kind | What it is |
 |---|---|---|
 | `org.itfti.work` | space | Shared work: the space holding a project's or guild's contributions, needs, decisions and concerns. |
-| `org.itfti.group` | record | ItF facts about a guild, written as it. |
+| `org.itfti.group` | record | ItF facts about a guild, written as it. Published: the ItFtI app (Your projects) and the hosted MCP's `guild_publish` write it. |
 | `org.itfti.project` | record | One project, held in a person's account, a project account or a group. |
 | `org.itfti.theoryOfChange` | record | A stated or inferred pathway, with a support judgement for each link. |
 | `org.itfti.contribution` | record | One bounded contribution, written by the person who did it. Published: the ItFtI app and the hosted MCP's `contribution_publish` write it when someone confirms their part in a project page, with `project.uri` set to that page's `at://` address. It shows as confirmed when the page names them. |
 | `org.itfti.need` | record | A request for bounded help. |
 | `org.itfti.decision` | record | A decision on an exact version, under the group's own rule. |
 | `org.itfti.concern` | record | An objection to a decision, kept when withdrawn. |
-| `org.itfti.supports` | record | A guild's statement that it supports a project. |
+| `org.itfti.supports` | record | A guild's statement that it supports a project. Published: the ItFtI app and the hosted MCP's `support_publish` write it; the project page shows it as "Supported by", which the project hasn't confirmed. |
 | `org.itfti.funding` | record | One funding application or award for a project, written by the account that holds the project. |
 | `org.itfti.defs` | definitions | Shared shapes: exact-version references, project references, scopes and report links. |
 
