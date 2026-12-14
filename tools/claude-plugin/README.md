@@ -81,7 +81,7 @@ network, no npm.
 ## Limits
 
 The build prepares the plugin; it does not publish it. Listing ItF in any
-shared or official marketplace needs separate approval. No Codex or Cursor
-plugin. The plain skill folder, the managed CLI and `itf setup` stay supported.
+shared or official marketplace needs separate approval. The plugin for ChatGPT and Codex has its own build in
+[`tools/openai-plugin`](../openai-plugin/README.md). No Cursor plugin. The plain skill folder, the managed CLI and `itf setup` stay supported.
 Original code/tests are MIT; the bundled skill content keeps its own licence
 (see `LICENSE` and `SOURCES.md`).

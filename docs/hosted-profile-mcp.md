@@ -72,6 +72,9 @@ ChatGPT documents custom servers for Business and Enterprise workspaces,
 where an admin adds them, and allows Pro users read-only access. On those
 terms you can read profiles from ChatGPT but not update your own. Use the
 [app](https://app.itfti.org/edit) or the local file handoff instead.
+A plugin for ChatGPT and Codex that pairs the skill with this server can be
+built from [`tools/openai-plugin`](../tools/openai-plugin/README.md). It isn't
+published yet, and the same limits apply to it until rechecked.
 
 ## In a coding agent: choose one client
 

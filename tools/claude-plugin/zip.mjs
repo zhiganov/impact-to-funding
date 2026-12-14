@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Zip a built plugin folder into a reproducible archive for a GitHub release.
 // Every entry sits under the folder's own name (for example "itf/SKILL.md"),
-// in sorted order, with one fixed date and mode 0644, so the same folder and
-// date always give the same bytes. Uses only Node's built-in zlib.
+// or at the zip root with `{ atRoot: true }`, in sorted order, with one fixed
+// date and mode 0644, so the same folder and date always give the same bytes.
+// Uses only Node's built-in zlib.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -28,8 +29,8 @@ function dosDateTime(date) {
   return { time: 0, date: ((year - 1980) << 9) | (month << 5) | day };
 }
 
-export function zipFolder(folder, date) {
-  const base = path.dirname(path.resolve(folder));
+export function zipFolder(folder, date, { atRoot = false } = {}) {
+  const base = atRoot ? path.resolve(folder) : path.dirname(path.resolve(folder));
   const files = listFiles(path.resolve(folder))
     .map((full) => ({ full, name: path.relative(base, full).split(path.sep).join('/') }))
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
