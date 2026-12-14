@@ -20,6 +20,7 @@
         "mechanism": "Borrowing tools could let neighbours make repairs without buying equipment."
       }
     ],
-    "uncertainty": "We do not know whether borrowers complete the repairs they planned."
+    "uncertainty": "We do not know whether borrowers complete the repairs they planned.",
+    "method": "Read the library's public web page and lending rules on 2 March 2026. Followed the ItF reconstruction playbook. An AI agent drafted it; the account holder checked each link against those sources."
   }
 }

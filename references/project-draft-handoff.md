@@ -15,7 +15,7 @@ To add an inferred theory to an existing unclaimed page, use its `projectUri` in
 
 Read the project material the person supplies or has cleared for use. Agree what anyone may read before adding it to the draft. A published theory of change is public too. Leave out private notes, restricted evidence and private links. Keep report IDs, revisions, review basis and state faithful to the source.
 
-Use [understanding and learning](learning.md) to develop a theory, or the [reconstruction playbook](../playbooks/reconstruct-theory-of-change.md) to explain existing work. Say whether the theory is the project's stated account or an inferred reading. Keep activities and outputs separate from outcomes.
+Use [understanding and learning](learning.md) to develop a theory, or the [reconstruction playbook](../playbooks/reconstruct-theory-of-change.md) to explain existing work. Say whether the theory is the project's stated account or a reconstruction made from outside it. Keep activities and outputs separate from outcomes.
 
 When a project adopts a reconstruction as its own, record who made the decision, when, and which version they adopted. Use a separate source, such as meeting notes or a dated confirmation from someone authorised to speak for the project. The publication record identifies the publishing account and publication time. If adoption is unconfirmed, keep the reading `inferred` and leave it off the project's own page.
 
@@ -64,7 +64,7 @@ Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 by
 | `nodes` | Required array of up to 40 node objects. |
 | `links` | Required array of up to 80 link objects. |
 | `uncertainty` | String. The main gap or open question, up to 300 graphemes and 3,000 bytes. |
-| `method` | String. How it was made: what you read and when, the playbook or tools used, whether an AI agent drafted it, and who checked it. Up to 300 graphemes and 3,000 bytes. Pages show it under "How it was reconstructed". Fill it in for an outside reading. |
+| `method` | String. How it was made: what you read and when, the playbook or tools used, whether an AI agent drafted it, and who checked it. Up to 300 graphemes and 3,000 bytes. Pages show it under "How it was reconstructed". Fill it in for every reconstruction. If you copy another account's version, say whose it was and which one (its `at://` URI), so the page credits them. |
 
 Each node needs:
 
@@ -232,9 +232,9 @@ A project page can move from the account that holds it to another one, usually t
 
 ### Prepare the new owner's draft
 
-Use `project_list` (holder) or the offered page's address to find the `at://` URI for `movedFrom`. Copy the project fields the new owner wants to keep, and check them with the person: the new page is their own statement. Contributors and the old page's readings come across without being listed. List `readings` only to choose different ones.
+Use `project_list` (holder) or the offered page's address to find the `at://` URI for `movedFrom`. Copy the project fields the new owner wants to keep, and check them with the person: the new page is their own statement. Contributors and the reconstructions the old page lists come across without being listed. List `readings` only to choose different ones.
 
-First ask whether the new account runs the project. If it doesn't, set `project.unclaimed: true`, keep the theory `inferred`, and publish it as the new holder's reconstruction: the "keep it as the holder's reconstruction" choice below isn't available, because unclaimed pages don't show other accounts' reconstructions.
+First ask whether the new account runs the project. If it doesn't, set `project.unclaimed: true`, keep the theory `inferred`, and publish it as the new holder's reconstruction. In `method`, say whose version it copies and which one (its `at://` URI), and what was changed, so the page credits the person who wrote it. The "keep it as the holder's reconstruction" choice below isn't available, because unclaimed pages don't show other accounts' reconstructions.
 
 For the old page's theory of change, ask the person which they want:
 
