@@ -19,7 +19,7 @@
     {
       "name": "itf-profile",
       "description": "Optional add-on: a connection to the hosted ItFtI profile MCP (mcp.itfti.org), to read profiles and prepare changes to your own. Installed separately so itf stays offline.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/itf-profile"
     },
     {

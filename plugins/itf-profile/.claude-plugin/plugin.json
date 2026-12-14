@@ -1,6 +1,6 @@
 {
   "name": "itf-profile",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connects Claude Code to the hosted ItFtI profile MCP at mcp.itfti.org, to read, search and prepare changes to public impact profiles. Separate from the itf plugin, which stays offline.",
   "author": { "name": "Artem Zhiganov" },
   "homepage": "https://github.com/zhiganov/impact-to-funding/blob/main/docs/hosted-profile-mcp.md",
