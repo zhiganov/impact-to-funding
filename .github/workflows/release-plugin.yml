@@ -1,13 +1,13 @@
 # Build the Claude Code plugin for a published release, attach the zip to the
-# release, open a pull request that lists it in .claude-plugin/marketplace.json,
+# release, publish its contents to ItFtI-org/itfti-plugins, open a pull request
+# pinning that commit in .claude-plugin/marketplace.json,
 # and write the release page's text from docs/releases/ with full links and a
 # "Release files" section. Runs on its own when a release is published. To redo an
 # existing release, run it by hand from the Actions tab with that release's tag.
 # The Release on merge workflow calls it after publishing a release.
 #
-# If the release already has its zip, the run reuses it and only rewrites the text,
-# because the marketplace pins the zip's SHA-256: a rebuild elsewhere can differ by
-# a byte and break installs. Choose "rebuild" only to replace the zip on purpose.
+# If the release already has its zip, publish the folder from that zip.
+# Choose "rebuild" only to replace the zip on purpose.
 #
 # Repository setting needed for the pull request: Settings → Actions → General →
 # "Allow GitHub Actions to create and approve pull requests".
@@ -26,6 +26,9 @@ on:
       rebuild:
         type: boolean
         default: false
+    secrets:
+      ITFTI_PLUGINS_DEPLOY_KEY:
+        required: true
   workflow_dispatch:
     inputs:
       tag:
@@ -54,6 +57,15 @@ jobs:
       VALIDATOR: 2.1.331
       GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Check the plugins deploy secret exists
+        env:
+          HAS_PLUGINS_DEPLOY_KEY: ${{ secrets.ITFTI_PLUGINS_DEPLOY_KEY != '' }}
+        run: |
+          if [ "$HAS_PLUGINS_DEPLOY_KEY" != "true" ]; then
+            echo "::error::Missing Actions secret ITFTI_PLUGINS_DEPLOY_KEY"
+            exit 1
+          fi
+
       - name: Check out main with tags
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -117,6 +129,48 @@ jobs:
         if: env.REUSE != 'true'
         run: gh release upload "$TAG" "$RUNNER_TEMP/$ZIP" --clobber --repo "$GITHUB_REPOSITORY"
 
+      - name: Check out ItFtI plugins
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ItFtI-org/itfti-plugins
+          ref: main
+          path: outputs/itfti-plugins
+          ssh-key: ${{ secrets.ITFTI_PLUGINS_DEPLOY_KEY }}
+
+      - name: Publish the built folder
+        working-directory: outputs/itfti-plugins
+        shell: bash
+        run: |
+          source="$RUNNER_TEMP/plugin/itf"
+          node -e '
+            const assert = require("node:assert/strict");
+            const provenance = require(process.argv[1]);
+            assert.equal(provenance.tag, process.env.TAG, "Plugin provenance tag");
+            assert.equal(provenance.sourceCommit, process.env.COMMIT, "Plugin provenance source commit");
+          ' "$source/provenance.json"
+          git rm -r --ignore-unmatch -- plugins/itf
+          cp -a "$source" plugins/itf
+          npm test
+          git add --force --all -- plugins/itf
+
+          changed=false
+          if ! git diff --cached --quiet -- plugins/itf; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "itf $VERSION from $TAG ($COMMIT)"
+            changed=true
+          fi
+
+          # Check committed bytes too: Git can normalise text or omit files when adding them.
+          committed=$(mktemp -d "$RUNNER_TEMP/committed-plugin.XXXXXXXX")
+          git archive HEAD plugins/itf | tar -x -C "$committed"
+          diff -qr "$source" "$committed/plugins/itf"
+          if [ "$changed" = true ]; then
+            git push origin HEAD:refs/heads/main
+          fi
+          plugins_sha=$(git rev-parse HEAD)
+          echo "PLUGINS_SHA=$plugins_sha" >> "$GITHUB_ENV"
+          echo "Published plugin folder at $plugins_sha"
+
       - name: Write the release text
         run: |
           git show "$COMMIT:docs/releases/$TAG.md" > "$RUNNER_TEMP/notes.md"
@@ -138,22 +192,28 @@ jobs:
             const entry = data.plugins.find((p) => p.name === "itf");
             entry.version = process.env.VERSION;
             entry.source = {
-              source: "archive",
-              url: `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/download/${process.env.TAG}/${process.env.ZIP}`,
-              sha256: process.env.SHA256,
+              source: "git-subdir",
+              url: "https://github.com/ItFtI-org/itfti-plugins.git",
+              path: "plugins/itf",
+              sha: process.env.PLUGINS_SHA,
             };
             fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
           '
           if git diff --quiet; then echo "Marketplace already lists $TAG"; exit 0; fi
+          node --test tests/package.test.mjs
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -am "List the $TAG plugin in the marketplace"
           git push --force-with-lease origin "$branch"
           snapshot=$(node -p "require(process.argv[1]).runtimeCheck.snapshotId" "$RUNNER_TEMP/plugin/itf/provenance.json")
           files=$(node -p "Object.keys(require(process.argv[1]).files).length + 1" "$RUNNER_TEMP/plugin/itf/provenance.json")
-          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
-            --title "List the $TAG plugin in the marketplace" \
-            --body "Built by the Release plugin workflow from \`$COMMIT\` (tag $TAG): $files files, two builds matched, the library runtime's check passed (snapshot \`$snapshot\`), and \`claude plugin validate\` passed. The zip \`$ZIP\` is attached to the release with SHA-256 \`$SHA256\`. Merging this makes \`claude plugin update itf\` pick up $VERSION." \
-            || echo "Couldn't open the pull request. The branch $branch is pushed; open it by hand."
+          body="The Release plugin workflow published $files files for $TAG from \`$COMMIT\` (runtime snapshot \`$snapshot\`). The marketplace pins \`plugins/itf\` at [\`$PLUGINS_SHA\`](https://github.com/ItFtI-org/itfti-plugins/commit/$PLUGINS_SHA). The matching zip \`$ZIP\` remains attached to the release with SHA-256 \`$SHA256\`."
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --json url --jq '.[0].url // empty')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body "$body"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title "List the $TAG plugin in the marketplace" --body "$body"
+          fi
 
       - name: Summary
         run: |
@@ -161,6 +221,7 @@ jobs:
             echo "### Plugin for $TAG"
             echo
             echo "- Source commit: \`$COMMIT\`"
+            echo "- Published plugin: [\`$PLUGINS_SHA\`](https://github.com/ItFtI-org/itfti-plugins/commit/$PLUGINS_SHA)"
             echo "- Zip: \`$ZIP\`, SHA-256 \`$SHA256\`"
             echo "- Runtime snapshot: \`$(node -p "require(process.argv[1]).runtimeCheck.snapshotId" "$RUNNER_TEMP/plugin/itf/provenance.json")\`"
             if [ "$REUSE" = "true" ]; then echo "- Reused the zip already attached to the release."; else echo "- Built fresh: two builds matched; \`claude plugin validate\` passed."; fi

@@ -54,15 +54,15 @@ recorded check lives in `docs/checks/`.
 
 ## Release distribution
 
-The decided route (see the
-[plugin plan](../../docs/plans/2026-11-19-claude-code-plugin.md)) is an
-`archive` source: zip the built folder, attach the zip to the GitHub release,
-and point `.claude-plugin/marketplace.json` in this repository (marketplace name
-`impact-to-funding`) at that release's zip URL with its SHA-256. The **Release plugin** workflow
-(`.github/workflows/release-plugin.yml`) does this when a release is published,
-and opens the marketplace pull request. It also writes the release page's text with
-`release-text.mjs`, which pins the notes' links to the tagged commit and adds a
-"Release files" section from the plugin's `provenance.json`. Built files stay out of Git.
+The [Release plugin workflow](../../.github/workflows/release-plugin.yml)
+attaches the zip to the GitHub release and publishes the same files to
+`plugins/itf/` in [ItFtI plugins](https://github.com/ItFtI-org/itfti-plugins).
+It checks the published files against the build's `provenance.json`. It opens a
+pull request to pin the `impact-to-funding` marketplace entry to the published
+commit using `git-subdir`.
+
+The workflow also runs `release-text.mjs`. It pins links in the release notes
+to the tagged commit and lists the release files and their checksums.
 
 `zip.mjs` makes the archive reproducible: entries under `itf/`, sorted, with one
 fixed date and mode 0644, using only Node's built-in zlib:

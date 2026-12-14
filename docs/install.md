@@ -142,7 +142,7 @@ claude plugin install itf@impact-to-funding
 
 Use the full HTTPS address: the `owner/repo` shorthand clones over SSH, which fails without a GitHub SSH key.
 
-Each GitHub release carries the plugin as a fixed zip archive; the marketplace entry in the repository points at that release's zip. You get a new version only when you update the plugin yourself (`claude plugin update itf`); a release you haven't installed from doesn't change anything on your machine. Third-party marketplaces don't auto-update by default. The plain skill-folder route above stays fully supported, and the plugin can coexist with a standalone copy.
+New marketplace listings pin the built `itf` plugin to a commit in [ItFtI plugins](https://github.com/ItFtI-org/itfti-plugins). Each GitHub release still carries the matching zip. To pick up a newer listing, run `claude plugin marketplace update impact-to-funding`, then `claude plugin update itf`. The plugin can coexist with a standalone skill-folder copy.
 
 Keep one owner for the library. The plugin provides its own `itf_library` server, so `itf setup --harness claude` stops while the plugin is enabled instead of registering a second copy. To hand the library back to setup, disable the plugin first.
 
@@ -182,8 +182,8 @@ claude plugin install itf-profile@impact-to-funding
 It comes from the same marketplace as `itf`. There are two plugins so that `itf`
 stays offline and connecting to a hosted service that can publish stays a
 separate choice. `itf-profile` holds only the connection, with no skill or local
-code. Unlike `itf`, it installs from the repository's `main` branch rather than a
-release zip, and updates when its version number changes.
+code. It installs from this repository's `main` branch and updates when its
+version number changes.
 
 Account tools use browser OAuth and encrypted server-side sessions. Every
 publish or unpublish still needs the person's confirmation of the exact action.

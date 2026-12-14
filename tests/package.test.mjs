@@ -305,7 +305,20 @@ test('the itf-profile plugin only connects to the hosted profile MCP, and itf st
   const marketplace = JSON.parse(readFileSync(path.join(root, '.claude-plugin/marketplace.json'), 'utf8'));
   const itf = marketplace.plugins.find((plugin) => plugin.name === 'itf');
   const profile = marketplace.plugins.find((plugin) => plugin.name === 'itf-profile');
-  assert.equal(itf.source.source, 'archive');
+  if (itf.source.source === 'archive') {
+    // Keep the existing listing valid until the separate marketplace PR switches it.
+    assert.equal(itf.version, '0.10.0');
+    assert.deepEqual(itf.source, {
+      source: 'archive',
+      url: 'https://github.com/zhiganov/impact-to-funding/releases/download/v0.10.0/itf-claude-plugin-v0.10.0.zip',
+      sha256: '815827dc0d0fad13e337f685c8f8ef9b8466aed7b309f3d08d313ac5eff0d89d',
+    });
+  } else {
+    assert.equal(itf.source.source, 'git-subdir');
+    assert.equal(itf.source.url, 'https://github.com/ItFtI-org/itfti-plugins.git');
+    assert.equal(itf.source.path, 'plugins/itf');
+    assert.match(itf.source.sha ?? '', /^[a-f0-9]{40}$/i);
+  }
   assert.equal(profile.source, './plugins/itf-profile');
 
   const manifest = JSON.parse(readFileSync(path.join(root, 'plugins/itf-profile/.claude-plugin/plugin.json'), 'utf8'));
