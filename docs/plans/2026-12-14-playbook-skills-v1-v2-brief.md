@@ -8,7 +8,20 @@ Ship the `ask-for-support` playbook as its own Claude Code plugin, `itf-ask-for-
 
 ## Before you start
 
-The owner creates the empty public repository `ItFtI-org/itf-playbooks`, default branch `main`. Don't create repositories yourself.
+1. **The new repository exists.** `ItFtI-org/itf-playbooks` was created on 2026-12-14: public, empty, default branch `main`. Don't create other repositories.
+2. **Drift check.** Baseline: ItF commit `7e79f2a`, the one that added this brief. Run:
+
+   ```bash
+   git fetch origin main
+   git log --oneline 7e79f2a..origin/main -- .claude-plugin/marketplace.json tests/package.test.mjs playbooks/ask-for-support.md SKILL.md
+   ```
+
+   Read every commit it lists, and check open pull requests that touch the same files. If any change conflicts with this brief, stop and ask. Repeat the check before opening the ItF pull request, comparing with the last commit you checked.
+
+## Approvals
+
+- Approved: pushing the first commits straight to `main` in `ItFtI-org/itf-playbooks`, and opening the ItF pull request.
+- Needs Artem: merging the ItF pull request. Open it and stop there.
 
 ## Work in `ItFtI-org/itf-playbooks`
 
@@ -93,6 +106,12 @@ Open one pull request (`AGENTS.md`: package files and tests need one).
 - **ItF:** `npm test` passes. Temporarily renaming `playbooks/ask-for-support.md` makes the new test fail and name the missing file.
 - **Routing, before merging:** with Claude Code 2.1.346 or later, load the core and the new plugin from local folders: `claude --plugin-dir <unzipped itf release> --plugin-dir <itf-playbooks>/plugins/itf-ask-for-support`. Run the three prompts from the spike with `-p` and `--output-format stream-json`. Each run should end in `itf:impact-to-funding` and one read of `playbooks/ask-for-support.md`, with no file search first.
 - **Install, after merging:** `claude plugin marketplace update impact-to-funding`, then `claude plugin install itf-ask-for-support@impact-to-funding`. The success message should name `itf` as installed with it.
+
+## Stop and report
+
+- The routing check shows the entry skill not handing over to the core, or Claude still searching for the playbook.
+- Claude Code rejects the `git-subdir` entry, for example because it wants `ref` alongside `sha`. Report the exact error rather than changing the source type.
+- Any existing ItF test fails for a reason this brief doesn't explain.
 
 ## Limits
 
