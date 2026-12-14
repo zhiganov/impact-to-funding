@@ -15,7 +15,7 @@ Each release also publishes the built `itf` plugin as a folder, `plugins/itf/`, 
 
 ## Before you start
 
-1. **The deploy key exists.** The owner creates it; don't handle the private key yourself. Public key on `ItFtI-org/itfti-plugins` → Settings → Deploy keys, "Allow write access", titled `itf release`. Private key as this repo's Actions secret `ITFTI_PLUGINS_DEPLOY_KEY`. If the secret is missing, stop and ask.
+1. **The deploy key exists** (done 2026-12-14: deploy key `itf release`, read-write, on `itfti-plugins`; secret `ITFTI_PLUGINS_DEPLOY_KEY` on this repo; deploy keys turned on for ItFtI-org). Don't handle the private key yourself. Public key on `ItFtI-org/itfti-plugins` → Settings → Deploy keys, "Allow write access", titled `itf release`. Private key as this repo's Actions secret `ITFTI_PLUGINS_DEPLOY_KEY`. If the secret is missing, stop and ask.
 2. **Drift check.** Baselines: this repo `8990b5a`, `itfti-plugins` `115ddc3`.
 
    ```bash
