@@ -20,6 +20,17 @@
       "description": "Optional add-on: a connection to the hosted ItFtI profile MCP (mcp.itfti.org), to read profiles and prepare changes to your own. Installed separately so itf stays offline.",
       "version": "0.1.0",
       "source": "./plugins/itf-profile"
+    },
+    {
+      "name": "itf-ask-for-support",
+      "description": "Optional add-on: draft or revise a request for support or funding. Installs itf and hands over to its ask-for-support playbook.",
+      "version": "0.1.0",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ItFtI-org/itf-plugins.git",
+        "path": "plugins/itf-ask-for-support",
+        "sha": "982467ae9d2a2e702c929687a1c1cc1f1354d10c"
+      }
     }
   ]
 }

@@ -315,3 +315,21 @@ test('the itf-profile plugin only connects to the hosted profile MCP, and itf st
   assert.equal(manifest.skills, undefined, 'itf-profile carries no skill');
   assert.deepEqual(readdirSync(path.join(root, 'plugins/itf-profile')).sort(), ['.claude-plugin', 'README.md']);
 });
+
+test('playbook marketplace entries pin plugins and name existing playbooks', () => {
+  const marketplace = JSON.parse(readFileSync(path.join(root, '.claude-plugin/marketplace.json'), 'utf8'));
+  const entries = marketplace.plugins.filter(({ name }) => name !== 'itf' && name !== 'itf-profile');
+  assert.ok(entries.length > 0, 'Expected at least one playbook marketplace entry');
+
+  for (const { name, source, version } of entries) {
+    const match = /^itf-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(name);
+    assert.ok(match, `${name}: expected an entry named itf-<task>`);
+    const playbook = `playbooks/${match[1]}.md`;
+    assert.ok(statSync(path.join(root, playbook), { throwIfNoEntry: false })?.isFile(), `${name}: missing ${playbook}`);
+    assert.equal(source?.source, 'git-subdir', `${name}: expected a git-subdir source`);
+    assert.equal(source.url, 'https://github.com/ItFtI-org/itf-plugins.git', `${name}: wrong plugin repository`);
+    assert.equal(source.path, `plugins/${name}`, `${name}: wrong plugin path`);
+    assert.match(source.sha ?? '', /^[a-f0-9]{40}$/i, `${name}: expected a full commit SHA`);
+    assert.ok(typeof version === 'string' && version.trim(), `${name}: expected a version`);
+  }
+});
