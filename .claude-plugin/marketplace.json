@@ -25,45 +25,45 @@
     {
       "name": "itf-ask-for-support",
       "description": "Optional add-on: draft or revise a request for support or funding. Installs itf and hands over to its ask-for-support playbook.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-ask-for-support",
-        "sha": "982467ae9d2a2e702c929687a1c1cc1f1354d10c"
+        "sha": "c9e59d77cf3c088bc3671f41333d678d48d0c32f"
       }
     },
     {
       "name": "itf-github-sponsorship",
       "description": "Optional add-on: draft GitHub Sponsors material or a repository's FUNDING.yml. Installs itf and hands over to its GitHub sponsorship playbook.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-github-sponsorship",
-        "sha": "e41dc82c46bb027df638bd28cad3b21825ae9ad8"
+        "sha": "c9e59d77cf3c088bc3671f41333d678d48d0c32f"
       }
     },
     {
       "name": "itf-organisation-contributions",
       "description": "Optional add-on: help an organisation you care about with your skills. Installs itf and hands over to its organisation contribution playbook.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-organisation-contributions",
-        "sha": "115ddc33511b2ef869a7822c926a60e24613db4d"
+        "sha": "c9e59d77cf3c088bc3671f41333d678d48d0c32f"
       }
     },
     {
       "name": "itf-reconstruct-theory-of-change",
       "description": "Optional add-on: work out how an existing project creates change. Installs itf and hands over to its reconstruction playbook.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-reconstruct-theory-of-change",
-        "sha": "e41dc82c46bb027df638bd28cad3b21825ae9ad8"
+        "sha": "c9e59d77cf3c088bc3671f41333d678d48d0c32f"
       }
     }
   ]
