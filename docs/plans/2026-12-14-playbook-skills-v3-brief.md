@@ -1,6 +1,8 @@
 # Brief: playbook entry plugins, slice V3
 
-**For:** an agent working in this repository and in `ItFtI-org/itf-plugins`. **Design:** the [shaping doc](2026-12-14-playbook-skills-shaping.md), the [slices](2026-12-14-playbook-skills-slices.md) and the [V1–V2 brief](2026-12-14-playbook-skills-v1-v2-brief.md). V1 and V2 shipped: `itf-ask-for-support` at `itf-plugins` commit `982467a`, listed by #241 (merged as `224d034`). Follow the same pattern. Issue: #240.
+**For:** an agent working in this repository and in `ItFtI-org/itfti-plugins`. **Design:** the [shaping doc](2026-12-14-playbook-skills-shaping.md), the [slices](2026-12-14-playbook-skills-slices.md) and the [V1–V2 brief](2026-12-14-playbook-skills-v1-v2-brief.md). V1 and V2 shipped: `itf-ask-for-support` at `itfti-plugins` commit `982467a`, listed by #241 (merged as `224d034`). Follow the same pattern. Issue: #240.
+
+**Built 2026-12-14** by OpenCode: plugins at `itfti-plugins` commit `e41dc82`, ItF PR #242. Afterwards the repository was renamed to `itfti-plugins` and its README and licences retitled "ItFtI plugins" (`fd53839`–`1ea10bd`), under the ItFtI umbrella decided for funding-to-impact#79.
 
 ## Goal
 
@@ -8,13 +10,13 @@ Add entry plugins for the other three playbooks, `github-sponsorship`, `organisa
 
 ## Before you start
 
-**Drift check.** Baseline: ItF `224d034` and `itf-plugins` `5bc1805`. In each repository run:
+**Drift check.** Baseline: ItF `224d034` and `itfti-plugins` `5bc1805`. In each repository run:
 
 ```bash
 git fetch origin main
 # ItF
 git log --oneline 224d034..origin/main -- .claude-plugin/marketplace.json tests/package.test.mjs playbooks/ SKILL.md docs/install.md
-# itf-plugins
+# itfti-plugins
 git log --oneline 5bc1805..origin/main
 ```
 
@@ -22,10 +24,10 @@ Read every commit listed and check open pull requests that touch the same files.
 
 ## Approvals
 
-- Approved: pushing straight to `main` in `ItFtI-org/itf-plugins`, and opening the ItF pull request.
+- Approved: pushing straight to `main` in `ItFtI-org/itfti-plugins`, and opening the ItF pull request.
 - Needs Artem: merging the ItF pull request. Open it and stop there.
 
-## Work in `ItFtI-org/itf-plugins`
+## Work in `ItFtI-org/itfti-plugins`
 
 1. **Three plugin folders,** each like `plugins/itf-ask-for-support`: `.claude-plugin/plugin.json` (version `0.1.0`, the same `author`, `homepage` and `"dependencies": ["itf"]`) and one `skills/<task>/SKILL.md`. Use these descriptions for both `plugin.json` and the skill frontmatter, adjusting only "Installs and uses the Impact to Funding skill." at the end of `plugin.json`'s:
 
@@ -47,7 +49,7 @@ Run `npm test`, push to `main`, and note the full commit SHA.
 
 Open one pull request.
 
-4. **Marketplace:** add three entries after `itf-ask-for-support`, each like it: `version` `0.1.0`, a description starting "Optional add-on:", and a `git-subdir` source with `url` `https://github.com/ItFtI-org/itf-plugins.git`, `path` `plugins/<name>` and `sha` set to the commit from step 3. Leave `itf-ask-for-support` pinned to `982467a`.
+4. **Marketplace:** add three entries after `itf-ask-for-support`, each like it: `version` `0.1.0`, a description starting "Optional add-on:", and a `git-subdir` source with `url` `https://github.com/ItFtI-org/itfti-plugins.git`, `path` `plugins/<name>` and `sha` set to the commit from step 3. Leave `itf-ask-for-support` pinned to `982467a`.
 
 5. **Install docs:** in `docs/install.md`, under "Optional: install as a Claude Code plugin", add "Install one task". Say that each task plugin installs `itf` with it, list the four with one line each, give one example install command, and say they are for Claude Code only for now. Follow `AGENTS.md`'s writing rules.
 
@@ -55,7 +57,7 @@ Open one pull request.
 
 ## Check
 
-- **itf-plugins:** `npm test` passes.
+- **itfti-plugins:** `npm test` passes.
 - **ItF:** `npm test` passes.
 - **Routing, before merging:** load the `itf` release plugin and all four entry plugins with `--plugin-dir`, and run with `-p --model sonnet --output-format stream-json`:
   - "Help me set up GitHub Sponsors tiers for my open-source library." → `itf-github-sponsorship`, then the core, then `playbooks/github-sponsorship.md` once.
@@ -72,5 +74,5 @@ Open one pull request.
 
 ## Limits
 
-- Out of scope: moving the built `itf` core into `itf-plugins` (#216), claude.ai support (#175), Codex and OpenCode.
+- Out of scope: moving the built `itf` core into `itfti-plugins` (#216), claude.ai support (#175), Codex and OpenCode.
 - Don't edit `SKILL.md`, `playbooks/`, `references/` or `assets/` in ItF.
