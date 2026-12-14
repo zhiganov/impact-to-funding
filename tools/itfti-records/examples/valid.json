@@ -278,7 +278,11 @@
     "note": "A guild supports a project",
     "record": {
       "$type": "org.itfti.supports",
-      "project": "did:plc:fictionalopendoor00000000",
+      "project": {
+        "name": "Open Door",
+        "did": "did:plc:fictionalopendoor00000000",
+        "uri": "at://did:plc:fictionalopendoor00000000/org.itfti.project/3mwcj3b6uak2g"
+      },
       "covers": "Maintenance help and peer review",
       "status": "ongoing",
       "createdAt": "2026-12-03T10:00:00Z"
