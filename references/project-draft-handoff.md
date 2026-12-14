@@ -88,7 +88,7 @@ A theory link may also have:
 
 ### Fictional examples
 
-The Lantern Repair Desk example shows an update to a project's own page. The project, sources and record URI are fictional. For a new unclaimed page, see the fictional [Alder Tool Library draft](https://github.com/zhiganov/impact-to-funding/blob/1c88db3202f09527b9d409387dd56bd79c4066e5/tools/itfti-records/examples/alder-tool-library-draft.json).
+The Lantern Repair Desk example shows an update to a project's own page. The project, sources and record URI are fictional. For a new unclaimed page, see the fictional [Alder Tool Library draft](https://github.com/zhiganov/impact-to-funding/blob/eb7196e887da457be74617db7a5cd21aa9b9f4c1/tools/itfti-records/examples/alder-tool-library-draft.json).
 
 ```json
 {
