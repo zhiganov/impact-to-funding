@@ -44,10 +44,10 @@ Revised after the [spike](2026-12-14-playbook-skills-spike.md).
 
 | Part | Mechanism | Flag |
 |------|-----------|:----:|
-| A1 | One plugin per playbook at `plugins/itf-<task>/` in a separate public repo, `ItFtI-org/itf-playbooks`, holding one short `SKILL.md` with a task-specific description and no playbook text | |
+| A1 | One plugin per playbook at `plugins/itf-<task>/` in a separate public repo, `ItFtI-org/itf-plugins`, holding one short `SKILL.md` with a task-specific description and no playbook text | |
 | A2 | Its `plugin.json` lists `"dependencies": ["itf"]`, so installing it installs and enables the core, and the core can't be disabled while it is enabled | |
 | A3 | The entry skill tells Claude to invoke `itf:impact-to-funding`, then read `playbooks/<task>.md` in the base directory that skill reports, so either route ends in the core's one copy | |
-| A4 | Marketplace entry per playbook in ItF's marketplace, with a `git-subdir` source pointing at `plugins/itf-<task>` in `ItFtI-org/itf-playbooks`, pinned by `sha` | |
+| A4 | Marketplace entry per playbook in ItF's marketplace, with a `git-subdir` source pointing at `plugins/itf-<task>` in `ItFtI-org/itf-plugins`, pinned by `sha` | |
 | A5 | ItF's package test maps each entry `itf-<task>` to `playbooks/<task>.md` and fails if it is missing; the playbooks repo's own test checks its plugin files | |
 
 ## B: Generated, self-contained playbook skills
@@ -98,6 +98,8 @@ Revised after the [spike](2026-12-14-playbook-skills-spike.md).
 
 **Selected: shape A** (2026-12-14). It passes every must-have. Its one failure is R6, a nice-to-have: `npx skills` and manual clone get no playbook skills until that channel is taken up.
 
+**Repo renamed** (2026-12-14): `ItFtI-org/itf-playbooks` became `ItFtI-org/itf-plugins`, so one public repo can hold every ItF plugin: the entry plugins now, and later the built `itf` core (#216) and `itf-profile`. Its tests treat every `plugins/` folder as an entry plugin; the core will need its own rule when it moves in.
+
 Open before building:
 
 - Routing tested on 2026-12-14 (three Sonnet runs, see the spike): every route ended in the core and one read of the playbook. A3 now points at the playbook through the core skill's reported base directory, so Claude doesn't search for it.
@@ -113,7 +115,7 @@ Open before building:
 | P2 | Claude Code session | The conversation where the person asks for help |
 | P3 | Core plugin `itf` (installed) | The core skill, its boundaries and its playbook files |
 | P4 | ItF repository (maintainer) | `zhiganov/impact-to-funding`: core source, marketplace and package test |
-| P5 | Playbooks repository (maintainer) | `ItFtI-org/itf-playbooks`: the entry plugins and their own test |
+| P5 | Playbooks repository (maintainer) | `ItFtI-org/itf-plugins`: the entry plugins and their own test |
 
 ### UI affordances
 
@@ -138,14 +140,14 @@ Open before building:
 | N4 | P2 | Claude Code | Skill selection: matches the request against the descriptions of N2 and N5 | call | → N2 or → N5 | — |
 | N5 | P3 | core skill | `itf:impact-to-funding`: routing, boundaries, privacy | invoke | → N6 | — |
 | N6 | P3 | core skill | `playbooks/<task>.md`, the one copy | read | — | → U5 |
-| N7 | P4 | package test | Entry-plugin test in ItF's `tests/package.test.mjs`: each S1 entry named `itf-<task>` has a `git-subdir` source at `plugins/itf-<task>` in `ItFtI-org/itf-playbooks`, a `sha` pin and a version; `playbooks/<task>.md` exists; the package still holds one `SKILL.md` | call | → U6 | — |
-| N8 | P5 | playbooks test | Test in `ItFtI-org/itf-playbooks`: each plugin's name matches its folder; the only dependency is `itf`; the folder holds only `.claude-plugin/`, `skills/` and an optional README; the skill names `playbooks/<task>.md` and stays short | call | → U8 | — |
+| N7 | P4 | package test | Entry-plugin test in ItF's `tests/package.test.mjs`: each S1 entry named `itf-<task>` has a `git-subdir` source at `plugins/itf-<task>` in `ItFtI-org/itf-plugins`, a `sha` pin and a version; `playbooks/<task>.md` exists; the package still holds one `SKILL.md` | call | → U6 | — |
+| N8 | P5 | playbooks test | Test in `ItFtI-org/itf-plugins`: each plugin's name matches its folder; the only dependency is `itf`; the folder holds only `.claude-plugin/`, `skills/` and an optional README; the skill names `playbooks/<task>.md` and stays short | call | → U8 | — |
 
 ### Data stores
 
 | # | Place | Store | Description |
 |---|-------|-------|-------------|
-| S1 | P4 | `.claude-plugin/marketplace.json` | One entry per entry plugin, `git-subdir` source in `ItFtI-org/itf-playbooks`, pinned by `sha` |
+| S1 | P4 | `.claude-plugin/marketplace.json` | One entry per entry plugin, `git-subdir` source in `ItFtI-org/itf-plugins`, pinned by `sha` |
 | S2 | P1 | Installed plugins (user settings) | Records `itf-<task>` and `itf` as installed and enabled |
 
 Reads: S1 → U1 (listing) and → N7 (version check). S2 → N4 (which skills are available).

@@ -1,6 +1,8 @@
 # Brief: playbook entry plugins, slices V1 and V2
 
-**For:** an agent working in this repository and in a new one, `ItFtI-org/itf-playbooks`. **Design:** the [shaping doc](2026-12-14-playbook-skills-shaping.md) (shape A and its "Detail A"), the [slices](2026-12-14-playbook-skills-slices.md) and the [spike](2026-12-14-playbook-skills-spike.md). Read them first; this brief doesn't repeat their reasons. Issue: #240.
+**For:** an agent working in this repository and in a new one, `ItFtI-org/itf-plugins`. **Design:** the [shaping doc](2026-12-14-playbook-skills-shaping.md) (shape A and its "Detail A"), the [slices](2026-12-14-playbook-skills-slices.md) and the [spike](2026-12-14-playbook-skills-spike.md). Read them first; this brief doesn't repeat their reasons. Issue: #240.
+
+**Built 2026-12-14** by OpenCode: plugin at `itf-plugins` commit `982467a`, ItF PR #241. The repository was then renamed from `itf-playbooks` to `itf-plugins`; this brief uses the new name.
 
 ## Goal
 
@@ -8,7 +10,7 @@ Ship the `ask-for-support` playbook as its own Claude Code plugin, `itf-ask-for-
 
 ## Before you start
 
-1. **The new repository exists.** `ItFtI-org/itf-playbooks` was created on 2026-12-14: public, empty, default branch `main`. Don't create other repositories.
+1. **The new repository exists.** `ItFtI-org/itf-plugins` was created on 2026-12-14: public, empty, default branch `main`. Don't create other repositories.
 2. **Drift check.** Baseline: ItF commit `7e79f2a`, the one that added this brief. Run:
 
    ```bash
@@ -20,10 +22,10 @@ Ship the `ask-for-support` playbook as its own Claude Code plugin, `itf-ask-for-
 
 ## Approvals
 
-- Approved: pushing the first commits straight to `main` in `ItFtI-org/itf-playbooks`, and opening the ItF pull request.
+- Approved: pushing the first commits straight to `main` in `ItFtI-org/itf-plugins`, and opening the ItF pull request.
 - Needs Artem: merging the ItF pull request. Open it and stop there.
 
-## Work in `ItFtI-org/itf-playbooks`
+## Work in `ItFtI-org/itf-plugins`
 
 1. **Licences,** matching ItF: `LICENSE` (scope: code under MIT, written content under CC BY-SA 4.0), `LICENSE-CODE` (MIT) and `LICENSE-CONTENT.md` (CC BY-SA 4.0). Copy ItF's wording and adjust the project name. Add `.gitattributes` with `* text=auto eol=lf`.
 
@@ -84,7 +86,7 @@ Open one pull request (`AGENTS.md`: package files and tests need one).
      "version": "0.1.0",
      "source": {
        "source": "git-subdir",
-       "url": "https://github.com/ItFtI-org/itf-playbooks.git",
+       "url": "https://github.com/ItFtI-org/itf-plugins.git",
        "path": "plugins/itf-ask-for-support",
        "sha": "<full SHA from step 6>"
      }
@@ -95,7 +97,7 @@ Open one pull request (`AGENTS.md`: package files and tests need one).
 
 8. **Test** (N7) in `tests/package.test.mjs`, beside the `itf-profile` test. For every marketplace entry other than `itf` and `itf-profile`, check that:
    - its name is `itf-<task>`, and `playbooks/<task>.md` exists in this repository;
-   - its source is `git-subdir` with `url` `https://github.com/ItFtI-org/itf-playbooks.git`, `path` `plugins/<name>`, and a 40-character hex `sha`;
+   - its source is `git-subdir` with `url` `https://github.com/ItFtI-org/itf-plugins.git`, `path` `plugins/<name>`, and a 40-character hex `sha`;
    - it has a `version`.
 
    Keep the existing "exactly one `SKILL.md`" test unchanged. It must still pass.
@@ -104,7 +106,7 @@ Open one pull request (`AGENTS.md`: package files and tests need one).
 
 - **Playbooks repo:** `npm test` passes. Each of these, made temporarily, fails it with a message that names the problem: a wrong `name`, a second dependency, an extra file in the plugin folder, a missing `playbooks/<task>.md` reference.
 - **ItF:** `npm test` passes. Temporarily renaming `playbooks/ask-for-support.md` makes the new test fail and name the missing file.
-- **Routing, before merging:** with Claude Code 2.1.346 or later, load the core and the new plugin from local folders: `claude --plugin-dir <unzipped itf release> --plugin-dir <itf-playbooks>/plugins/itf-ask-for-support`. Run the three prompts from the spike with `-p` and `--output-format stream-json`. Each run should end in `itf:impact-to-funding` and one read of `playbooks/ask-for-support.md`, with no file search first.
+- **Routing, before merging:** with Claude Code 2.1.346 or later, load the core and the new plugin from local folders: `claude --plugin-dir <unzipped itf release> --plugin-dir <itf-plugins>/plugins/itf-ask-for-support`. Run the three prompts from the spike with `-p` and `--output-format stream-json`. Each run should end in `itf:impact-to-funding` and one read of `playbooks/ask-for-support.md`, with no file search first.
 - **Install, after merging:** `claude plugin marketplace update impact-to-funding`, then `claude plugin install itf-ask-for-support@impact-to-funding`. The success message should name `itf` as installed with it.
 
 ## Stop and report

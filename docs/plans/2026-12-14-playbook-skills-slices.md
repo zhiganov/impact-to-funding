@@ -6,7 +6,7 @@ shaping: true
 
 Slices of shape A in the [shaping doc](2026-12-14-playbook-skills-shaping.md). Affordance IDs refer to its "Detail A" section. Build brief for V1 and V2: [brief](2026-12-14-playbook-skills-v1-v2-brief.md).
 
-The entry plugins live in a separate public repo, `ItFtI-org/itf-playbooks`, so a clone of ItF keeps exactly one `SKILL.md` (R9). ItF's marketplace lists them.
+The entry plugins live in a separate public repo, `ItFtI-org/itf-plugins`, so a clone of ItF keeps exactly one `SKILL.md` (R9). ItF's marketplace lists them.
 
 ## Slice summary
 
@@ -20,8 +20,8 @@ The entry plugins live in a separate public repo, `ItFtI-org/itf-playbooks`, so 
 
 | # | Component | Affordance | Control | Wires Out | Returns To |
 |---|-----------|------------|---------|-----------|------------|
-| N1 | entry plugin | `itf-playbooks/plugins/itf-ask-for-support/.claude-plugin/plugin.json` with `"dependencies": ["itf"]` | config | — | → N3 |
-| N2 | entry plugin | `itf-playbooks/plugins/itf-ask-for-support/skills/ask-for-support/SKILL.md` | invoke | → N5, → N6 | — |
+| N1 | entry plugin | `itf-plugins/plugins/itf-ask-for-support/.claude-plugin/plugin.json` with `"dependencies": ["itf"]` | config | — | → N3 |
+| N2 | entry plugin | `itf-plugins/plugins/itf-ask-for-support/skills/ask-for-support/SKILL.md` | invoke | → N5, → N6 | — |
 | S1 | ItF marketplace | Entry `itf-ask-for-support`, `git-subdir` source pinned by `sha` | store | — | → U1 |
 | U1 | marketplace | Listing: name and description | render | — | — |
 | U2 | marketplace | Install action | click | → N3 | — |
@@ -39,7 +39,7 @@ The entry plugins live in a separate public repo, `ItFtI-org/itf-playbooks`, so 
 |---|-----------|------------|---------|-----------|------------|
 | N7 | ItF package test | Entry-plugin marketplace test beside the `itf-profile` test | call | → U6 | — |
 | U6 | terminal | ItF `npm test` output | render | — | — |
-| N8 | playbooks test | Plugin-file test in `ItFtI-org/itf-playbooks` | call | → U8 | — |
+| N8 | playbooks test | Plugin-file test in `ItFtI-org/itf-plugins` | call | → U8 | — |
 | U8 | terminal | Playbooks repo `npm test` output | render | — | — |
 
 ## V3: All four tasks, documented
