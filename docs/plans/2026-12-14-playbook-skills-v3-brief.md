@@ -37,6 +37,8 @@ Read every commit listed and check open pull requests that touch the same files.
    | `itf-organisation-contributions` | Offer your skills to an existing organisation: inspect a need it has published, or find compatible needs, and shape a bounded contribution. Entry point to Impact to Funding's organisation contribution playbook. |
    | `itf-reconstruct-theory-of-change` | Reconstruct a theory of change from work that already exists: work out a pathway nobody wrote down, or compare what a project says with what it does. Entry point to Impact to Funding's reconstruction playbook. |
 
+   **Superseded for `itf-organisation-contributions`:** the routing check showed this description loaded no skill for a plain request ("I want to help a local food bank with my skills"). `itfti-plugins` `115ddc3` (0.1.1) rewrote it around the person's skills and the kinds of organisation; see #242. Write entry descriptions in the words a person would use, not the playbook's.
+
    `github-sponsorship` stays narrow on purpose. The core skill reads that playbook only when someone asks for GitHub Sponsors material or `FUNDING.yml`.
 
 2. **Skill bodies:** copy `ask-for-support`'s body exactly, changing only the playbook path to `playbooks/<task>.md`. Each file must stay under 1,500 bytes. The existing test checks all of this; don't change the test.
