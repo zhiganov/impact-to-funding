@@ -75,3 +75,10 @@ Three runs, about $0.72 in total. Small sample, one model.
 
 - Other models, and multi-turn conversations where the core is already loaded.
 - `npx skills` behaviour (X1-Q1, X1-Q2) waits for R6.
+
+## claude.ai findings, 2026-12-14
+
+- **Plugins work in claude.ai.** Per the Help Center ("Use plugins in Claude"), plugin skills run in chat on the web and Desktop, Cowork and Claude Code. After `itf` moved to a `git-subdir` source (#244), adding the ItF marketplace in claude.ai listed `itf`, `itf-profile` and the four entry plugins.
+- **claude.ai doesn't enforce dependencies.** The entry plugins could be added without `itf`, and one then drafted a funding request without the playbook while saying it followed it. Each entry skill now stops when `itf:impact-to-funding` is missing (#245, `itfti-plugins` `c9e59d7`). In Claude Code, without the core it stopped in both runs; with the core the hand-over was unchanged.
+- **Auto-triggering was unreliable.** In a fresh chat with `itf` and the entry plugins added, no ItF skill loaded. The next test picks the skill from the `/` menu (#175).
+- **`itf-profile`'s bundled connector signed in and worked in chat.**
