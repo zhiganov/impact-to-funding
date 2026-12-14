@@ -57,7 +57,7 @@ Follow any host-specific settings and your organisation's policy.
 
 **Look for existing copies first.** Check the project, parent folders and your personal folder for another ItF skill. Claude Code may prefer a personal copy over a project copy. Codex may list duplicates without merging them. OpenCode also reads `.claude/skills` and `.agents/skills`. If the skill seems missing, find out which copy the host sees before adding another.
 
-These steps use CLI skill folders. Claude Code users can instead [install the plugin](#optional-install-as-a-claude-code-plugin). OpenAI's documentation prefers plugins for sharing skills across ChatGPT surfaces. This guide doesn't cover desktop apps, cloud marketplaces or Cowork.
+These steps use CLI skill folders. Claude Code users can instead [install the plugin](#optional-install-as-a-claude-code-plugin). OpenAI's documentation prefers plugins for sharing skills across ChatGPT surfaces. A plugin for ChatGPT and Codex can be built from [`tools/openai-plugin`](../tools/openai-plugin/README.md); it isn't published yet. This guide doesn't cover desktop apps, cloud marketplaces or Cowork.
 
 ## 2. Clone the complete package at an exact revision
 
