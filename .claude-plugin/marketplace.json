@@ -10,9 +10,10 @@
       "description": "Impact to Funding: the skill plus its optional local reference library, which runs on your machine and works offline. The main plugin.",
       "version": "0.10.0",
       "source": {
-        "source": "archive",
-        "url": "https://github.com/zhiganov/impact-to-funding/releases/download/v0.10.0/itf-claude-plugin-v0.10.0.zip",
-        "sha256": "815827dc0d0fad13e337f685c8f8ef9b8466aed7b309f3d08d313ac5eff0d89d"
+        "source": "git-subdir",
+        "url": "https://github.com/ItFtI-org/itfti-plugins.git",
+        "path": "plugins/itf",
+        "sha": "e17d3f5de565177e4a5970bcafe69d79d4d4adfe"
       }
     },
     {
