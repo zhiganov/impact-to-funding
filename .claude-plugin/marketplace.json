@@ -27,7 +27,7 @@
       "version": "0.1.0",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/ItFtI-org/itf-plugins.git",
+        "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-ask-for-support",
         "sha": "982467ae9d2a2e702c929687a1c1cc1f1354d10c"
       }
@@ -38,7 +38,7 @@
       "version": "0.1.0",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/ItFtI-org/itf-plugins.git",
+        "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-github-sponsorship",
         "sha": "e41dc82c46bb027df638bd28cad3b21825ae9ad8"
       }
@@ -49,7 +49,7 @@
       "version": "0.1.0",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/ItFtI-org/itf-plugins.git",
+        "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-organisation-contributions",
         "sha": "e41dc82c46bb027df638bd28cad3b21825ae9ad8"
       }
@@ -60,7 +60,7 @@
       "version": "0.1.0",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/ItFtI-org/itf-plugins.git",
+        "url": "https://github.com/ItFtI-org/itfti-plugins.git",
         "path": "plugins/itf-reconstruct-theory-of-change",
         "sha": "e41dc82c46bb027df638bd28cad3b21825ae9ad8"
       }
