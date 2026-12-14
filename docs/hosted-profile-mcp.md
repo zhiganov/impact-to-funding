@@ -44,21 +44,23 @@ The browser app's separate create/edit/delete checks do not cover the MCP.
 You don't need to know what MCP is. In Claude.ai this server is a
 **connector**: you add it once, by its address, and Claude can then read and
 update your profile in any chat where you switch it on. You need a Bluesky (or
-other ATProto) account for updates; reading public profiles needs none.
+other ATProto) account: the server asks you to sign in when you add the
+connector, for reads as well as updates (itfti-server#85).
 
 1. In Claude.ai, open **Customize**, then **Connectors**. Reuse an existing
    connector for this exact endpoint if there is one.
 2. Click **Add → Custom → Web**.
 3. Name it `ItFtI` and enter the address `https://mcp.itfti.org/mcp`. Click
    **Continue**, then review the detected authentication settings.
-4. Choose **Sign in when needed**. For **OAuth client**, choose **Register
-   automatically**: this server advertises dynamic registration, not Client ID
-   Metadata Documents. Leave fixed request headers empty, then click **Add**.
+4. For **OAuth client**, choose **Register automatically**: this server
+   advertises dynamic registration, not Client ID Metadata Documents. Leave
+   fixed request headers empty, then click **Add**. Claude opens a browser
+   window to sign in. Sign in yourself; never paste a password into the chat.
+   If the connector shows as added but not connected, open it under
+   **Connectors** and click **Connect** to finish signing in.
 5. In a chat, click **+** at the lower left, open **Connectors** and switch on
    **ItFtI**.
-6. Ask, for example: "Read my ItFtI profile for `<your handle>`." When you
-   ask for a change, Claude signs you in through a browser window. Sign in
-   yourself; never paste a password into the chat.
+6. Ask, for example: "Read my ItFtI profile for `<your handle>`."
 7. Start with a read and a draft. For publication, use the approval mode below.
    Browser confirmation is the default; chat publishing needs an explicit opt-in.
 
@@ -83,8 +85,11 @@ that connection rather than adding an alias or duplicate. `itfti` below is a
 suggested local name, not a required rename of an existing connection.
 Use your existing connection's name in every command below if it differs.
 
-Public reads need no sign-in. Account tools need an ATProto account and
-collection-scoped OAuth: `atproto repo:org.itfti.profile`. Sign in yourself in
+Every call needs sign-in, reads included (itfti-server#85). You need an
+ATProto account and collection-scoped OAuth: `atproto repo:org.itfti.profile
+repo:org.itfti.project repo:org.itfti.theoryOfChange repo:org.itfti.funding
+repo:org.itfti.contribution`. Public profiles stay readable without signing in
+in the [app](https://app.itfti.org) and through `/api/profiles`. Sign in yourself in
 the browser. Never give the agent an app password, token or callback URL.
 Sign in as the account whose profile you intend to change; a public handle
 lookup does not select the authenticated account.
@@ -105,7 +110,7 @@ opencode mcp list
 This writes project configuration. Add `--global` only if you deliberately
 want the connection available in every project.
 
-For account tools, run this yourself in a terminal and complete browser sign-in:
+Then run this yourself in a terminal and complete browser sign-in:
 
 ```sh
 opencode mcp auth itfti
@@ -167,17 +172,19 @@ claude mcp get itfti
 ```
 
 Local scope is private to you in that project. Either way, open `/mcp` in
-Claude Code, select the connection and follow its authentication flow for account tools.
+Claude Code, select the connection and follow its authentication flow before using any tool.
 No Claude Code connection was exercised for this verification record.
 
 ## Read, prepare, then approve
 
-The server has eight tools:
+Every tool needs sign-in. The profile tools are below; the project, theory,
+funding and contribution tools are listed in the
+[itfti-server README](https://github.com/zhiganov/itfti-server#readme).
 
 | Tool | Sign-in | Effect |
 |---|---|---|
-| `profile_get` | No | Read a published profile directly from its PDS by handle or DID. |
-| `profile_search` | No | Search the server's public index. |
+| `profile_get` | Yes | Read a published profile directly from its PDS by handle or DID. |
+| `profile_search` | Yes | Search the server's public index. |
 | `profile_prepare_update` | Yes | Return the signed-in profile, validated candidate, exact diff and current `expectedCid`. An eligible chat-publishing draft also gets a one-use `updateId`. |
 | `profile_publish_update` | Yes, plus a publishing grant | Publish the exact reviewed `updateId` for an existing profile, then read it back. |
 | `profile_publish` | Yes | Store a pending publication and return a confirmation link. |
@@ -185,7 +192,7 @@ The server has eight tools:
 | `profile_revoke_publishing` | Yes | Remove this connection's chat-publishing permission and invalidate its drafts while keeping it signed in. |
 | `profile_sign_out` | Yes | End the account's access across this server's clients and remove its stored sessions and pending confirmations. |
 
-Start with a public read. For example, ask your agent:
+Start with a read. For example, ask your agent:
 
 > Read the published ItFtI profile for `<handle>`. Show me its current content.
 > Do not prepare a change or request publication.
@@ -262,7 +269,8 @@ and browser-confirmed updates remain available.
 
 Your source profile stays in your PDS. The hosted service discovers eligible
 published profiles even if their authors never connect an agent. Anyone can
-list/search the index through the MCP or `/api/profiles` without signing in.
+list and search the index through `/api/profiles` or the app without signing
+in; the MCP needs sign-in.
 The public index is stored without encryption on its Railway volume.
 
 Connecting an agent can register a client before account sign-in. Signing in

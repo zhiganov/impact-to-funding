@@ -19,7 +19,10 @@ claude plugin marketplace add https://github.com/zhiganov/impact-to-funding.git
 claude plugin install itf-profile@impact-to-funding
 ```
 
-Then run `/mcp` in Claude Code and sign in to `itfti` with Bluesky. Sign-in,
+Then run `/mcp` in Claude Code and sign in to `itfti` with Bluesky. Every tool
+needs sign-in, reads included. In Claude.ai, after installing, open the
+connector under **Connectors** and click **Connect** if it isn't connected yet.
+Sign-in,
 tools and limits are in the
 [hosted profile MCP guide](../../docs/hosted-profile-mcp.md) and
 [install guide](../../docs/install.md#hosted-profile-mcp-for-profile-updates).
