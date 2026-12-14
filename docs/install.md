@@ -148,6 +148,24 @@ Keep one owner for the library. The plugin provides its own `itf_library` server
 
 To remove the plugin: `claude plugin uninstall itf`. This removes the skill and its library server together; your conversation history and outputs follow their own rules. The plugin has no manager receipt for the [update notice](update-notices.md), so a plugin copy silently skips that optional check. Updates come from Claude Code's plugin manager.
 
+### Install one task
+
+Each task plugin installs the core `itf` plugin with it and opens one of its
+playbooks. These task plugins are for Claude Code only for now.
+
+- `itf-ask-for-support` — Draft or revise a request for funding, sponsorship, time or resources.
+- `itf-github-sponsorship` — Draft GitHub Sponsors material or a repository's `FUNDING.yml`.
+- `itf-organisation-contributions` — Explore how to contribute your skills to an existing organisation.
+- `itf-reconstruct-theory-of-change` — Work out how an existing project creates change.
+
+Add the marketplace as shown above. If you already added it, run
+`claude plugin marketplace update impact-to-funding` to see the task plugins.
+For example:
+
+```sh
+claude plugin install itf-github-sponsorship@impact-to-funding
+```
+
 ## Hosted profile MCP, for profile updates
 
 To read, search or prepare changes to public ItFtI profiles from your agent,
