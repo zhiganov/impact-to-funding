@@ -8,6 +8,7 @@
   - Instead of: "A passing package check is not an install-tested release, a host check or evidence of usefulness."
   - Write: "The package check confirms the files are complete. It doesn't test installation."
 - Before finishing, reread and cut any qualifier that wouldn't change what the reader does next.
+- Keep work and impact apart. Work is what someone did; impact is the change it caused, and claiming it needs evidence of that change. Say "impact" only for change backed by evidence, never for records, outputs, endorsements or links. The site's rule is in itfti-website's PRODUCT.md (Work and impact); the skill's is "Outputs aren't impact" in SKILL.md.
 
 This applies to the skill, the docs and issues. Accuracy still matters: keep every limit that changes what a reader would do, and state it once.
 
