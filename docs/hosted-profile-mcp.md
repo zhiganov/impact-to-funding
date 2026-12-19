@@ -18,7 +18,9 @@ either. The plugin and `itf setup` do not register this hosted server.
 The server has 33 tools for profiles, projects, theories of change, funding,
 parts in projects and guilds (itfti-server#84 added the guild tools on 14
 December 2026; `project_contributors` and `project_readings` followed for
-itfti-server#88). Each has a title and read-only and destructive hints. A public
+itfti-server#88). A guild's own theory of change comes through the same
+tools: `project_publish` with a draft that has `guildUri`, `theory_unpublish`
+and `guild_get` (itfti-server#99). Each has a title and read-only and destructive hints. A public
 preflight on 3 December 2026
 verified HTTPS health, OAuth discovery, MCP initialization and tool discovery.
 It registered no client and made no account write.
@@ -94,7 +96,9 @@ ATProto account and collection-scoped OAuth: `atproto repo:org.itfti.profile
 repo:org.itfti.project repo:org.itfti.theoryOfChange repo:org.itfti.funding
 repo:org.itfti.contribution repo:org.itfti.group repo:org.itfti.supports`.
 A connection that signed in before the guild tools must sign in again before
-its first guild change. Public profiles stay readable without signing in
+its first guild change. Publishing a guild's theory of change needs both the
+guild approval (`repo:org.itfti.group` and `repo:org.itfti.supports`) and
+`repo:org.itfti.theoryOfChange`. Public profiles stay readable without signing in
 in the [app](https://app.itfti.org) and through `/api/profiles`. Sign in yourself in
 the browser. Never give the agent an app password, token or callback URL.
 Sign in as the account whose profile you intend to change; a public handle
@@ -197,6 +201,12 @@ return the account and exact preview. Show it, then wait: with an
 `approvalId`, get the person's explicit approval in chat before calling
 `project_confirm`; with a `confirmUrl`, they approve in their browser. Nobody
 is notified.
+
+A guild's own theory of change or flywheel is a `project_publish` draft with
+`guildUri` and a stated `theoryOfChange`. It always returns a `confirmUrl`, so
+the person approves it in their browser. `guild_get` lists the current theory,
+flywheel and earlier versions for any account. See the
+[project draft guide](../references/project-draft-handoff.md#a-guilds-theory-of-change).
 
 | Tool | Sign-in | Effect |
 |---|---|---|

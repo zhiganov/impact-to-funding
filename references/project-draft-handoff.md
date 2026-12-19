@@ -8,6 +8,7 @@ Use this guide when someone wants a project page on [app.itfti.org](https://app.
 - **A project the account doesn't run:** Set `project.unclaimed: true` to publish an unclaimed page. Use `view: "inferred"` for a theory of change you reconstructed from outside the project; the app shows it as "reconstructed by" you. Check who will hold the record before preparing the draft. The public page names that account, shows the theory as an assessment by that account, says the project hasn't claimed the page or written the reading, and tells the project to email hello@citizeninfra.org to have the page claimed, changed or removed.
 
 - **A page another account offered to this one:** Start a new page from it with `project.movedFrom`. See [Hand a page over](#hand-a-page-over).
+- **A guild's own theory of change or flywheel:** Use a draft with only `format`, `guildUri` and `theoryOfChange`. `guildUri` is `at://<DID>/org.itfti.group/self` in the signed-in account, which `guild_get` shows. The theory must be `view: "stated"`: a guild page shows no reconstructions. Leave out `project`, `funding` and `projectUri`. See the [guild example](#a-guilds-theory-of-change).
 
 To add an inferred theory to an existing unclaimed page, use its `projectUri` in the signed-in account. A theory-only draft can leave out `project`. If an edit includes project fields, it changes only the fields it names: anything left out, `unclaimed` included, keeps its current value. To clear an optional field, send `""` for text or a link, or `[]` for a list. The project's `name` is always required.
 
@@ -32,8 +33,9 @@ Use a JSON object with only these top-level fields:
 | `theoryOfChange` | A theory object with `view`, `title`, `nodes` and `links` and any of the optional fields below. |
 | `funding` | Optional list of up to 20 funding entries, as described below. Each becomes its own public record after the project is published. |
 | `projectUri` | Optional. For an update, use the record's `at://<DID>/org.itfti.project/<TID>` URI in the signed-in account. The key is the project record's 13-character TID. The app also accepts a handle in place of the DID. Leave this field out for a new project. |
+| `guildUri` | Optional. For a guild's theory of change, use `at://<DID>/org.itfti.group/self` in the signed-in account. The draft then holds only `format`, `guildUri` and a stated `theoryOfChange`. |
 
-Include at least one of `project`, `theoryOfChange` and `funding`. Omit any unused part. Leave out `$type`, `contributors`, `offeredTo`, `movedTo`, `createdAt` and `updatedAt`: the app names contributors, and the holder sets `offeredTo` and `movedTo` with their own approval. Use `movedFrom` and `readings` only as [Hand a page over](#hand-a-page-over) describes. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
+Include at least one of `project`, `theoryOfChange` and `funding`. A draft with `guildUri` needs `theoryOfChange`. Omit any unused part. Leave out `$type`, `contributors`, `offeredTo`, `movedTo`, `createdAt` and `updatedAt`: the app names contributors, and the holder sets `offeredTo` and `movedTo` with their own approval. Use `movedFrom` and `readings` only as [Hand a page over](#hand-a-page-over) describes. Don't add `project` inside `theoryOfChange`. The app will fill that reference with the published project's URI and CID.
 
 ### Project fields
 
@@ -202,6 +204,32 @@ The same desk's flywheel is a second theory on the same page. Its three steps lo
 }
 ```
 
+### A guild's theory of change
+
+A guild publishes its own theory or flywheel with `guildUri` in place of a project. This fictional guild's flywheel has three steps that loop back:
+
+```json
+{
+  "format": "itf.project-draft/0.1-local",
+  "guildUri": "at://did:web:fen-menders.example.org/org.itfti.group/self",
+  "theoryOfChange": {
+    "view": "stated",
+    "focus": "flywheel",
+    "title": "How the Fen Menders guild keeps going",
+    "nodes": [
+      { "id": "sessions", "kind": "activity", "label": "Members run monthly repair sessions" },
+      { "id": "skills", "kind": "outcome", "label": "Newer members learn repairs from others" },
+      { "id": "hosts", "kind": "outcome", "label": "Some newer members host sessions" }
+    ],
+    "links": [
+      { "from": "sessions", "to": "skills", "support": "not-assessed" },
+      { "from": "skills", "to": "hosts", "support": "not-assessed" },
+      { "from": "hosts", "to": "sessions", "support": "not-assessed" }
+    ]
+  }
+}
+```
+
 Save the JSON at a destination the person chooses, outside the skill folder. Give them the path. Keep Mermaid in Markdown, outside the JSON.
 
 ### Funding entries
@@ -255,6 +283,7 @@ Choose the first route that fits. The person approves every publish or removal, 
 
 1. **Hosted MCP, if it's connected.** If your tools include `project_publish`, use it.
    - Call `project_list` first when updating, to find the project's `at://` URI for `projectUri`.
+   - For a guild, call `guild_get` first to find the guild's address for `guildUri`. Then call `project_publish` with the guild draft. It is always approved in the browser at the `confirmUrl`. If the guild record changes before approval, nothing is written: prepare it again. To remove a version, use `theory_unpublish` with its key and CID from `guild_get`.
    - Call `project_publish` with the checked draft object. Show the person the returned account handle and preview: the project fields or the before-and-after changes, and the theory of change as a text list.
    - Give them the `confirmUrl`. They open it, review the preview and any theory diagram, then approve, cancel or ask for changes. The link expires after ten minutes.
    - If the tool returns an `approvalId` instead, the change is text only and the person allowed chat approval at sign-in. Show them the account and the exact preview, wait for their explicit approval in chat, then call `project_confirm` with the `approvalId`.
@@ -266,9 +295,9 @@ Choose the first route that fits. The person approves every publish or removal, 
    - To publish the person's own part in someone else's project page, see [publish your part in a project](contributions.md#publish-your-part-in-a-project).
    - If the confirmation page asks them to sign in again, that is the one-time approval for project records, or for funding records the first time they publish funding.
 2. **Offer to connect the hosted MCP, if it isn't connected.** Explain it and add it only if they agree, as in step 2 of the [profile update guide](profile-draft-handoff.md#choose-the-route). In Claude Code, that's the optional `itf-profile` plugin.
-3. **The app.** Hand the person the JSON file. They sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import it into a new project or the project it updates. The app shows a preview and publishes only after they approve it. Imported funding entries wait until the project is published, then each is reviewed and published on its own under **Funding**.
+3. **The app.** Hand the person the JSON file. They sign in at [app.itfti.org](https://app.itfti.org), open **Your projects**, and import it into a new project or the project it updates. The app shows a preview and publishes only after they approve it. Imported funding entries wait until the project is published, then each is reviewed and published on its own under **Funding**. A guild draft goes under **Your guild**, then **Add a theory of change**, on **Your projects**, not into a project.
 
-Whichever route publishes it, each theory of change becomes a new version. Earlier versions stay listed on the project page.
+Whichever route publishes it, each theory of change becomes a new version. Earlier versions stay listed on the project or guild page.
 
 ## Hand a page over
 
@@ -311,4 +340,4 @@ The app and the MCP check that the page is offered to the signed-in account, and
 
 The checker leaves the file unchanged. A pass means the draft's shape and graph are valid. Checking the account and the evidence is still up to you.
 
-An older app or MCP may refuse an inferred draft even for an unclaimed project. If the route refuses it before creating a confirmation, check the account and the unclaimed flag. Use the other route if it supports unclaimed pages. Keep the draft if neither route accepts it. The same goes for a draft with `movedFrom`: an older app or MCP refuses it.
+An older app or MCP may refuse an inferred draft even for an unclaimed project. If the route refuses it before creating a confirmation, check the account and the unclaimed flag. Use the other route if it supports unclaimed pages. Keep the draft if neither route accepts it. The same goes for a draft with `movedFrom` or `guildUri`: an older app or MCP refuses it.

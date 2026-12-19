@@ -35,6 +35,8 @@ const parts = {
 };
 // Project keys use the reference TID syntax: https://atproto.com/specs/tid.
 const projectUriPattern = /^at:\/\/[^/]+\/org\.itfti\.project\/[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz]{12}$/;
+// A guild has one org.itfti.group record, at key "self" (itfti-website#178).
+const guildUriPattern = /^at:\/\/[^/]+\/org\.itfti\.group\/self$/;
 const theoryUriPattern = /^at:\/\/[^/]+\/org\.itfti\.theoryOfChange\/[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz]{12}$/;
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const MAX_FUNDING = 20;
@@ -108,6 +110,28 @@ function checkHandover(draft, errors) {
         errors.push(`project: reading ${index + 1} must point to one org.itfti.theoryOfChange record.`);
       }
     });
+  }
+}
+
+// The app's wording, kept identical (itfti-website app/src/projects.js).
+const INFERRED_ON_GUILD = 'A guild page shows only the guild’s own theory of change. This draft has a reconstructed theory of change.';
+
+// A draft for a guild holds only the guild's own theory of change
+// (itfti-website#178). The app and the MCP check the guild is the signed-in account's.
+function checkGuildUri(draft, errors) {
+  const uri = draft.guildUri;
+  if (typeof uri !== 'string' || !guildUriPattern.test(uri)) {
+    errors.push('guildUri must be an at:// URI for one org.itfti.group record with the key self.');
+  } else {
+    const result = lexicons.validate('com.atproto.repo.strongRef', { ...placeholderProject, uri });
+    if (!result.success) errors.push(`guildUri: ${result.error.message}`);
+  }
+  for (const name of ['project', 'funding', 'projectUri']) {
+    if (Object.hasOwn(draft, name)) errors.push(`guildUri is for a guild's theory of change, so leave out ${name}.`);
+  }
+  if (!Object.hasOwn(draft, 'theoryOfChange')) errors.push("guildUri is for a guild's theory of change, so include theoryOfChange.");
+  else if (isObject(draft.theoryOfChange) && Object.hasOwn(draft.theoryOfChange, 'view') && draft.theoryOfChange.view !== 'stated') {
+    errors.push(`theoryOfChange: ${INFERRED_ON_GUILD}`);
   }
 }
 
@@ -188,7 +212,7 @@ function checkFocus(theory, errors) {
 export function checkDraft(draft) {
   const errors = [];
   if (!isObject(draft)) return { errors: ['The draft must be a JSON object.'], output: '' };
-  const wrapperFields = new Set(['format', 'project', 'theoryOfChange', 'funding', 'projectUri']);
+  const wrapperFields = new Set(['format', 'project', 'theoryOfChange', 'funding', 'projectUri', 'guildUri']);
   for (const key of Object.keys(draft)) {
     if (!wrapperFields.has(key)) errors.push(`Unknown draft field ${JSON.stringify(key)}.`);
   }
@@ -207,6 +231,8 @@ export function checkDraft(draft) {
       if (!result.success) errors.push(`projectUri: ${result.error.message}`);
     }
   }
+  const guild = Object.hasOwn(draft, 'guildUri');
+  if (guild) checkGuildUri(draft, errors);
   if (isObject(draft.project)) checkHandover(draft, errors);
   let theory;
   for (const [name, { id, omitted }] of Object.entries(parts)) {
@@ -237,7 +263,7 @@ export function checkDraft(draft) {
   // a reconstruction on an unclaimed one. An edit that leaves the flag out
   // keeps the page's current value, which only the app or the MCP can check.
   if (theory) checkFocus(theory, errors);
-  if (theory) {
+  if (theory && !guild) {
     const flag = isObject(draft.project) && Object.hasOwn(draft.project, 'unclaimed') ? draft.project.unclaimed === true
       : draft.projectUri ? undefined : false;
     if (flag === true && theory.view === 'stated') {
