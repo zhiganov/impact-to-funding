@@ -149,6 +149,12 @@ offered record names the signed-in account. `offeredTo` and `movedTo` are never
 in a draft: the holder writes them with their own approval. See the
 [handover design](https://github.com/zhiganov/itfti-website/blob/main/docs/design/project-handover-design.md).
 
+A guild's own theory of change sets `guildUri` to the guild's
+`at://<DID>/org.itfti.group/self` URI. Such a draft holds only `format`,
+`guildUri` and a stated `theoryOfChange`, which may be a flywheel. The checker
+rejects a reconstruction there, with the app's wording. The app and the MCP
+check that the guild is the signed-in account's.
+
 The [project draft guide](../../references/project-draft-handoff.md) describes
 the full format and a route without the checker. App import comes in slice 4.
 

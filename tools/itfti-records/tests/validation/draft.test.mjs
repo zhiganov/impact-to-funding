@@ -297,3 +297,37 @@ test('an impact theory with a feedback loop needs no focus', () => {
   const back = { from: links.at(-1).to, to: links[0].from, support: 'not-assessed' };
   assert.deepEqual(checkDraft({ ...draft, theoryOfChange: { ...draft.theoryOfChange, links: [...links, back] } }).errors, []);
 });
+
+const guildUri = 'at://did:web:lantern-guild.example/org.itfti.group/self';
+
+test('a guild draft holds format, guildUri and a stated theory, including a flywheel', () => {
+  const result = checkDraft({ format: draft.format, guildUri, theoryOfChange: draft.theoryOfChange });
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.output.startsWith('```mermaid\n'));
+  const wheel = checkDraft({ format: draft.format, guildUri, theoryOfChange: flywheel.theoryOfChange });
+  assert.deepEqual(wheel.errors, []);
+  assert.ok(wheel.output.startsWith('Flywheel'));
+});
+
+test('guildUri must name the guild record at key self', () => {
+  for (const uri of ['at://did:web:lantern-guild.example/org.itfti.group/3mwcj3b6uak2f',
+    'at://did:web:lantern-guild.example/org.itfti.project/self', 'https://example.org/guild', 7]) {
+    const result = checkDraft({ format: draft.format, guildUri: uri, theoryOfChange: draft.theoryOfChange });
+    assert.deepEqual(result.errors, ['guildUri must be an at:// URI for one org.itfti.group record with the key self.']);
+  }
+});
+
+test('a guild draft leaves out project parts and needs a theory', () => {
+  const projectUri = 'at://did:web:maple-desk.example/org.itfti.project/3mwcj3b6uak2f';
+  const result = checkDraft({ ...draft, guildUri, projectUri, funding: [{}] });
+  for (const name of ['project', 'funding', 'projectUri']) {
+    assert.ok(result.errors.includes(`guildUri is for a guild's theory of change, so leave out ${name}.`), name);
+  }
+  assert.ok(checkDraft({ format: draft.format, guildUri }).errors
+    .includes("guildUri is for a guild's theory of change, so include theoryOfChange."));
+});
+
+test('a guild draft refuses a reconstruction with the app’s wording', () => {
+  const result = checkDraft({ format: draft.format, guildUri, theoryOfChange: { ...draft.theoryOfChange, view: 'inferred' } });
+  assert.deepEqual(result.errors, ['theoryOfChange: A guild page shows only the guild’s own theory of change. This draft has a reconstructed theory of change.']);
+});
