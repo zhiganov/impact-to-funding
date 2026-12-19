@@ -254,3 +254,46 @@ test('a theory must fit its page: stated only on a claimed page, inferred only o
   const edit = { format: alder.format, projectUri: 'at://did:plc:abcdefghijklmnopqrstuvwx/org.itfti.project/3mwcj3b6uak2f', theoryOfChange: alder.theoryOfChange };
   assert.deepEqual(checkDraft(edit).errors, []);
 });
+
+// Flywheels (impact-to-funding#251): a theory with focus "flywheel".
+const flywheel = JSON.parse(readFileSync(new URL('../../examples/lantern-desk-flywheel-draft.json', import.meta.url), 'utf8'));
+const withTheory = (change) => ({ ...flywheel, theoryOfChange: { ...flywheel.theoryOfChange, ...change } });
+
+test('a flywheel that is one simple loop is accepted and says the app draws a circle', () => {
+  const result = checkDraft(flywheel);
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.output.startsWith('Flywheel: one simple loop, so the app draws it as a circle.\n\n```mermaid\n'));
+  assert.ok(result.output.includes('accDescr: A flywheel: each step feeds the next, and the last loops back.'));
+});
+
+test('a flywheel with a loop but another shape says the app draws the general diagram', () => {
+  const { nodes, links } = flywheel.theoryOfChange;
+  const result = checkDraft(withTheory({
+    nodes: [...nodes, { id: 'funding', kind: 'outcome', label: 'A local fund covers spare parts' }],
+    links: [...links, { from: 'word', to: 'funding', support: 'not-assessed' }],
+  }));
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.output.startsWith('Flywheel: not one simple loop, so the app draws it as a general diagram.\n\n'));
+});
+
+test('a flywheel without a loop fails; a condition link doesn’t close one', () => {
+  const links = flywheel.theoryOfChange.links.filter(({ from }) => from !== 'volunteers');
+  assert.match(checkDraft(withTheory({ links })).errors.join('\n'), /a flywheel needs its links to loop back/);
+  const viaCondition = [...links, { from: 'volunteers', to: 'repairs', support: 'not-assessed', relation: 'condition' }];
+  assert.match(checkDraft(withTheory({ links: viaCondition })).errors.join('\n'), /no loop/);
+});
+
+test('focus accepts impact or nothing, and rejects other values', () => {
+  assert.deepEqual(checkDraft({ ...draft, theoryOfChange: { ...draft.theoryOfChange, focus: 'impact' } }).errors, []);
+  const result = checkDraft({ ...draft, theoryOfChange: { ...draft.theoryOfChange } });
+  assert.ok(!result.output.startsWith('Flywheel'));
+  for (const focus of ['sustainability', 'Flywheel', '']) {
+    assert.match(checkDraft(withTheory({ focus })).errors.join('\n'), /focus must be "impact" or "flywheel"/);
+  }
+});
+
+test('an impact theory with a feedback loop needs no focus', () => {
+  const { links } = draft.theoryOfChange;
+  const back = { from: links.at(-1).to, to: links[0].from, support: 'not-assessed' };
+  assert.deepEqual(checkDraft({ ...draft, theoryOfChange: { ...draft.theoryOfChange, links: [...links, back] } }).errors, []);
+});

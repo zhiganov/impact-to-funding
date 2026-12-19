@@ -91,9 +91,12 @@ export function tocToMermaid(record, { direction = 'LR' } = {}) {
     const words = supportStyles.has(link.support) ? label : link.relation === 'condition' ? 'condition' : '';
     return `n${indexes.get(link.from)} ${arrow}${words ? `|"${words}"|` : ''} n${indexes.get(link.to)}`;
   });
+  const kind = record.focus === 'flywheel'
+    ? 'A flywheel: each step feeds the next, and the last loops back.'
+    : 'A theory of change.';
   const lines = [
     `accTitle: ${escapeMermaid(record.title)}`,
-    'accDescr: A theory of change. The list below the diagram gives every link in words.',
+    `accDescr: ${kind} The list below the diagram gives every link in words.`,
     ...nodes,
     ...links,
     ...classes,

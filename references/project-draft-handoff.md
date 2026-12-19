@@ -59,6 +59,7 @@ Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 by
 | Field | Value |
 |---|---|
 | `view` | Required string up to 32 bytes. Use `stated` for the project's own theory. Use `inferred` for a reconstruction on an unclaimed page. |
+| `focus` | Optional string. Leave it out for an impact theory: how the work leads to change. Use `flywheel` for how the project keeps itself going, as steps whose links loop back. See [Draft a flywheel](../playbooks/reconstruct-theory-of-change.md#draft-a-flywheel). |
 | `title` | Required string. Up to 120 graphemes and 1,200 bytes. |
 | `period` | String describing the time covered. Up to 64 bytes. |
 | `nodes` | Required array of up to 40 node objects. |
@@ -155,6 +156,52 @@ The Lantern Repair Desk example shows an update to a project's own page. The pro
 }
 ```
 
+The same desk's flywheel is a second theory on the same page. Its three steps loop back, and the library room is a condition outside the loop:
+
+```json
+{
+  "format": "itf.project-draft/0.1-local",
+  "projectUri": "at://did:web:lantern-desk.example.org/org.itfti.project/3lpfi6abcde23",
+  "theoryOfChange": {
+    "view": "stated",
+    "focus": "flywheel",
+    "title": "How the repair desk keeps going",
+    "nodes": [
+      { "id": "repairs", "kind": "activity", "label": "Volunteers fix items at the drop-ins" },
+      { "id": "word", "kind": "outcome", "label": "Residents tell neighbours about the desk" },
+      { "id": "volunteers", "kind": "outcome", "label": "Some visitors come back as volunteers" },
+      { "id": "room", "kind": "condition", "label": "The library lends a room for free" }
+    ],
+    "links": [
+      {
+        "from": "repairs",
+        "to": "word",
+        "support": "partly-supported",
+        "mechanism": "A fixed item is something to talk about. The sign-in sheet asks how people heard of the desk.",
+        "evidence": [
+          { "title": "Spring repair desk report, revision 2", "url": "https://example.org/lantern-desk/spring-report" }
+        ]
+      },
+      {
+        "from": "word",
+        "to": "volunteers",
+        "support": "not-assessed",
+        "mechanism": "Some people who hear about the desk come to help, not only to get help.",
+        "assumptions": ["Visitors have time to volunteer."]
+      },
+      {
+        "from": "volunteers",
+        "to": "repairs",
+        "support": "not-assessed",
+        "mechanism": "More volunteers means more items fixed at each drop-in."
+      },
+      { "from": "room", "to": "repairs", "support": "supported", "relation": "condition" }
+    ],
+    "uncertainty": "The loop hangs on visitors becoming volunteers. Nobody has counted how many do."
+  }
+}
+```
+
 Save the JSON at a destination the person chooses, outside the skill folder. Give them the path. Keep Mermaid in Markdown, outside the JSON.
 
 ### Funding entries
@@ -181,11 +228,11 @@ If you have the tools, run this from the repository root. The checker is for rep
 node tools/itfti-records/draft.mjs check FILE
 ```
 
-Replace `FILE` with the draft path. The checker checks the JSON shape and the graph. On success it prints a fenced Mermaid block followed by the plain text list. A project-only draft prints a success message with no diagram. Funding entries are listed after that, one line each.
+Replace `FILE` with the draft path. The checker checks the JSON shape and the graph. On success it prints a fenced Mermaid block followed by the plain text list. For a flywheel, it first checks that the links loop back. Then it says whether the app will draw it as a circle (one simple loop) or as a general diagram. A project-only draft prints a success message with no diagram. Funding entries are listed after that, one line each.
 
 The checker reports wrapper and disallowed-field problems, plus the first record or graph error in each supplied part. Fix the reported problems and check again.
 
-Without the checker, check the fields, types and limits above by hand. Check that node IDs are unique and each link joins two existing, different nodes. For a theory, draw a fenced `mermaid` flowchart from those same nodes and links. Use simple diagram IDs, escape label text and keep HTML and click actions out. Use each node's short label, or the first clause of its label. Draw impact nodes with double side bars (`[[...]]`). Use a thick arrow for `supported` and an ordinary arrow for `partly-supported`. Use dotted lines for links with insufficient, conflicting or unassessed support. Label assessed arrows with their support in words (supported, partly supported, not enough evidence, evidence conflicts), and condition links with "condition". Leave unassessed arrows unlabelled: the text list names the support of every link.
+Without the checker, check the fields, types and limits above by hand. Check that node IDs are unique and each link joins two existing, different nodes. For a theory, draw a fenced `mermaid` flowchart from those same nodes and links. Use simple diagram IDs, escape label text and keep HTML and click actions out. Use each node's short label, or the first clause of its label. Draw impact nodes with double side bars (`[[...]]`). Use a thick arrow for `supported` and an ordinary arrow for `partly-supported`. Use dotted lines for links with insufficient, conflicting or unassessed support. Label assessed arrows with their support in words (supported, partly supported, not enough evidence, evidence conflicts), and condition links with "condition". Leave unassessed arrows unlabelled: the text list names the support of every link. For a flywheel, start `accDescr` with "A flywheel: each step feeds the next, and the last loops back."
 
 For example, the theory above can be shown like this:
 

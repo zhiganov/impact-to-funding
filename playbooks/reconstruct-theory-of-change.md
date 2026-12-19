@@ -104,6 +104,38 @@ Reuse existing claim records and, if useful, the
 [private evidence worksheet](../assets/evidence-crosswalk.md). A short note is
 enough. Keep one list of claims, not a second one.
 
+## Draft a flywheel
+
+A flywheel shows how a project keeps itself going: a loop of steps where each
+makes the next easier, so the project gets stronger with each turn. It answers a
+funder's "how will this continue after our grant?". It sits next to the theory of
+change, which shows how the work leads to change for others.
+
+Draft it like a theory, from what the project already does:
+
+- **The steps,** and what each one causes in the next. The last step leads back
+  to the first. Three to six steps is usually enough.
+- **What compounds:** what grows with each turn, such as volunteers, trust,
+  reach or income.
+- **The first push:** what starts the loop, such as a grant, a launch or one
+  person's time.
+- **The weakest link:** the one the loop hangs on. Judge each link's support with
+  the claim guidance, as for any theory. Say which link is weakest in the
+  theory's `uncertainty`.
+- **One measure per step:** something the project could read without tracking
+  individuals, such as a count of sessions or new volunteers. Put it in the
+  step's `note`.
+- **Conditions** the loop needs but doesn't control, such as a free room. Keep
+  them outside the loop.
+
+A loop is easy to draw and hard to show. The draft describes how the loop could
+turn. It doesn't show that the loop already turns. Keep links "not checked yet"
+until the project has evidence for them.
+
+To publish it, set `focus` to `flywheel` in the theory draft. The
+[project draft guide](../references/project-draft-handoff.md) has a fictional
+example.
+
 ## Put it in a funder's format
 
 A funder may want the result as a logic model, a logframe or their own
