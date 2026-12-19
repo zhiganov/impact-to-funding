@@ -1,0 +1,41 @@
+{
+  "format": "itf.project-draft/0.1-local",
+  "projectUri": "at://did:web:lantern-desk.example.org/org.itfti.project/3lpfi6abcde23",
+  "theoryOfChange": {
+    "view": "stated",
+    "focus": "flywheel",
+    "title": "How the repair desk keeps going",
+    "nodes": [
+      { "id": "repairs", "kind": "activity", "label": "Volunteers fix items at the drop-ins" },
+      { "id": "word", "kind": "outcome", "label": "Residents tell neighbours about the desk" },
+      { "id": "volunteers", "kind": "outcome", "label": "Some visitors come back as volunteers" },
+      { "id": "room", "kind": "condition", "label": "The library lends a room for free" }
+    ],
+    "links": [
+      {
+        "from": "repairs",
+        "to": "word",
+        "support": "partly-supported",
+        "mechanism": "A fixed item is something to talk about. The sign-in sheet asks how people heard of the desk.",
+        "evidence": [
+          { "title": "Spring repair desk report, revision 2", "url": "https://example.org/lantern-desk/spring-report" }
+        ]
+      },
+      {
+        "from": "word",
+        "to": "volunteers",
+        "support": "not-assessed",
+        "mechanism": "Some people who hear about the desk come to help, not only to get help.",
+        "assumptions": ["Visitors have time to volunteer."]
+      },
+      {
+        "from": "volunteers",
+        "to": "repairs",
+        "support": "not-assessed",
+        "mechanism": "More volunteers means more items fixed at each drop-in."
+      },
+      { "from": "room", "to": "repairs", "support": "supported", "relation": "condition" }
+    ],
+    "uncertainty": "The loop hangs on visitors becoming volunteers. Nobody has counted how many do."
+  }
+}

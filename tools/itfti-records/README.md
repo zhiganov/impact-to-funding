@@ -132,6 +132,13 @@ shows a reconstructed theory of change with `project.unclaimed: true` and
 doesn't run the project. For a project the account runs, omit the flag or set it
 to `false`.
 
+The fictional [Lantern Repair Desk flywheel](examples/lantern-desk-flywheel-draft.json)
+sets `theoryOfChange.focus: "flywheel"`. A flywheel shows how a project keeps
+itself going. `focus` takes `impact` (the default when it's left out) or
+`flywheel`. The checker rejects a flywheel whose links don't loop back. It says
+whether the app will draw it as a circle (one simple loop) or as a general
+diagram.
+
 A page started from one offered to the account sets `project.movedFrom` to the
 offered record's `at://` URI, and can list that page's theory under
 `project.readings` as an exact version (URI and CID). Such a draft starts a new

@@ -61,6 +61,10 @@ needs no legal identity.
   save the list privately with the date in its name; write it only if they agree.
   If you find no suitable lead, say which sources you checked and when. That
   describes this search; it doesn't show that no suitable funder exists.
+- **How the work continues:** If a funder asks how the work will continue after
+  their support, a [flywheel](reconstruct-theory-of-change.md#draft-a-flywheel)
+  can answer it. Describe the loop as a plan. Name its weakest link and what the
+  grant would push. Don't claim the loop already turns unless the evidence shows it.
 - **Application rules:** Before drafting for a named funder, read its form and
   guidance for rules that shape the draft. These include the exact questions, word
   and format limits, required attachments, eligibility conditions, deadlines and

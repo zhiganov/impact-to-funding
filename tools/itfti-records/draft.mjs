@@ -111,6 +111,80 @@ function checkHandover(draft, errors) {
   }
 }
 
+// A theory says which question it answers (itfti-website#210): impact, the
+// default, or flywheel, how the project keeps itself going. The lexicon lists
+// these as known values, so the checker holds drafts to them.
+const FOCUS_VALUES = ['impact', 'flywheel'];
+
+// The steps of a flywheel: its nodes that aren't conditions.
+const isStep = (theory) => {
+  const kinds = new Map(theory.nodes.map(({ id, kind }) => [id, kind]));
+  return (id) => kinds.get(id) !== 'condition';
+};
+
+// A flywheel must loop: some step must lead, through causal links between
+// steps, back to itself.
+export function hasLoop(theory) {
+  const step = isStep(theory);
+  const next = new Map();
+  for (const { from, to, relation } of theory.links) {
+    if (relation === 'condition' || !step(from) || !step(to)) continue;
+    if (!next.has(from)) next.set(from, []);
+    next.get(from).push(to);
+  }
+  const state = new Map();
+  const visit = (id) => {
+    state.set(id, 'open');
+    for (const to of next.get(id) ?? []) {
+      if (state.get(to) === 'open') return true;
+      if (!state.has(to) && visit(to)) return true;
+    }
+    state.set(id, 'done');
+    return false;
+  };
+  return theory.nodes.some(({ id }) => step(id) && !state.has(id) && visit(id));
+}
+
+// The app draws a flywheel as a circle when it is one simple loop: at least
+// three steps, each with one causal link out to the next, the last back to the
+// first, and every condition pointing only at steps (itfti-website#211).
+// Anything else is drawn as the general diagram.
+export function isSimpleLoop(theory) {
+  const step = isStep(theory);
+  const steps = theory.nodes.filter(({ id }) => step(id)).map(({ id }) => id);
+  if (steps.length < 3) return false;
+  const next = new Map();
+  const into = new Set();
+  for (const { from, to, relation } of theory.links) {
+    if (!step(from)) {
+      if (!step(to)) return false;
+      continue;
+    }
+    if (!step(to) || relation === 'condition' || next.has(from) || into.has(to)) return false;
+    next.set(from, to);
+    into.add(to);
+  }
+  if (next.size !== steps.length) return false;
+  const seen = new Set();
+  let at = steps[0];
+  while (!seen.has(at)) {
+    seen.add(at);
+    at = next.get(at);
+  }
+  const conditions = theory.nodes.filter(({ id }) => !step(id)).map(({ id }) => id);
+  return at === steps[0] && seen.size === steps.length
+    && conditions.every((id) => theory.links.some(({ from }) => from === id));
+}
+
+function checkFocus(theory, errors) {
+  if (theory.focus === undefined) return;
+  if (!FOCUS_VALUES.includes(theory.focus)) {
+    errors.push(`theoryOfChange: focus must be "impact" or "flywheel". Leave it out for an impact theory.`);
+  } else if (theory.focus === 'flywheel' && !hasLoop(theory)) {
+    errors.push('theoryOfChange: a flywheel needs its links to loop back, so that the last step leads to an earlier one. This draft has no loop.');
+  }
+}
+
 export function checkDraft(draft) {
   const errors = [];
   if (!isObject(draft)) return { errors: ['The draft must be a JSON object.'], output: '' };
@@ -162,6 +236,7 @@ export function checkDraft(draft) {
   // A theory must fit its page: the project's own on a page the account runs,
   // a reconstruction on an unclaimed one. An edit that leaves the flag out
   // keeps the page's current value, which only the app or the MCP can check.
+  if (theory) checkFocus(theory, errors);
   if (theory) {
     const flag = isObject(draft.project) && Object.hasOwn(draft.project, 'unclaimed') ? draft.project.unclaimed === true
       : draft.projectUri ? undefined : false;
@@ -172,8 +247,11 @@ export function checkDraft(draft) {
     }
   }
   if (errors.length) return { errors, output: '' };
+  const flywheelNote = theory?.focus !== 'flywheel' ? ''
+    : isSimpleLoop(theory) ? 'Flywheel: one simple loop, so the app draws it as a circle.\n\n'
+      : 'Flywheel: not one simple loop, so the app draws it as a general diagram.\n\n';
   const output = theory
-    ? `\`\`\`mermaid\n${tocToMermaid(theory)}\`\`\`\n\n${tocToText(theory)}\n`
+    ? `${flywheelNote}\`\`\`mermaid\n${tocToMermaid(theory)}\`\`\`\n\n${tocToText(theory)}\n`
     : 'Project draft is valid. No theory of change was supplied.\n';
   const fundingOutput = funding.length
     ? `\nFunding, each published as its own record after the project:\n${funding.map(fundingLine).join('\n')}\n` : '';
