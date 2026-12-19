@@ -15,9 +15,10 @@ either. The plugin and `itf setup` do not register this hosted server.
 
 ## Status
 
-The server has 31 tools for profiles, projects, theories of change, funding,
+The server has 33 tools for profiles, projects, theories of change, funding,
 parts in projects and guilds (itfti-server#84 added the guild tools on 14
-December 2026). Each has a title and read-only and destructive hints. A public
+December 2026; `project_contributors` and `project_readings` followed for
+itfti-server#88). Each has a title and read-only and destructive hints. A public
 preflight on 3 December 2026
 verified HTTPS health, OAuth discovery, MCP initialization and tool discovery.
 It registered no client and made no account write.
@@ -185,6 +186,17 @@ No Claude Code connection was exercised for this verification record.
 Every tool needs sign-in. The profile tools are below; the project, theory,
 funding, contribution, guild and support tools are listed in the
 [itfti-server README](https://github.com/zhiganov/itfti-server#readme).
+
+Two project tools change one field of a page each, which a `project_publish`
+draft can't carry. `project_contributors` adds or removes the people a page
+names, by handle or DID, up to 50, and shows them by name and handle.
+`project_readings` chooses up to 10 reconstructions by other accounts to show
+under "Reconstructed by others", each at its current version. Both take the
+page's `key` and current `expectedCid` from `project_list`, never write, and
+return the account and exact preview. Show it, then wait: with an
+`approvalId`, get the person's explicit approval in chat before calling
+`project_confirm`; with a `confirmUrl`, they approve in their browser. Nobody
+is notified.
 
 | Tool | Sign-in | Effect |
 |---|---|---|

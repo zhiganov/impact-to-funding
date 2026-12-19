@@ -50,7 +50,7 @@ Text limits use UTF-8 bytes. Some also count graphemes, or characters as a reade
 | `reports` | Up to 10 report objects, as described below. |
 | `supportProfile` | Link to where the project says how people can support it: a page or an `itf-manifest.json` file. |
 | `movedFrom` | For a page started from one offered to this account: that page's `at://` URI. Leave out `projectUri`. Set `unclaimed` to `true` only if this account doesn't run the project either. |
-| `readings` | Up to 10 exact versions of theories of change other accounts reconstructed, to show on the page under "Reconstructed by others", each `{ "uri", "cid" }` for an `org.itfti.theoryOfChange` record. Mostly for a page started from an offered one. |
+| `readings` | Up to 10 exact versions of theories of change other accounts reconstructed, to show on the page under "Reconstructed by others", each `{ "uri", "cid" }` for an `org.itfti.theoryOfChange` record. Only for a page started from an offered one. To change a published page's, use `project_readings`. |
 
 Each report needs `id` (up to 128 bytes), `url` (a URI), `revision` (up to 64 bytes), `provenance` and `state`. All are strings. Use `self-report`, `ai-assisted`, `peer-review` or `independent-evaluation` for `provenance`. Use `current`, `corrected`, `out-of-date` or `withdrawn` for `state`. Both are limited to 32 bytes. Optional strings are `title` (up to 120 graphemes and 1,200 bytes), `period` (up to 64 bytes), `published` (a date and time with a time zone) and `statusUrl` (a URI).
 
@@ -214,6 +214,7 @@ Choose the first route that fits. The person approves every publish or removal, 
    - Call `project_publish_wait` with the `pendingId`. On `still_waiting`, call it again. On `changes_requested`, show their note, revise the draft, check it again and call `project_publish` again. On `approved`, give them the public link. On `partial`, read the outcome and use the offered theory-only retry. On `cancelled` or `expired`, stop and ask what they want.
    - To remove a project or one theory-of-change version, use `project_unpublish` or `theory_unpublish` the same way.
    - To hand a page to another account, use `project_offer` and `project_move` the same way. See [Hand a page over](#hand-a-page-over).
+   - To change the people a published page names, use `project_contributors` the same way, with the project's `key`, its current `expectedCid` and the handles to `add` or `remove`. To choose the reconstructions by others it shows, use `project_readings` with their `at://` addresses to `show` or `hide`. A draft can't change either.
    - A draft's `funding` entries are shown in the preview and written after the project. To add, edit or remove funding on a published project, use `funding_list`, `funding_publish` and `funding_unpublish` the same way. Each preview shows the entry as the project page will show it.
    - To publish the person's own part in someone else's project page, see [publish your part in a project](contributions.md#publish-your-part-in-a-project).
    - If the confirmation page asks them to sign in again, that is the one-time approval for project records, or for funding records the first time they publish funding.
