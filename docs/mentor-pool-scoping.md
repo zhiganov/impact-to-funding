@@ -73,7 +73,7 @@ A proposed maintainer is not an accepted commitment. Until someone has actually 
 
 ## Former grant assessors
 
-Added 2026-12-04. People who have assessed applications for a funder are worth recruiting first, if a pool is ever set up. Paid grant services sell access to them as their main draw, so offering it openly would close much of the gap between ItF and those services.
+Added 2026-12-04. People who have assessed applications for a funder are worth recruiting first, if a pool is ever set up. Paid grant services sell access to them as their main draw. Offering it openly would close much of the gap between ItF and those services.
 
 What they can offer:
 
@@ -82,28 +82,28 @@ What they can offer:
 
 Rules on top of the ones above:
 
-- **Current assessors usually have obligations to the funder,** such as confidentiality and conflict-of-interest rules. They must follow them. A current assessor should not advise on an application to a round they might assess, and should say who they assess for.
+- **Current assessors usually have obligations to the funder,** such as confidentiality and conflict-of-interest rules. They must follow them. A current assessor should say who they assess for. They shouldn't advise on an application to a round they might assess.
 - **Nothing confidential is shared.** No details of other people's applications, scores or panel discussions, even anonymised. Only what's already public, or general experience.
 - **Their view isn't the funder's view.** A former assessor's read of a draft is advice. It doesn't predict a score or an outcome, and ItF shouldn't present it as if it did.
-- **It isn't claim review.** As for any mentor, a read of a draft is at most partner review under the [expert review guide](expert-review.md), and only for the claims actually examined.
+- **It isn't claim review.** A read of a draft is at most partner review under the [expert review guide](expert-review.md), and only for the claims examined. The same holds for any mentor.
 - **Say how it's paid.** Some will help voluntarily, others will expect a fee. The mentor note's `basis` covers this.
 
-For now, under the refer-don't-match recommendation below, the skill can suggest a person look for someone who has assessed for their funder, and help them write a first message. It doesn't keep a list.
+For now, the refer-don't-match recommendation below applies. The skill can suggest looking for someone who has assessed for the person's funder, and help write a first message. It doesn't keep a list.
 
 ## Fictional examples
 
-- **A useful bounded request.** Priya maintains a small accessibility checker. She asks for one conversation about whether to hand it to an existing project. A mentor who has maintained similar tools accepts, and they talk once. Priya decides to propose a merge. The mentor's view is recorded as advice, not as a review of the tool's impact.
-- **No suitable mentor.** Tomás wants help with a food-sharing scheme. No available mentor covers that area. The agent says so plainly and helps him think of local food networks to approach himself. Nobody is invented to fill the gap.
-- **A declined request.** Amara asks a mentor for a three-month relationship. The mentor has no capacity and declines. Amara is told it was declined, with no reason, and the decline is never treated as feedback on her work.
-- **A conflict.** A mentor also sits on a small grant panel that Ben plans to apply to. The mentor discloses this. They agree the mentor will give general advice only and step back from that application.
-- **A former assessor.** Odile has assessed applications for a national innovation funder. She reads Kofi's draft and tells him his answer on risks is thin, and how assessors tend to read that question. She says she has stopped assessing for that funder, and that her view doesn't predict his score. Kofi rewrites the answer from his own evidence.
-- **An ending.** After two months, Lena and her mentor agree the relationship has done its job. Either could have ended it earlier. Any request record is removed after its stated retention period.
+- **A useful bounded request.** Priya maintains a small accessibility checker. Priya asks for one conversation about whether to hand it to an existing project. A mentor who has maintained similar tools accepts, and they talk once. Priya decides to propose a merge. The mentor's view is recorded as advice, not as a review of the tool's impact.
+- **No suitable mentor.** Tomás wants help with a food-sharing scheme. No available mentor covers that area. The agent says so and helps Tomás think of local food networks to approach directly. Nobody is invented to fill the gap.
+- **A declined request.** Amara asks a mentor for a three-month relationship. The mentor has no capacity and declines. Amara learns it was declined, with no reason given. The decline is never treated as feedback on Amara's work.
+- **A conflict.** A mentor also sits on a small grant panel that Joon plans to apply to. The mentor discloses this. They agree the mentor will give general advice only and step back from that application.
+- **A former assessor.** Odile has assessed applications for a national innovation funder. Odile reads Kofi's draft and says the answer on risks is thin, and how assessors tend to read that question. Odile has stopped assessing for that funder, and says the read doesn't predict Kofi's score. Kofi rewrites the answer from Kofi's own evidence.
+- **An ending.** After two months, Lena and the mentor agree the relationship has done its job. Either could have ended it earlier. Any request record is removed after its stated retention period.
 
 These examples are authored. They don't show that anyone would use or value a pool.
 
 ## Recommendation
 
-**Start with no pool: refer, don't match.** When someone wants a mentor, the skill helps them find people, communities and programmes to approach, including people they don't know yet, and helps them prepare a short first message in their own words. The person sends it. (Widened on 2026-11-22: the first version only covered people they already knew.) This needs no maintainer, records or recruitment.
+**Start with no pool: refer, don't match.** When someone wants a mentor, the skill helps them find people, communities and programmes to approach, including people they don't know yet. It helps them write a short first message in their own words. The person sends it. (Widened on 2026-11-22: the first version only covered people they already knew.) This needs no maintainer, records or recruitment.
 
 **Revisit a small manual pool** only when all of these hold:
 
@@ -130,7 +130,7 @@ What it would give a mentor:
 
 What to watch:
 
-- **It's public.** Ordinary ATProto records can be read by anyone, so the note holds only what's safe to publish: no email or phone, just a channel the mentor chooses to name. A private note would need Spaces, which is still alpha ([#10](https://github.com/zhiganov/impact-to-funding/issues/10)).
+- **It's public.** Anyone can read an ordinary ATProto record. So the note holds only what's safe to publish: no email or phone, just a channel the mentor chooses to name. A private note would need Spaces, which is still alpha ([#10](https://github.com/zhiganov/impact-to-funding/issues/10)).
 - **Someone must index notes** for people to find them, through a relay, a feed or an Atmospheric Group for mentors. That's the maintainer role above.
 - **Requests stay outside it,** in the channel the mentor names.
 - `arrangements` and `status` use open `knownValues`, so apps should treat unfamiliar values as "other".
