@@ -1,43 +1,50 @@
 # Optional claim-specific expert review
 
-**Status:** original manual guide with an [authored fictional walkthrough](../examples/expert-review.md).
-No reviewer, available pool, real review, live session, privacy configuration or
-reporting benefit has been validated. This is not certification, funding
-adjudication, an expert-matching service or a native Harmonica integration.
+This guide helps you get an expert's view on one specific claim, by hand. There
+is an [authored fictional walkthrough](../examples/expert-review.md).
 
-Use a review only when it could change a specific decision. A narrow claim,
-existing permitted evaluation or explicit uncertainty may be sufficient instead.
-Ordinary Markdown/document exchange remains valid; Harmonica is optional. No
-personal theory, account, Groups deployment, new schema or funding.json v1.1.0
-financial-field change is required by this manual route. A chosen host may have
-its own account, processing and cost requirements.
+**Status:** nothing here has been tested with a real reviewer or a live session.
+There is no pool of reviewers. The guide doesn't certify work, decide funding,
+match you with experts or integrate with Harmonica.
 
-Apply the [claim guidance](../references/claims.md), [privacy guidance](../PRIVACY.md)
-and [report](../assets/report.md). This guide applies the
-[scoped-review design baseline](https://github.com/zhiganov/impact-to-funding/issues/15#issuecomment-6655208883),
-not a competing review standard. That baseline's proposed app/group behaviours
-are not implemented by these documents.
+## When to use it
 
-## 1. Choose the route and question
+Ask for a review only when the answer could change a specific decision. Often
+something simpler is enough: narrow the claim, cite an evaluation that already
+exists, or say plainly what is uncertain.
 
-**Existing evaluation:** establish the actual source, original reviewer,
-date/version, reviewed subject and permitted reuse. Record what the evaluator
-examined separately from what you inspected. Attribute your reference/summary to
-you, not to the original reviewer. Missing claim/evidence versions, competence or
-independence stay unknown. Do not invent a request, acceptance, new participation
-or endorsement; a public link does not establish scope or unrestricted reuse.
+Plain Markdown documents work. Harmonica is optional. You don't need an account,
+a published theory or any new data format. A host you choose may have its own
+account, processing and cost terms.
 
-**New solicited review:** identify the exact claim/report and evidence versions,
-the decision, and competence needed. Technical inspection, domain knowledge and
-evaluation methods are different needs; one person need not cover everything.
-Seek a suitable person through a legitimate willing-recipient route, not someone
-likely to give a favourable verdict. A public profile does not establish
-willingness. No actual pool or available reviewer is assumed.
+Use it with the [claim guidance](../references/claims.md), the
+[privacy guidance](../PRIVACY.md) and the [report template](../assets/report.md).
+It applies the
+[scoped-review design baseline](https://github.com/zhiganov/impact-to-funding/issues/15#issuecomment-6655208883).
+The app and group features that baseline proposes aren't built.
 
-## 2. Draft a request; do not send the private packet by default
+## 1. Choose the route and the question
 
-Keep this in the requester's private workspace until actual outreach is authorised.
-Only an authorised requester can propose the scope; only the reviewer accepts.
+There are two routes.
+
+**Cite an existing evaluation.** Find the source, the original reviewer, the date
+or version, what they reviewed and how the review may be reused. Record what they
+examined separately from what you checked yourself. Your summary is yours, so
+attribute it to you. If the versions, the reviewer's competence or their
+independence aren't known, mark them unknown. A public link tells you where the
+review is. It doesn't tell you its scope or that you may reuse it freely.
+
+**Ask for a new review.** Name the exact claim or report version, the evidence
+versions, the decision it informs and the competence it needs. Technical
+inspection, domain knowledge and evaluation methods are different skills, and one
+person needn't cover all of them. Look for someone through a route where they
+have agreed to be asked. Choose for competence, not for a likely favourable
+verdict. A public profile doesn't mean someone is willing to review.
+
+## 2. Draft the request privately
+
+Keep the draft in your own workspace until outreach is authorised. Only an
+authorised requester proposes the scope, and only the reviewer accepts it.
 
 ```text
 Decision and bounded review question:
@@ -49,29 +56,30 @@ Minimal evidence packet and custodian; proposed recipient and service/provider:
 Acceptance, declared interests and actual evidence permissions: not yet established
 ```
 
-An initial invitation, if separately authorised, contains only a safe description
-of the task, effort and proposed arrangements needed to decide whether to accept.
-Do not leak restricted claims, accounts, affiliations or links in a notification.
-Do not assume a review is free or available, harvest contacts, repeatedly invite,
-silently substitute another reviewer or transfer evidence to a new recipient.
+**The first invitation** says only enough for someone to decide whether to accept:
+the task, the effort and the proposed terms. Leave out restricted claims,
+accounts, affiliations and links. Assume a review costs something until someone
+says otherwise. Invite each person once. Don't collect contacts, swap in another
+reviewer quietly or pass evidence to a new person.
 
-Before access, record relevant authorship/coauthorship (including shared work on
-other projects), team/close ties, who selects/funds the reviewer and any
-outcome-contingent payment. A mentor can offer useful **partner review** or
-recuse; assigning an independent role does not establish independence. A
-declaration of “none” or no detected tie is not a sufficient independence basis.
-Use the [canonical independence rule](../references/claims.md#separate-claim-type-support-and-review-provenance).
+**Before the reviewer sees any evidence,** record their ties to the work: shared
+authorship (including on other projects), team or close ties, who chose or pays
+them, and any payment that depends on the outcome. A mentor can give a
+**partner review** or step aside. Calling a role independent doesn't make it so,
+and "no ties declared" isn't enough to show independence. Follow the
+[independence rule](../references/claims.md#separate-claim-type-support-and-review-provenance).
 
-The actual custodian must authorise the exact material, recipient, purpose,
-audience, service/model processing and finite retention/use arrangements before
-transfer. Earlier agreement to a beneficiary conversation does not cover expert
-access or another provider. Offer a minimal permitted derivative, narrower
-scope or no access; do not grant project-wide access for one review. Keep real
-packets outside this repository. Do not demand sensitive detail to fill a gap.
+**Get the custodian's permission for the transfer.** The person who holds the
+evidence must approve the exact material, the recipient, the purpose, the
+audience, any service or model that processes it, and how long it is kept.
+Agreement to an earlier conversation doesn't cover an expert or a new provider.
+Send the smallest packet that answers the question: a summary, a narrower scope
+or nothing. Never give project-wide access for one review. Keep real packets out
+of this repository, and don't press for sensitive details to fill a gap.
 
-## 3. Examine the packet without manufacturing a finding
+## 3. Run the review
 
-Adapt this private session brief only after actual acceptance and permissions:
+Once the reviewer has accepted and permissions are in place, adapt this brief:
 
 ```text
 Examine [exact claim/report version] against [exact permitted evidence versions]
@@ -90,22 +98,20 @@ them, including its reasoning, limits, date, versions and permitted uses.
 An unadopted draft, closed session or silence is not a submitted review.
 ```
 
-For optional Harmonica facilitation, use a standalone manual session rather than
-automatic chains. Apply the [documented setup checks and limits](beneficiary-accounts.md#if-using-harmonica):
-inspect actual host/editor/result access, host/project inheritance, attached
-sources, participant links and retrieval/tools. Host-only results, cross-pollination
-off and widgets off are proposed choices, not reviewer-only access, anonymity or
-confidentiality. Do not seed an initial independent assessment with other
-reviewers' verdicts or project conclusions by default. Inspect the generated
-guide and summary instructions; prompts do not enforce permissions or adoption.
-If the agreed boundary cannot be established, use an appropriate document route
-or do not transfer. No template availability, CLI parity, live privacy settings
-or runtime behaviour was tested here. No chain/notification/credit use is needed
-to prepare these documents.
+**If you use Harmonica,** run one standalone session by hand, without chains.
+Follow the [setup checks](beneficiary-accounts.md#if-using-harmonica): check who
+can see host, editor and results views, what the session inherits from its
+project, its attached sources, its participant links and its tools. Host-only
+results with cross-pollination and widgets off are sensible settings. They don't
+make a session private or anonymous. Don't seed it with other reviewers' verdicts
+or the project's conclusions. Read the generated guide and summary instructions,
+since prompts don't enforce permissions. If you can't confirm the agreed access,
+use documents instead or don't send the evidence. None of these settings were
+tested live.
 
-## 4. Record the exact finding and separate statuses
+## 4. Record the finding
 
-Use the existing claim/report record, not a badge or new attestation schema:
+Use the existing claim or report record. Don't create a badge.
 
 ```text
 Route: solicited review | existing evaluation reference
@@ -121,52 +127,53 @@ Permitted uses/audiences and correction/challenge route:
 Review status / evidence-use limits / later claim-support reassessment:
 ```
 
-For an existing evaluation, preserve its original authorship; your separately
-attributed reference does not imply new adoption. Do not require public identity
-disclosure or reproduce restricted reviewer/source details. An expert does not
-authenticate every account, eliminate selection bias or make a sample representative.
-Affected people's accounts retain their meaning and use limits; expert judgement
-does not replace their voices.
+For an existing evaluation, keep its original authorship. Citing it doesn't mean
+the reviewer has adopted anything new. Reviewers needn't be named publicly, and
+restricted details stay out of the record.
 
-Use the baseline's explicit labels as dated Markdown notes, not claims of
-software enforcement:
+An expert's view has limits. It doesn't verify every account, remove selection
+bias or make a sample representative. Affected people's own accounts keep their
+meaning, and an expert's judgement doesn't speak for them.
 
-- **Request:** Drafted -> Sent only on authorised outreach -> Accepted by the
-  reviewer, or Declined / Expired; requester withdrawal is separate. Decline or
-  expiry is private, creates no attestation/adverse inference and is not approval.
-- **Review:** In progress is not completed. Submitted requires actual authorship
-  or exact adoption and the accepted scope/interests for the solicited route.
-  Existing evaluation referenced is its own route, not a retrospective request.
-- **Version/currentness:** Prior-version, Evidence changed and Corrected retain
-  the precise target. R2's finding never becomes a review of R3 automatically.
-- **Review withdrawn** concerns the reviewer's own statement. **Evidence
-  use/access changed** concerns the custodian's authority and affected uses.
-  Neither event by itself proves a claim false; reassess remaining permitted
-  support separately. “Not assessed: evidence unavailable” is not a negative
-  outcome. A packet may be insufficient for stronger wording without establishing
-  that the claimed outcome did not occur.
+**Statuses** are dated notes in Markdown. No software enforces them.
 
-## 5. Correct or challenge safely; curate any public use separately
+- **Request:** Drafted, then Sent (only once outreach is authorised), then
+  Accepted, Declined or Expired. The requester can also withdraw. A decline or
+  expiry stays private and implies nothing about the work.
+- **Review:** In progress, then Submitted. Submitted means the reviewer wrote or
+  adopted the exact text, within the accepted scope and with interests recorded.
+  "Existing evaluation referenced" is its own route.
+- **Versions:** Prior version, Evidence changed and Corrected all keep the exact
+  target. A finding about version 2 never carries over to version 3 on its own.
+- **Withdrawal:** "Review withdrawn" is the reviewer taking back their statement.
+  "Evidence use changed" is the custodian changing permissions. Neither shows the
+  claim is false. Reassess what support remains. "Not assessed: evidence
+  unavailable" is a gap. Evidence too thin for stronger wording doesn't show the
+  outcome didn't happen.
 
-The reviewer corrects or withdraws their own finding; a report author cannot
-rewrite it into endorsement. For evidence-use changes, stop affected uses while
-checking the actual basis, then qualify/omit dependent claims as needed. Keep
-only authorised history and correct controlled derivatives where permitted;
-do not promise recall of conversations, provider logs or exports.
+## 5. Corrections, challenges and public use
 
-A challenge needs a safe route and an exact target/kind/remedy. Keep the challenge
-and protected identity in a separate private note limited to the authorised
-handler, not the review packet or shared index. A non-conflicted handler other
-than the original reviewer may coordinate a bounded response under the baseline;
-none is appointed here. If no
-safe route/handler exists or agreed effort is exhausted, leave it unresolved.
-Only safe permitted views show “challenged, unresolved”; qualify/omit dependent
-public claims without publishing allegations or exposing the raiser, even by
-revealing the challenge's existence. Silence or elapsed time settles nothing.
-Do not invent an appeals service or automatic further review.
+**Corrections:** only the reviewer corrects or withdraws their finding. A report
+author can't rewrite it into an endorsement. If evidence permissions change, stop
+the affected uses while you check, then qualify or drop the claims that depend on
+them. Correct the copies you control. You can't recall conversations, provider
+logs or exports, so don't promise to.
 
-Public quotation, fundraising and publication need separate review of exact
-text, destination, permissions and material qualifications. A session export is
-not a cleared public report. This guide authorises no contact, evidence transfer,
-real review, funding decision or resource creation; mentorship/matching and
-longitudinal project orchestration remain separate scopes.
+**Challenges** need a safe route and a precise target, kind and remedy. Keep the
+challenge, and who raised it, in a separate private note for the person handling
+it. A handler with no conflict, other than the original reviewer, may coordinate
+a response. None is appointed here. If there is no safe route, or the agreed
+effort runs out, leave the challenge unresolved. Show "challenged, unresolved"
+only where it is safe, and qualify or drop the public claims that depend on it
+without publishing the allegation or exposing who raised it. Time passing settles
+nothing.
+
+**Public use:** quoting a review, using it in fundraising or publishing it each
+need their own check of the exact text, destination, permissions and
+qualifications. A session export isn't a cleared public report.
+
+## Limits
+
+This guide authorises no contact, evidence transfer, real review, funding
+decision or resource creation. Mentoring, expert matching and tracking a project
+over time are separate scopes.
