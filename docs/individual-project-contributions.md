@@ -1,200 +1,198 @@
 # Individual theories, shared projects and contribution portfolios
 
-**Date: 2026-11-05. Status: agreed conceptual direction with core manual-use instructions implemented in source.**
-The [contribution reference](../references/contributions.md) is the operational
-guidance for the skill; this document preserves the design rationale and scope.
-The implementation is instructions, templates and synthetic examples, not a
-tracking application, published schema, adopted pilot mission or authority to
-publish, provision accounts, monitor activity or move money. Native activation,
-model adherence and real-world usefulness are not established by these changes.
+**Date:** 2026-11-05. **Status:** agreed direction. The core instructions for
+using it by hand are in the skill.
+
+This document records why the design looks the way it does and what it covers.
+The [contribution reference](../references/contributions.md) holds the
+instructions the skill follows.
+
+What exists is instructions, templates and fictional examples. There is no
+tracking app or published schema. Nothing here publishes records, creates
+accounts, monitors activity or moves money. Whether hosts load the guidance, and
+whether models follow it well, hasn't been tested.
 
 ## Decision
 
-Treat individual and project theories of change as **separate but connected**.
-Connect them through specific contributions, not a compulsory ownership hierarchy.
-A project may appear within someone's personal portfolio without becoming
-subordinate to their purpose or belonging to them.
+A person's theory of change and a project's theory of change are **separate but
+connected**. Specific contributions connect them. Neither owns the other: a
+project can appear in someone's portfolio without serving their purpose or
+belonging to them.
 
 | Concept | Question it answers | Boundary |
 |---|---|---|
-| Individual theory of change | What changes do I want to contribute to, and why are these uses of my capabilities worthwhile? | May contain several pathways and uncertainty; no compulsory unified life mission. |
-| Project theory of change | What change are we collectively trying to produce, through what mechanisms and assumptions? | Has its own subject, scope and responsibility; not the sum of members' personal ambitions. |
-| Contribution | What does this person actually do or propose to do, and how might that support a specific project pathway? | A role, membership or intention does not establish delivery, causality or exclusive credit. |
-| Personal portfolio view | How do my contributions fit together, compete for capacity or change my direction? | A view over related work, not another mandatory theory document or a sum of impact scores. |
+| Individual theory of change | What changes do I want to contribute to, and why is this a good use of my skills? | It can hold several pathways and some uncertainty. It needn't be one life mission. |
+| Project theory of change | What change are we trying to make together, and how? | It has its own subject, scope and responsibility. It isn't the sum of members' ambitions. |
+| Contribution | What does this person do, or propose to do, and how might it support a project pathway? | A role or intention doesn't show delivery, causation or sole credit. |
+| Personal portfolio view | How do my contributions fit together, compete for my time or change my direction? | A view over related work. It isn't another required document or a total of impact scores. |
 
-One person can contribute to many projects; one project can have many contributors.
-A project can support several personal goals, and several projects can support
-one personal pathway. Project-to-project dependencies can be described where useful
-without forcing every relationship into a tree.
+One person can contribute to many projects, and one project can have many
+contributors. A project can serve several personal goals, and several projects
+can serve one. Projects can depend on each other too. None of this has to form a
+tree.
 
 ## Alignment without forced agreement
 
-An individual theory explains why participation makes sense for that person. A
-project theory explains the shared purpose and change pathway. Contributors can
-have different motivations while agreeing to a bounded project contribution.
-They do not need identical personal missions or written personal theories to join.
-Sharing a private personal theory is not a condition of participation.
+A personal theory explains why taking part makes sense for that person. A project
+theory explains the shared purpose and how the change is meant to happen. People
+can join for different reasons and still agree on a bounded contribution. Nobody
+needs a written personal theory to join, and nobody has to share a private one.
 
-The relationship is reciprocal: project experience may challenge an individual's
-direction, and contributors may propose changes to the project theory. Neither
-change implies the other people agreed. Preserve authorship, objections and the
-actual authority to approve a shared version; an AI cannot supply collective consent.
+It works both ways. Project experience may change someone's direction, and a
+contributor may propose changes to the project theory. Neither change means the
+others agreed. Keep track of who wrote what, who objected and who can approve a
+shared version. An AI can't supply a group's consent.
 
-Projects remain independent initiatives, including when used as private pilots
-for this skill. Their mission, funding and delivery decisions are not automatic
-prerequisites for developing the reusable product.
+Projects stay independent, including those used as private pilots for this skill.
+Building the reusable product doesn't wait on their mission, funding or delivery
+decisions.
 
-## Five projects do not require five personal theories
+## Five projects don't need five personal theories
 
-Use one personal theory, or several personal pathways where that is more honest,
-with links to the relevant contributions. Maintain each project's shared theory
-once at its own source rather than copying it into every personal assessment.
-Different projects may reinforce each other, overlap, compete for time or explore
-a direction that does not yet fit. Make those tensions visible rather than invent
-a coherent story or prescribe a moral ranking.
+Use one personal theory, or several personal pathways if that is more honest, and
+link it to the relevant contributions. Keep each project's theory in one place, at
+its own source, and link to it. Projects may reinforce each other, overlap,
+compete for time or explore a direction that doesn't fit yet. Show those tensions
+as they are. Don't invent a tidy story or rank the projects morally.
 
-A contribution link needs only the information useful for the current decision:
+A contribution link needs only what the current decision needs. Any of these can
+help:
 
-- Person/chosen identity and project reference; the relevant theory version or
-  pathway when available. An unavailable theory stays unavailable, not invented.
-- Actual or proposed role, scope and period; distinguish intentions from work done.
-- Why this contribution fits, explores or challenges the personal direction,
-  if the person chooses to explain it.
-- Expected mechanism, dependencies and the person's limited responsibility.
-- Capacity/effort where known and decision-relevant; unknown allocations stay unknown.
-- Evidence and claim references, other contributors, uncertainty and learning.
-- Disclosure limits and a review point when useful; no invented schedule or consent.
+- The person (in whatever identity they choose) and the project. The relevant
+  theory version or pathway, if there is one. If it isn't available, say so.
+- The role, scope and period, saying which is planned and which is done.
+- Why the contribution fits, explores or challenges the person's direction, if
+  they want to explain.
+- How it is expected to help, what it depends on, and what the person is and
+  isn't responsible for.
+- Time or effort, where known and relevant. Unknown amounts stay unknown.
+- Evidence, claims, other contributors, uncertainty and lessons.
+- What may be shared, and when to look again. Don't invent a schedule or consent.
 
-These are optional narrative prompts, not required database fields or a demand
-for seven separate records. A short Markdown section can be sufficient.
+These are optional prompts, not required fields. A short Markdown section can be
+enough.
 
 ## Separate records, connected views
 
-- The project view explains shared intentions, progress, evidence and contributions.
-- The personal view explains the person's direction and actual contributions
-  across the selected projects.
-- A contribution can reference shared evidence without inheriting the project's
-  outcome claims, causal credit, reviews or funding authority.
-- Use stable local references and explicit versions when linking claims, reports
-  and actual reviews. A changed theory can prompt reassessment of alignment;
-  it does not rewrite earlier intentions or automatically revalidate old findings.
-- If a referenced project theory or evidence is restricted or unavailable, show
-  the limit within the permitted audience. Do not fetch it, reveal its private
-  locator or infer its contents merely to complete the portfolio.
-- Public derivatives require their own content/audience approval. Linking private
-  projects can itself disclose sensitive associations; do not merge identities
-  or publish portfolio membership automatically.
+- The project view shows shared intentions, progress, evidence and contributions.
+- The personal view shows the person's direction and their contributions across
+  the projects they choose.
+- A contribution can point to shared evidence. It doesn't inherit the project's
+  outcome claims, credit, reviews or authority over funding.
+- Link claims, reports and reviews by stable reference and exact version. A
+  changed theory can prompt a fresh look at fit. It doesn't rewrite earlier
+  intentions or re-confirm old findings.
+- If a project's theory or evidence is restricted or unavailable, show that gap to
+  the people allowed to see it. Don't fetch it, reveal where it lives or guess its
+  contents to complete the portfolio.
+- Anything made public needs its own approval of content and audience. Listing
+  private projects together can reveal sensitive connections, so don't merge
+  identities or publish portfolio membership automatically.
 
-Shared outcomes may appear with attribution in both views, but must not be added
-as independent outcomes. Do not invent percentage shares of causal credit or
-convert time allocation into impact allocation. Do not double-count the same
-work or cost across contributions, personal asks and project asks. Distinct costs
-can be funded separately when their actual scope and existing support are clear.
+A shared outcome can appear in both views with attribution. Count it once, not as
+two outcomes. Don't invent percentage shares of credit, and don't turn time spent
+into a share of impact. Count each piece of work and each cost once across
+contributions, personal asks and project asks. Separate costs can be funded
+separately when their scope and existing support are clear.
 
-## Entirely fictional illustration
+## Fictional illustration
 
-Person A wants to strengthen practical cooperation. Their portfolio links to
-five invented projects: Lantern (repair sessions), Bridge (accessible meeting
+Person A wants to strengthen practical cooperation. Their portfolio links to five
+invented projects: Lantern (repair sessions), Bridge (accessible meeting
 materials), Seed (a garden-tool library), Compass (volunteer orientation) and
-Harbour (a community noticeboard). Each has its own shared change pathway.
+Harbour (a community noticeboard). Each has its own pathway.
 
-A's Lantern contribution is arranging a venue, not personally delivering every
-repair or causing every participant benefit. A's Bridge contribution is drafting
-materials with another author; the same drafting work is referenced, not counted
-again, if Compass reuses it. Harbour is an exploratory contribution whose fit is
-uncertain. These are legitimate differences within one portfolio, not reasons
-to invent five personal missions or a combined impact score.
+For Lantern, A arranges the venue. A doesn't do every repair or cause every
+benefit to participants. For Bridge, A drafts materials with another author. If
+Compass reuses those materials, the drafting is referenced there, not counted
+again. Harbour is exploratory, and its fit is uncertain. One portfolio can hold
+all these differences without five personal missions or a combined impact score.
 
-This authored illustration is not a disguised pilot, model response, observed
-result, evidence of usefulness or a mandatory project taxonomy.
+This example is invented. It isn't based on a pilot, a model's output or an
+observed result.
 
-## Implementation handoff
+## Implementation
 
 Existing coverage was checked on 2026-11-05:
 
 - [#11 identity and membership](https://github.com/zhiganov/impact-to-funding/issues/11)
-  already separates people, projects, groups and contributions, including
-  many-to-many relationships. Its completed design need not be reopened.
+  already separates people, projects, groups and contributions, with
+  many-to-many links. Its design is complete.
 - [#14 portable records](https://github.com/zhiganov/impact-to-funding/issues/14)
-  already supports protocol-neutral content, roles, versions and shared credit.
-  This clarification is not evidence that its proposed transport is implemented.
+  already covers protocol-neutral content, roles, versions and shared credit.
+  Its proposed transport isn't built.
 - [#16 collaborative theories and reports](https://github.com/zhiganov/impact-to-funding/issues/16)
-  covered shared authorship, dissent and cross-project contributions at the initial
-  check. Its requirements now explicitly include the personal/project theory
-  relationship and portfolio views, as described below.
+  covers shared authorship, dissent and cross-project contributions. Its
+  requirements now include the personal and project theory link and portfolio
+  views.
 
-The selected implementation is a **manual-use skill improvement**, not a new
-hosted application. It adds the contribution reference, skill routing, optional
-assessment/report sections, usage guidance and a fictional five-project input
-with a separately authored assessment. The existing package checks include the
-new distributed files and their fictional/example labels. These are source and
-package checks, not a fresh behavioural trial. Runtime and protocol integration
-remain separate scopes.
+The chosen approach improves the skill for use by hand. It isn't a hosted app. It
+adds the contribution reference, routing in the skill, optional sections in the
+assessment and report, usage guidance, and a fictional five-project input with a
+separately written assessment. The package checks cover the new files and their
+fictional labels. They check the source, not how a model behaves.
 
-### Core-skill implementation — issue #22
+### Core skill: issue #22
 
 [Implement individual/project contribution portfolios in the core skill](https://github.com/zhiganov/impact-to-funding/issues/22)
-was filed and read back on 2026-11-05. The implementation scope is:
+was filed on 2026-11-05.
 
-**Outcome:** help someone connect their own direction to one or several shared
-projects without duplicating theories, claiming all shared impact or requiring
-an account, group, database or application.
+**Outcome:** help someone connect their direction to one or more shared projects
+without copying theories, claiming all the shared impact, or needing an account,
+group, database or app.
 
-**Scope and acceptance — core manual-use source implementation:**
+**Acceptance (all done in the source):**
 
-- [x] Use this design as the conceptual contract; update SKILL.md and the smallest
-  relevant reference/template sections to distinguish personal theory, project
-  theory and contribution. Keep one canonical explanation rather than repeating it.
-- [x] Support a project-only assessment without requiring contributors' personal
-  theories, and a personal portfolio without forcing one unified mission.
-- [x] Provide optional contribution/portfolio output that preserves role, period,
-  alignment, capacity limits, dependencies, evidence and uncertainty, with unknown
-  or restricted project material handled honestly.
-- [x] Add an entirely fictional five-project example, including shared work,
-  conflicting capacity or uncertain fit, and no whole-project credit inheritance.
-- [x] Preserve version-scoped reviews, privacy of personal motivations and project
-  associations, shared outcomes and duplicate-cost safeguards in reports/asks.
-- [x] Review the changed content and run the existing package/text checks. Keep
-  authored expectations distinct from behavioural evidence.
+- [x] Use this design as the reference. Update SKILL.md and the smallest relevant
+  reference and template sections to tell apart personal theory, project theory
+  and contribution. Explain it once.
+- [x] Support a project assessment without contributors' personal theories, and a
+  personal portfolio without one unified mission.
+- [x] Offer optional contribution and portfolio output that keeps role, period,
+  fit, capacity limits, dependencies, evidence and uncertainty, and handles
+  unknown or restricted project material honestly.
+- [x] Add a fictional five-project example with shared work, competing demands on
+  time or uncertain fit, and no inherited credit for a whole project.
+- [x] Keep reviews tied to versions, keep personal motives and project links
+  private, and keep the safeguards on shared outcomes and duplicate costs in
+  reports and asks.
+- [x] Review the changes and run the package and text checks. Keep written
+  expectations apart from evidence of behaviour.
 
-The four package checks pass, including local links, text integrity and the new
-example inventory/labels. A separate read-only AI content review found no material
-issues in the guidance, templates and input/answer consistency. That review is not
-an independent impact evaluation or a fresh-context behavioural trial. These
-source-level acceptance marks do not assert remote delivery, native activation
-or successful model behaviour. The experimental v0.1.0 release remains unchanged.
+All four package checks pass, including local links, text integrity and the
+example labels. A separate AI read-through found no material issues. That
+read-through wasn't an impact evaluation or a test of model behaviour. The
+experimental v0.1.0 release is unchanged.
 
-Coordinate with #16 for collaborative workflows and #14 for any future
-structured representation. Groups runtime readiness is not a dependency for this
-Markdown/manual-use functionality.
+Work with #16 on collaborative workflows and #14 on any future structured format.
+This Markdown guidance doesn't depend on Groups.
 
-### Collaborative workflow extension — issue #16
+### Collaborative workflows: issue #16
 
 The [collaborative-workflow design](https://github.com/zhiganov/impact-to-funding/issues/16)
-includes:
+extends the shared journey. It shows how a personal theory, written
+independently, connects through a bounded contribution to a project theory the
+group has approved. It includes several contributors with different motives, one
+person working across five projects, private or unavailable personal theories,
+changed project versions, dissent, and past contributions from people who have
+left.
 
-Extend the collaborative journey to show how an independently authored personal
-theory connects through a bounded contribution to an explicitly approved shared
-project theory. Include several contributors with different motivations, one
-person working across five projects, unavailable/private personal theories,
-changed project versions, dissent and historical contributions after departure.
+To be accepted, it must show project and personal reports pointing to the same
+shared work. The reports must count each outcome once, keep reviews with their
+versions and let people keep their personal purpose private. It builds on #11 and #14
+rather than reopening them or adding a required graph service. Live Groups
+integration is separate work.
 
-Acceptance should demonstrate project and personal report views referencing the
-same underlying shared work without duplicating outcomes, silently transferring
-reviews or requiring personal-purpose disclosure. Carry forward #11/#14 rather
-than reopening completed design or introducing a mandatory new graph service.
-The protocol-neutral core-skill issue covers manual-use implementation; #16 covers
-the collaborative workflow design. Live Groups integration is separate work.
+The source instructions, the collaborative design and runtime integration are
+separate pieces of work. None of this provides hosting or Groups integration, and
+it contains no private pilot details. The
+[installation record](checks/installation-check-2026-11-04.md) covers host checks
+separately.
 
-Source instructions, collaborative design and runtime integration are distinct
-deliverables. These changes do not provide hosting or Groups integration, and
-contain no private pilot facts. The [installation record](checks/installation-check-2026-11-04.md)
-documents native host checks separately from this source-level design.
+## Basis
 
-## Basis and limits
-
-This is ItF's original product design, consistent with the existing
-[skill](../SKILL.md), [claim guidance](../references/claims.md) and
-[historical scope](design-scope-2026-11-04.md). It is not attributed to the School
-for Moral Ambition or Rutger Bregman as an official method or endorsement.
-No private pilot evidence or new external methodological research was used.
+This is ItF's own design, consistent with the [skill](../SKILL.md), the
+[claim guidance](../references/claims.md) and the
+[historical scope](design-scope-2026-11-04.md). It isn't an official method of,
+or endorsed by, the School for Moral Ambition or Rutger Bregman. No private pilot
+evidence or new outside research was used.
