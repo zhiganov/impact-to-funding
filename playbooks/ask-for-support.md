@@ -15,6 +15,12 @@ needs no legal identity.
 
 ## Shape the request
 
+- **Problem, people and reach:** Say what specific problem the work addresses, who
+  it's for, and how it will reach them. Use what the person can point to: who uses
+  it now, who has asked for it, or who would need to adopt it. If any of the three
+  is unknown, say so. Don't fill it in. Funders report that requests often leave
+  these vague. If the path from the work to a change isn't written down, the
+  [reconstruction playbook](reconstruct-theory-of-change.md) can help.
 - **Purpose and costs:** Describe the work, the person's actual or proposed role,
   and what additional support would enable. Explain the rationale in ordinary
   language if useful. Give known amounts, currency, period and cost basis; otherwise
