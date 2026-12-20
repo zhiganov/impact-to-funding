@@ -35,6 +35,14 @@ This applies to the skill, the docs and issues. Accuracy still matters: keep eve
 - Show the draft to the owner before editing the issue.
 - After editing, compare the new text with the old and confirm only the approved changes were made.
 
+## Working with the owner
+
+- **Ask only about words people see.** New wording that users will read needs the owner's approval before it's built. Put the exact proposed words in the question. Text only an AI assistant reads (tool descriptions, agent-facing errors) doesn't need approval: decide it yourself.
+- **Check before proposing.** Read the real case or do quick research first, then offer options. Don't offer guesses.
+- **Test a design against real data,** not only made-up examples. A fixture that is tidier than the real thing hides problems.
+- **Read the diff of anything a helper agent built** before opening its pull request. Its report and passing tests aren't a review.
+- **Say what wasn't tested live.** If a change couldn't be checked against production, say so in the pull request.
+
 ## Maintainer skills
 
 - When preparing a release, follow `maintainers/release-notes.md`. It's for maintainers only. It isn't named `SKILL.md`, because agents such as OpenCode load every `SKILL.md` inside an installed package.
