@@ -122,7 +122,7 @@ authorise outreach, publication, fundraising or assigning roles.
 
 These are ordinary linked reference files, not a database, crawler, live search
 service, available reviewer pool or automated recommendation system. The
-[core skill](../../SKILL.md#use-reference-knowledge-selectively) conditionally routes
+[core skill](../../SKILL.md#choose-only-the-resources-needed) conditionally routes
 to this index and relevant notes when examples or patterns help. This is ordinary
 host file-reading, not a new retrieval service or a change to the systems/complexity
 method. The person does not need to open Markdown source files or complete the
