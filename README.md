@@ -16,9 +16,9 @@ Start with your situation. You don't need a theory of change, a project, evidenc
 
 ItF is open source. It's for developers, maintainers and independent builders who already use AI agents. Community organisers, small teams and facilitators may find it useful too.
 
-**Experimental, latest release v0.9.0:** ItF offers conversation, optional templates, reference material and optional local tools. It doesn't find collaborators, provide funding or certify impact. We haven't yet tested how useful it is to people or whether it helps them raise money.
+**Experimental, latest release v0.10.0:** ItF offers conversation, optional templates, reference material and optional local tools. It doesn't find collaborators, provide funding or certify impact. We haven't yet tested how useful it is to people or whether it helps them raise money.
 
-**What's new:** [v0.9.0 release notes](docs/releases/v0.9.0.md).
+**What's new in v0.10.0:** publish your part in a project, hand a project page to another account, and read clearer theory-of-change diagrams. See the [release notes](docs/releases/v0.10.0.md).
 
 [Get started](#install-and-use) · [Choose a task](#four-ways-to-start) ·
 [See an example](#outputs-and-examples) · [What's available](#what-is-available) ·
@@ -41,18 +41,18 @@ To publish your impact profile or project pages from Claude Code, also install t
 **Codex, OpenCode and other agents:** from your project, run
 
 ```sh
-npx skills add zhiganov/impact-to-funding#v0.9.0
+npx skills add zhiganov/impact-to-funding#v0.10.0
 ```
 
 It asks which agents to install for. Without Node.js, clone the release into your agent's skill folder instead, for example for Codex:
 
 ```sh
-git clone --depth 1 --branch v0.9.0 https://github.com/zhiganov/impact-to-funding .agents/skills/impact-to-funding
+git clone --depth 1 --branch v0.10.0 https://github.com/zhiganov/impact-to-funding .agents/skills/impact-to-funding
 ```
 
 For OpenCode use `.opencode/skills/impact-to-funding`. Then type `$impact-to-funding` in Codex or `@impact-to-funding` in OpenCode.
 
-**What's been checked:** v0.8.0 installed fresh as the Claude Code plugin with its library server connected. Codex 0.174.0 and OpenCode 1.19.6 discovered the same release. No model ran in those checks ([record](docs/checks/install-commands-v0.8.0-2026-12-04.md)). v0.9.0 hasn't been install-checked yet; see its [notes](docs/releases/v0.9.0.md#evidence-and-limits).
+**What's been checked:** v0.8.0 installed fresh as the Claude Code plugin with its library server connected. Codex 0.174.0 and OpenCode 1.19.6 discovered the same release. No model ran in those checks ([record](docs/checks/install-commands-v0.8.0-2026-12-04.md)). v0.10.0 hasn't had a full install check yet; see its [notes](docs/releases/v0.10.0.md#evidence-and-limits).
 
 The [installation guide](docs/install.md) covers installing an exact checked commit, personal installs, updates, removal and troubleshooting. Conversation needs no signup or plugin. Your agent's model costs and privacy terms still apply.
 
@@ -138,9 +138,9 @@ This table describes the current source. Older installed versions may not have e
 
 ItF is meant for working with others, not only alone. Belonging, mutual help and shared learning matter in their own right, not only as steps towards funding.
 
-- **Profiles (live):** publish an impact profile at [app.itfti.org](https://app.itfti.org). It's stored in your own ATProto account. Real-account publishing, editing, unpublishing and republishing are verified ([itfti-website#22](https://github.com/zhiganov/itfti-website/issues/22)). See [profile access and demand](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/strategy/2026-11-26-profile-access-and-demand.md) for the early adoption evidence and account options. The skill can [prepare a JSON draft](references/profile-draft-handoff.md) for review in the app. With the [hosted profile MCP](docs/hosted-profile-mcp.md), you review each exact change in your browser or, for updates through an opted-in connection, in chat.
+- **Profiles (live):** publish an impact profile at [app.itfti.org](https://app.itfti.org). It's stored in your own ATProto account. Real-account publishing, editing, unpublishing and republishing are verified ([itfti-website#22](https://github.com/zhiganov/itfti-website/issues/22)). The skill can [prepare a JSON draft](references/profile-draft-handoff.md) for review in the app. With the [hosted profile MCP](docs/hosted-profile-mcp.md), you review each exact change in your browser or, for updates through an opted-in connection, in chat.
 - **Mentors (live, in conversation):** ItF helps you find people, communities and mentoring programmes that could help, including people you don't know yet, and draft a short first message you send yourself. There's no shared mentor pool.
-- **Guilds (planned):** voluntary groups that see each other's work and needs in their community's dashboard. See the [guild concept](https://github.com/zhiganov/itfti-website/blob/main/docs/design/guilds-itfti-atproto.md) and the [workflow](https://github.com/zhiganov/itfti-website/blob/main/docs/design/guild-workflow-assessment.md) and [curation](https://github.com/zhiganov/itfti-website/blob/main/docs/design/guild-curation-assessment.md) assessments.
+- **Guilds (live, early):** a guild is a group that keeps a practice going and supports several projects. Create a guild page at [app.itfti.org](https://app.itfti.org), list the projects it supports and publish its theory of change. Seeing each other's work and needs in a community's dashboard is still planned. See the [guild concept](https://github.com/zhiganov/itfti-website/blob/main/docs/design/guilds-itfti-atproto.md) and the [workflow](https://github.com/zhiganov/itfti-website/blob/main/docs/design/guild-workflow-assessment.md) and [curation](https://github.com/zhiganov/itfti-website/blob/main/docs/design/guild-curation-assessment.md) assessments.
 - **Matchmaking (planned):** organisations can publish needs in FtI's [needs format](https://itfti.org/fti/needs). Matching builders to them isn't built.
 
 We can't promise introductions or opportunities. See the [design index](docs/README.md) for other future work.
@@ -159,7 +159,7 @@ Original written content is [CC BY-SA 4.0](LICENSE-CONTENT.md): you can reuse it
 
 ## More documentation
 
-- [Install, update and remove](docs/install.md), [usage](docs/usage.md) and [audience](https://github.com/ItFtI-org/itfti-brain/blob/main/docs/strategy/2026-11-06-audience-and-positioning.md): how to install, how to start and who ItF is for.
+- [Install, update and remove](docs/install.md) and [usage](docs/usage.md): how to install and how to start.
 - [Skill instructions](SKILL.md), [claims](references/claims.md) and [contributions](references/contributions.md): the core workflow.
 - [Docs index](docs/README.md): practice guides, contracts, examples and designs, each with its own status.
 - [Check records](docs/checks/README.md): ItF source reviews, tests and agent observations.
