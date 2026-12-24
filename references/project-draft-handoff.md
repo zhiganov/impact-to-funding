@@ -20,7 +20,7 @@ Use [understanding and learning](learning.md) to develop a theory, or the [recon
 
 When a project adopts a reconstruction as its own, record who made the decision, when, and which version they adopted. Use a separate source, such as meeting notes or a dated confirmation from someone authorised to speak for the project. The publication record identifies the publishing account and publication time. If adoption is unconfirmed, keep the reading `inferred` and leave it off the project's own page.
 
-Give each link its own `support` judgement using the [claim guidance](claims.md). Give the reason in `mechanism` or in the cited evidence. Say what the source covers and keep contrary evidence visible. Use `not-assessed` where support is unknown or hasn't been assessed. An assessment that found too little evidence is `insufficient`. Don't guess which links hold.
+Give each link its own `support` judgement using the [claim guidance](claims.md). In `mechanism`, say how the link works first, then what supports it. If the sources don't say how, write that. Say what the source covers and keep contrary evidence visible. Use `not-assessed` where support is unknown or hasn't been assessed. An assessment that found too little evidence is `insufficient`. Don't guess which links hold.
 
 ## 2. Write the local draft
 

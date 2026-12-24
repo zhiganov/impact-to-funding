@@ -6,7 +6,9 @@ Use this reference for a theory of change, for understanding what difference wor
 
 Use a theory of change when it helps explain or examine the work.
 
-Explain activities → outputs → outcomes → intended impact in ordinary language. For each important link, name the mechanism, assumptions, control and dependencies, supporting basis and plausible failure. Ask what would likely happen without this contribution, and what evidence would change the theory.
+Explain activities → outputs → outcomes → intended impact in ordinary language. For each important link, name the mechanism, assumptions, control and dependencies, supporting basis and plausible failure. Ask what would likely happen without this contribution, and what evidence would change the theory. Ask who this might not help, and who it could harm or burden.
+
+A mechanism says how one step leads to the next: what people would understand, feel or do differently, or what a tool makes possible. "Training builds skills" only repeats the link. "People practise on their own case and get corrected" explains it.
 
 Treat the pathway as a partial, revisable hypothesis, not a promise or a one-way chain. Allow branches, feedback and unplanned effects; leave unknown relationships unknown.
 
@@ -18,7 +20,7 @@ For exploratory work, a clearer sense of fit, a possible contribution or a usefu
 
 There's no single right method. If the person wants a structured guide, or their funder expects a particular format, these are common published approaches. Suggest one only when it fits the work; the person may prefer their own way.
 
-- **[NPC's ten steps](https://www.thinknpc.org/resource-hub/ten-steps/):** a practical guide for charities, written mainly for services and smaller campaigns. It starts from the situation and the people affected. Then it works back from impact to outcomes and activities, and asks how each activity causes change. It treats the discussion as more important than the diagram. Common with UK charities and funders.
+- **[NPC's ten steps](https://www.thinknpc.org/resource-hub/ten-steps/):** a practical guide for charities, written mainly for services and smaller campaigns. It starts from the situation and the people affected. Then it works back from impact to outcomes and activities, and asks how each activity causes change. It treats the discussion as more important than the diagram. Common with UK charities and funders. It doesn't cover research, environmental or heritage work.
 - **[The Center for Theory of Change's approach](https://www.theoryofchange.org/what-is-theory-of-change/):** starts from the long-term goal. It works back to every outcome that must come first, then to the activities that produce them. Useful when the middle of the pathway is unclear.
 - **Logic models,** such as the [W.K. Kellogg Foundation's guide](https://www.wkkf.org/resource-directory): a simpler table of resources, activities, outputs, outcomes and impact. Easy to read and often requested, but it can hide assumptions and imply a straight line.
 - **Logframes,** such as [WEDC's introduction](https://wedc-knowledge.lboro.ac.uk/resources/booklets/G006-The-Logical-Framework-online.pdf): a four-by-four table of objectives, indicators, means of verification and assumptions. Common with large and international funders. It suits planned projects better than emergent or exploratory work.
