@@ -318,6 +318,14 @@ and errors. Hosting providers have their own logging and retention policies.
 See the [app privacy page](https://app.itfti.org/privacy) and the
 [server storage and logging notes](https://github.com/zhiganov/itfti-server#what-is-stored-and-where).
 
+We use Axiom to see how often each tool is used, which requests fail and how
+long they take. For each request, it receives the tool name, the outcome, the
+time and the type of app you connected, such as Claude Code. It also receives a
+random code for you that changes every day, so we can count people. It doesn't
+receive your name, handle, DID, IP address, or anything you send or get back.
+The data is stored in the European Union for 30 days. See
+[Axiom's privacy notice](https://axiom.co/privacy).
+
 To end hosted access, call `profile_sign_out` before removing the connection.
 It affects all of that account's clients on this server, not just the current
 agent. It also revokes their chat-publishing permission. It removes the stored
