@@ -154,7 +154,7 @@ unavailable entry returns `record_unavailable`; an unknown ID returns
 `revision_unavailable` or `snapshot_unavailable`, respectively. A relationship
 can remain available when its structured source reference is unavailable.
 
-The seed maps how the five historical cases inform P001 and P002, the scoped
+The seed maps how the six historical cases inform P001 and P002, the scoped
 TaRL counterweight, links between the two patterns, and questions from L001/L002
 for those patterns. Case-specific lens questions and other source links remain
 in the notes. P003's `inspired_by` links stay in the practice family with the

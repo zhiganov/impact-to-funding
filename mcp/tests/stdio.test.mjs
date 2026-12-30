@@ -165,8 +165,8 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
       stdio: ['ignore', 'pipe', 'pipe'],
     }));
     assert.equal(preparation.sourceRevision, SOURCE_REVISION);
-    assert.equal(preparation.declaredRecords, 11);
-    assert.equal(preparation.availableRecords, 11);
+    assert.equal(preparation.declaredRecords, 12);
+    assert.equal(preparation.availableRecords, 12);
     const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'));
     assert.equal(snapshot.snapshotId, preparation.snapshotId);
     // Independent expected committed bytes, read before tool calls; never fetch links.
@@ -182,10 +182,10 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
         const info = await call('library_info');
         assert.equal(info.snapshotId, snapshot.snapshotId);
         assert.equal(info.coverage.status, 'complete');
-        assert.equal(info.coverage.declaredRecords, 11);
-        assert.equal(info.coverage.availableRecords, 11);
+        assert.equal(info.coverage.declaredRecords, 12);
+        assert.equal(info.coverage.availableRecords, 12);
         assert.equal(info.coverage.unavailableRecords, 0);
-        assert.deepEqual(info.data.availableByKind, { case: 5, pattern: 3, lens: 3 });
+        assert.deepEqual(info.data.availableByKind, { case: 6, pattern: 3, lens: 3 });
         assert.deepEqual(info.data.bounds, BOUNDS);
         assert.equal(info.data.searchMode, 'literal_all_tokens_id_order');
         assert.equal(info.data.history, 'not_guaranteed');
@@ -302,8 +302,8 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
         assert.notEqual(page.snapshotId, info.snapshotId);
         assert.notEqual(page.snapshotId, batch.snapshotId);
         assert.deepEqual(page.coverage, {
-          relationships: { status: 'complete', declared: 16, available: 16 },
-          sources: { status: 'complete', declared: 9, available: 9 },
+          relationships: { status: 'complete', declared: 18, available: 18 },
+          sources: { status: 'complete', declared: 11, available: 11 },
         });
         assert.equal(page.data.items[0].id, 'R001');
         const continued = { ...incoming, snapshotId: page.snapshotId, limit: 1, cursor: page.data.nextCursor };
@@ -343,6 +343,9 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
         assert.deepEqual((await call('search_relationships', { ...incoming, direction: 'outgoing',
           relation: 'challenges' })).data.items, []);
         assert.equal((await call('search_relationships', { anchorId: 'P003' })).data.anchorCoverage, 'unmapped');
+        const openssl = await call('search_relationships', { anchorId: 'C006', direction: 'outgoing' });
+        assert.equal(openssl.data.anchorCoverage, 'mapped');
+        assert.deepEqual(openssl.data.items.map(({ relation, to }) => [relation, to.id]), [['informs', 'P001'], ['informs', 'P002']]);
         assert.equal((await call('search_relationships', { anchorId: 'L001', direction: 'outgoing' })).data.items[0].relation, 'questions');
         await protocolError(client, wire, options, { method: 'tools/call',
           params: { name: 'not_a_library_tool', arguments: {} } });
@@ -420,8 +423,8 @@ test('prepared public snapshot works over official SDK stdio in legacy and moder
       const search = await call('search_relationships', { anchorId: 'P001', direction: 'incoming' });
       assert.notEqual(search.snapshotId, relationshipSnapshot.snapshotId);
       assert.equal(search.data.anchorCoverage, 'partial');
-      assert.equal(search.coverage.relationships.available, 13);
-      assert.equal(search.coverage.sources.available, 5);
+      assert.equal(search.coverage.relationships.available, 15);
+      assert.equal(search.coverage.sources.available, 7);
       assert.ok(!search.data.items.some(({ id }) => id === 'R001'));
       const challenge = await call('get_relationship', { id: 'R004', snapshotId: search.snapshotId });
       assert.equal(challenge.data.relationship.basis[0].sourceAvailability, 'unavailable');
