@@ -242,7 +242,7 @@ Use `funding` for money or support the project received or applied for, as the p
 | `outcome` | Required string. Use `awarded`, `pending`, `rejected` or `withdrawn`. Only awarded entries appear on funder pages. |
 | `programme` | String. The programme or call, up to 120 graphemes and 1,200 bytes. |
 | `year` | Integer. The year of the decision, or of the application if there is no decision yet. |
-| `kind` | String. Use `grant`, `in-kind`, `prize` or `contract`. |
+| `kind` | String. Use `grant`, `in-kind`, `prize`, `contract`, `equity`, `recoverable-grant`, `donation` or `incubation`. |
 | `amount` | Object with `value` (a whole number) and `currency` (a three-letter code, such as `GBP`). Leave it out if the person would rather not say. |
 | `evidence` | An https link to public evidence: the funder's announcement or a grants database entry. Required when the project is unclaimed. |
 
