@@ -1,133 +1,139 @@
 # C006 — OpenSSL after Heartbleed
 
-**Record revision 1; sources inspected 2026-12-03.** Domains: open-source
-maintenance, digital infrastructure, security response, pooled sustainment
-funding. Historical case with a 2014–2019 evidence window, not a current
-operating-status check or proof that funding alone improved security.
+**Record revision 1; sources inspected 2026-12-30.** Domains: open-source
+maintenance, digital infrastructure, security response, pooled funding. This is a
+historical case covering 2014–2019. It doesn't describe OpenSSL today.
 
 ## Context and theory provenance
 
-Heartbleed drew public attention to OpenSSL in April 2014. S1 describes a widely
-used cryptographic library with no full-time developers, about $2,000 a year in
-donations, no issue/vulnerability policies or release plan, complex code and a
-small static team. The Linux Foundation formed the Core Infrastructure
-Initiative (CII) in response. CII funded two full-time OpenSSL developers and a
-code audit; direct donations funded two additional developers. CII also supported
-the project's first face-to-face meeting, where release, coding-style and
-security policies were drafted.
+OpenSSL is a library that many websites and devices use to encrypt traffic. In
+April 2014 a serious flaw in it, called Heartbleed, became public. S1 describes the
+project at that point. It had no full-time developers and received about $2,000 a
+year in donations. It had no release plan and no policy for handling issues or
+vulnerabilities. Its code was hard to understand and maintain.
 
-**Source-published funder rationale:** S2 says developer support would enable
-improvements and streamline outside contributions, while audits would make
-developers more effective and improve code quality. It explicitly rejects a
-"quick fix": the hope was less frequent and less severe issues, with crisis
-prevention as the ultimate aim. These intended outcomes are not evidence that
-they occurred.
+The Linux Foundation set up the Core Infrastructure Initiative (CII) in response.
+CII paid for two full-time OpenSSL developers and a code audit. Direct donations
+paid for two more developers. CII also supported the project's first face-to-face
+meeting, where members drafted policies on releases, coding style and security.
 
-**Reconstructed short ToC:** crisis evidence and attention → pooled funding and
-coordination → paid maintainer time, an audit and face-to-face policy work →
-governance, review, testing and code changes → discovery, remediation and more
-maintainable code → possibly safer infrastructure. This chain is ItF's
-reconstruction from S1–S3, not a reproduced CII theory diagram. The final
-security step, downstream patch adoption and reduced user harm were not
-established by the inspected sources.
+**What the funder expected (S2):** paid support would let developers improve the
+code and handle outside contributions more smoothly. Audits would make developers
+more effective and the code better. S2 says there is no quick fix. It hoped that
+security issues would become less frequent and less severe, and that crises like
+this one could be prevented. These were hopes in June 2014, not results.
+
+**Our reconstruction of the pathway,** put together by ItF from S1–S3:
+
+1. A crisis draws attention and money.
+2. Funders pool money for maintainers' time, an audit and a meeting.
+3. The project changes how it decides, reviews, tests and releases.
+4. More flaws are found and fixed, and the code gets easier to maintain.
+5. The software people rely on may become safer.
+
+None of the sources shows step 5.
 
 ## Findings and limits
 
-- **Response capacity, S1/S3:** by December 2014 the project reported fifteen
-  members, two CII-funded and two donation-funded full-time developers, formal
-  decision-making and new release, security and coding policies. These are
-  implementer accounts reported in the study and by a journalist, not independent
-  effect estimates.
-- **Activity and code/process proxies, S1:** the mixed-methods study reports that
-  monthly commits roughly tripled by the end of 2016. At the February 2015
-  cleanup cutoff, statements fell by 12,260 (10.8%) and several complexity
-  measures declined. Code growth resumed in 2016, so shrinkage was temporary;
-  style inconsistency later rose slowly. Test coverage rose from 54.6% in 2016
-  to 64.2% in 2019, but no pre-2016 coverage baseline exists.
-- **Vulnerability evidence is not a simple success metric, S1:** 91
-  vulnerabilities were reported in 2014–2016, only five in code written after
-  Heartbleed. Annual reports then fell from 30.33 to 7.33 in 2017–2019, close to
-  the 7.0 mean for the four immediately preceding years; mean CVSSv2 severity
-  declined. The paper warns that counts conflate discovery effort with security
-  and only suggests that activity and badge practices may be better predictors.
-- **Preserve an internal numerical conflict, S1:** results prose reports 66
-  pre-Heartbleed plus 110 post-Heartbleed vulnerabilities, while Table 2 reports
-  64 + 91 + 22. This note does not silently reconcile those figures.
-- **Audits found issues, S1:** the paper reports possible code-execution and
-  denial-of-service issues in the 2016 OCAP audit, and two denial-of-service
-  issues fixed before release in a separate 2019 OSTIF audit. The underlying
-  audit reports were not inspected; "positive" audit framing does not mean no
-  vulnerabilities were found.
-- **Implementation learning remains mixed, S3/S4:** LWN reports a four-day
-  issue-response goal but actual response around three times that, albeit
-  improving. OpenSSL's 2015 self-review reports HIGH-severity fixes released well
-  under a month, but also an initially misclassified RSA EXPORT severity, new
-  bugs introduced during some rushed releases and too many bugs still found in
-  old code. These are self-reported process outcomes, not downstream remediation
-  or harm measurements.
+**People and policies (S1, S3).** By December 2014 the project had fifteen members.
+Four of them worked on it full time: CII paid two, and donations paid two. It had
+formal ways to make decisions, and new policies on releases, security and coding
+style. This is the project's own account. S3 reports a talk by two project members,
+Rich Salz and Tim Hudson. S1 cites another talk by the same two, and Salz was the
+only developer it interviewed. So S1 and S3 aren't two separate confirmations.
 
-S1 concerns one project and interviewed only one developer. Its code cutoff was
-selected visually and there was no untreated comparison. CII funding, direct
-donations, crisis attention, competing forks, OSS-Fuzz and other changes
-coincided, so the design does not isolate a CII-funding effect. Commits,
-complexity, badges, tests and CVE counts are not direct measures of actual
-security, downstream adoption, incidents or user harm. No evaluator funding or
-conflict statement was inspected; do not label the study independent.
+**Activity and code (S1).** By the end of 2016 the project made about three times as
+many commits a month as before. A large clean-up began in February 2015. The study's
+model estimates that it cut the code by 12,260 statements, or 10.8%. The code became
+less complex and its style far more consistent. Those gains mostly lasted to the end
+of 2019, though the style slipped a little. The code started growing again in 2016 as
+features were added. Tests covered 54.6% of the code in 2016 and 64.2% in 2019. There
+are no coverage figures from before 2016.
+
+**Vulnerabilities (S1).** People reported 91 in 2014–2016. Only five of those were in
+code written after Heartbleed. The yearly average was 7.0 in the four years before
+Heartbleed, 30.33 in 2014–2016 and 7.33 in 2017–2019. Average severity was lower in
+2017–2019 than in the four years before Heartbleed: 4.18 against 5.45 on the CVSSv2
+scale. S1 warns that a low count may only mean nobody is looking hard. It suggests
+that activity and good practices may be better signs of security. It hasn't tested
+that on other projects.
+
+**Figures that don't match (S1).** The text gives 66 vulnerabilities before Heartbleed
+and 110 after, which makes 176. Table 2 gives 64, 91 and 22, which makes 177. The
+paper doesn't explain the difference.
+
+**Audits (S1).** An audit in 2016 reported two possible code-execution flaws and two
+possible denial-of-service flaws. A second audit, published in 2019, found two
+denial-of-service flaws that were fixed before release. S1 calls the audit results
+positive. Finding flaws doesn't show that none are left.
+
+**Responding to reports (S3, S4).** In 2016 the project aimed to answer every issue
+within four days. It took about three times that long, but was improving. In its own
+2015 review, OpenSSL says it fixed every high-severity flaw in well under a month. It
+also lists its mistakes. It first rated one serious flaw, RSA EXPORT, as low. A couple
+of rushed releases brought in new bugs. Too many bugs were still being found in old
+code.
+
+**What this can't show:**
+
+- **CII's own effect.** CII's money, donations, public attention, rival versions of
+  OpenSSL and more automated testing overlapped. S1 has no comparison project, so it
+  can't separate them.
+- **Safer users.** Commits, complexity, tests and vulnerability counts are indirect
+  signs of security. No source measured whether people installed later fixes or came
+  to less harm.
+- **Other projects.** S1 studies one project. Its author says the results can't be
+  generalised.
+
+S1's author is more positive than this note, and concludes that security improved
+substantially. The author first picked the February 2015 cut-off by eye, then checked
+it against the project's blog. The paper has no funding or conflict-of-interest
+statement, so don't call the study independent.
 
 ## Pattern connections and local questions
 
-**ItF interpretation:** C006 revision 1 provides a later case for examining
-[P001 revision 1](../patterns/response-behind-the-channel.md): crisis information
-was connected to paid maintainer time, audit capacity, coordination and concrete
-response routines. This is a plausible combined response package, not evidence
-for funding-only causation.
+These links are ItF's interpretation. Neither pattern note lists this case yet.
 
-It also provides a later case for
-[P002 revision 1](../patterns/keep-outcomes-distinct.md): funding and delivery,
-staffing and activity, engineering practices, vulnerability discovery,
-remediation, proxy security outcomes, downstream adoption and user harm must
-remain distinct. Rising vulnerability reports can coexist with improving
-practices because discovery effort changed.
+**Informs [P001 revision 1](../patterns/response-behind-the-channel.md).** Heartbleed
+told everyone there was a problem. Paid time, an audit, coordination and set routines
+gave the project ways to respond. The case doesn't show which of these mattered most.
 
-For transfer, examine whether a funder can reproduce the advisory, selection and
-technical-support infrastructure rather than just the grant; whether the project
-is similarly critical and repairable; and whether paid time is paired with
-governance, review, testing, release policy and community rebuilding. Crisis
-salience, OpenSSL's centrality, corporate pooling, direct donations and competing
-forks limit transfer to ordinary or lower-visibility projects. Ask which changes
-persist after exceptional attention and who actually receives and applies fixes.
+**Informs [P002 revision 1](../patterns/keep-outcomes-distinct.md).** Money, staffing,
+engineering practice, flaws found, flaws fixed and people's safety are different
+things. Here, reports of flaws rose while practices improved.
+
+Before using this example elsewhere, ask:
+
+- Can the funder offer advice and coordination as well as a grant?
+- Is the project as widely used as OpenSSL? A crisis in a central project drew
+  company money that most projects won't see.
+- Does paid time come with changes to decisions, review, testing and releases?
+- Which changes will last once the attention fades?
+- Who receives the fixes, and who installs them?
 
 Optional [L001/L002 questions, revision 1](../lenses.md): whose security and
-maintenance needs count, who bears maintenance and upgrade costs, and which
-material or ecological effects of the infrastructure remain unassessed? These
-questions are not evidence of framework implementation or impact.
+maintenance needs count? Who pays for upkeep and upgrades? Which environmental effects
+haven't been looked at? The sources don't use either framework.
 
 ## Sources, inspection and rights
 
 - **S1:** James Walden, [The Impact of a Major Security Event on an Open Source
   Project: The Case of OpenSSL](https://arxiv.org/html/2005.14242v1), MSR 2020,
-  DOI 10.1145/3379597.3387465. Inspected the full HTML, especially context,
-  methods, results 7.1–7.7, threats to validity and conclusions. The linked
-  replication package, underlying audits and project materials were not
-  inspected. ArXiv records a perpetual non-exclusive distribution licence, not a
-  general public reuse licence; no paper figures, tables or datasets are bundled.
+  DOI 10.1145/3379597.3387465. We read the full arXiv version. We didn't open its data
+  package, the audit reports or the project pages it cites. ArXiv holds a licence to
+  distribute it, which doesn't let others reuse it.
 - **S2:** Linux Foundation, 2014-06-02, [Announcing Rapid Progress on Core
   Infrastructure Initiative](https://www.linuxfoundation.org/blog/blog/announcing-rapid-progress-on-core-infrastructure-initiative).
-  Inspected the full programme announcement. This is a funder/operator account of
-  intended outcomes, not an outcome evaluation. No article-specific reuse licence
-  was established, and current site terms were not treated as retroactive
-  permission.
+  We read the full announcement. It's the funder's account of what it hoped for. We
+  found no reuse licence for the article.
 - **S3:** Jonathan Corbet, LWN, 2016-10-06, [OpenSSL after
-  Heartbleed](https://lwn.net/Articles/702751/). Inspected the main article's
-  "OpenSSL asleep", "After Heartbleed" and "Future plans and lessons learned"
-  sections. This is a journalist's report of an implementer talk, not an
-  independent evaluation. The archived article is marked CC BY-SA 4.0; reader
-  comments were not used as evidence.
+  Heartbleed](https://lwn.net/Articles/702751/). We read the full article, a
+  journalist's report of the project's talk. We didn't use the reader comments. The
+  article is marked CC BY-SA 4.0.
 - **S4:** OpenSSL, 2015-09-01, [OpenSSL Security: A Year in
   Review](https://openssl-library.org/post/2015-09-01-openssl-security-a-year-in-review/).
-  Inspected the full implementer self-review, including disclosure timings,
-  mistakes and remaining-old-code caveats. Its graph and raw data were not
-  independently analysed or bundled. No open reuse licence was established.
+  We read the full review. We didn't check its graph or raw data. We found no reuse
+  licence.
 
-No source PDFs, graphics, datasets or long extracts are redistributed. Original
-attributed paraphrases here do not relicense the linked sources.
+This note is our own summary. It copies no figures, tables, data or long extracts, and
+it doesn't change the terms of the linked sources.

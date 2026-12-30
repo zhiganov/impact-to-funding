@@ -71,7 +71,7 @@
       "documentPath": "references/library/cases/openssl-after-heartbleed.md",
       "contentScope": "record_document",
       "anchor": null,
-      "discoveryText": "Open-source maintenance, digital infrastructure, security response and pooled sustainment funding. Funder-published support rationale; mixed-methods single-project study with activity/code/process changes, vulnerability-count caveats and no isolated funding effect. Historical 2014-2019 evidence window, not current status or proof of reduced user harm.",
+      "discoveryText": "Open-source maintenance, digital infrastructure, security response and pooled funding. Funder's published reasons for support, and a pathway reconstructed by ItF. One study of a single project found more activity and better code. It can't show what the funding did on its own, or whether users were safer. Covers 2014-2019, not OpenSSL today.",
       "discoverySource": "references/library/README.md#seed-records"
     },
     {

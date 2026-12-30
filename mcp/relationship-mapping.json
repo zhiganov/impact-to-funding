@@ -1,11 +1,12 @@
 {
-  "mappingRevision": "itf.relationship.mapping/2",
+  "mappingRevision": "itf.relationship.mapping/3",
   "bindings": {
     "C001": "c9d6c060c18ad4f0bc2b4b0632c943fc8e99f2b055ddc46ff0594555e014bd0d",
     "C002": "3213a726b9bdcb61274c51d2837757f8a1edb90c99221c6dbf0d9ed967a91cde",
     "C003": "b960dcc7da7b3daa083713bb9e121fb9302d0f108794d625cd744b42cda26c72",
     "C004": "270932bf7853e1e25b8e50c931ab4066c1bd8dcf032a03e1130f2d433d06e680",
     "C005": "9bb707dfbbecaef8357b7846d3dfa5a932f2be7c877a439086e482f2863558fe",
+    "C006": "918acc51b922c3f8110f359f500f0b89db9129e34d679d91c5d81405f3f1c6c5",
     "P001": "9d06b316ef37d0623ff6257a97e47a26e9dcb1a5fb5edf5a2b1e69055eeb5958",
     "P002": "cc963d829099757420fe70071f08423b19e1f7a5373d47cbf6508c35b354acdd",
     "L001": "700f18fd4fe10ffec81ac514f22a67973e2fb4efd1a010986a023132eec012da",
@@ -208,6 +209,31 @@
       "basis": [
         {"record": {"id": "P002", "recordRevision": 1}, "anchor": "language-connections-and-framework-questions"}
       ]
+    },
+    {
+      "id": "R017",
+      "relationshipRevision": 1,
+      "from": {"id": "C006", "recordRevision": 1},
+      "to": {"id": "P001", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Capacity to respond after a security crisis",
+      "rationale": "Heartbleed made the problem public. Paid developers, an audit, coordination and set routines then gave the project ways to respond. The sources do not show which of these mattered most, and the staffing account comes from the project itself.",
+      "basis": [
+        {"record": {"id": "C006", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR010"},
+        {"record": {"id": "C006", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR011"}
+      ]
+    },
+    {
+      "id": "R018",
+      "relationshipRevision": 1,
+      "from": {"id": "C006", "recordRevision": 1},
+      "to": {"id": "P002", "recordRevision": 1},
+      "relation": "informs",
+      "scope": "Funding, engineering practice, reported flaws and people's safety",
+      "rationale": "Reports of flaws rose while engineering practice improved, so a count of flaws is not a measure of security. The study did not measure whether people installed later fixes or came to less harm.",
+      "basis": [
+        {"record": {"id": "C006", "recordRevision": 1}, "anchor": "findings-and-limits", "sourceRefId": "SR011"}
+      ]
     }
   ],
   "sources": [
@@ -354,6 +380,42 @@
       "inspectedMaterial": "The working paper's implementation and process discussion about protected time and practical support.",
       "rights": "The inspected working paper states author copyright and limited quotation permission. No general PDF redistribution permission was recorded.",
       "limits": "This is the trial authors' process interpretation. It does not separately estimate the effects of time or support and is the same work cited as SR006."
+    },
+    {
+      "id": "SR010",
+      "record": {"id": "C006", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "implementation_account",
+      "work": {
+        "title": "OpenSSL after Heartbleed",
+        "author": "Jonathan Corbet",
+        "publisher": "LWN.net",
+        "revision": "2016-10-06",
+        "locator": "https://lwn.net/Articles/702751/"
+      },
+      "inspectedOn": "2026-12-30",
+      "accessAtInspection": "public",
+      "inspectedMaterial": "The full article, without the reader comments.",
+      "rights": "The article is marked CC BY-SA 4.0. Reader comments belong to their authors.",
+      "limits": "A journalist's report of a talk by two project members. SR011 cites another talk by the same two people and interviewed one of them, so the two sources do not confirm each other on staffing and policies."
+    },
+    {
+      "id": "SR011",
+      "record": {"id": "C006", "recordRevision": 1},
+      "anchor": "findings-and-limits",
+      "role": "observational_evaluation",
+      "work": {
+        "title": "The Impact of a Major Security Event on an Open Source Project: The Case of OpenSSL",
+        "author": "James Walden",
+        "publisher": "17th International Conference on Mining Software Repositories (MSR 2020)",
+        "revision": "arXiv 2005.14242v1, 2020-05-28; DOI 10.1145/3379597.3387465",
+        "locator": "https://arxiv.org/html/2005.14242v1"
+      },
+      "inspectedOn": "2026-12-30",
+      "accessAtInspection": "public",
+      "inspectedMaterial": "The full arXiv version. The data package, audit reports and cited project pages were not opened.",
+      "rights": "ArXiv holds a non-exclusive licence to distribute the paper. No general reuse licence was found.",
+      "limits": "One project, one interviewed developer and no comparison project. It cannot separate the effect of the funding. The text and Table 2 give different vulnerability totals. No funding or conflict-of-interest statement was found."
     }
   ]
 }
