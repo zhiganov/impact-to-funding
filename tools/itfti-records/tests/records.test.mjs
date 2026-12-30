@@ -125,7 +125,8 @@ test('funding records point at a project and a funder, with open outcomes and op
   assert.equal(main.record.properties.project.format, 'at-uri');
   assert.deepEqual(main.record.properties.outcome.knownValues, ['awarded', 'rejected', 'pending', 'withdrawn']);
   assert.equal(main.record.properties.outcome.enum, undefined, 'outcomes stay an open vocabulary');
-  assert.deepEqual(main.record.properties.kind.knownValues, ['grant', 'in-kind', 'prize', 'contract']);
+  assert.deepEqual(main.record.properties.kind.knownValues,
+    ['grant', 'in-kind', 'prize', 'contract', 'equity', 'recoverable-grant', 'donation', 'incubation']);
   assert.deepEqual(funder.required, ['name', 'website']);
   assert.equal(funder.properties.website.format, 'uri');
   assert.deepEqual(amount.required, ['value', 'currency']);
